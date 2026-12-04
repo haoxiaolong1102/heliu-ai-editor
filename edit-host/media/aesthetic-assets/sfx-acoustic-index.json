@@ -1,0 +1,2136 @@
+{
+  "schemaVersion": 1,
+  "totalAnalyzed": 109,
+  "safeEditorialCount": 67,
+  "blockedHarshCount": 42,
+  "items": [
+    {
+      "id": "cc0-freesound-264777",
+      "file": "cc0-freesound-264777.ogg",
+      "title": "Swoosh",
+      "category": "掠过",
+      "durationSec": 3.999,
+      "rmsDb": -14.3,
+      "peakDb": 0.1,
+      "crestDb": 14.5,
+      "attackMs": 3375.0,
+      "estCentroidHz": 34,
+      "highFreqRatio": 0.0,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-816262",
+      "file": "cc0-freesound-816262.ogg",
+      "title": "Broomstick whoosh 3 - Quiet - OKM1",
+      "category": "转场",
+      "durationSec": 0.359,
+      "rmsDb": -11.3,
+      "peakDb": 0.2,
+      "crestDb": 11.5,
+      "attackMs": 25.0,
+      "estCentroidHz": 49,
+      "highFreqRatio": 0.0,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-freesound-329533",
+      "file": "cc0-freesound-329533.ogg",
+      "title": "Room Tone In An Apartment Living Room 2",
+      "category": "环境音",
+      "durationSec": 17.307,
+      "rmsDb": -22.8,
+      "peakDb": -10.5,
+      "crestDb": 12.3,
+      "attackMs": 13645.0,
+      "estCentroidHz": 61,
+      "highFreqRatio": 0.0,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-kenney-sci-lowfrequency-explosion-001",
+      "file": "cc0-kenney-sci-lowfrequency-explosion-001.ogg",
+      "title": "lowFrequency_explosion_001",
+      "category": "重音",
+      "durationSec": 0.99,
+      "rmsDb": -14.7,
+      "peakDb": -0.1,
+      "crestDb": 14.6,
+      "attackMs": 95.0,
+      "estCentroidHz": 62,
+      "highFreqRatio": 0.0,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-841274",
+      "file": "cc0-freesound-841274.ogg",
+      "title": "soft_impact3",
+      "category": "重音",
+      "durationSec": 0.271,
+      "rmsDb": -10.4,
+      "peakDb": 0.0,
+      "crestDb": 10.4,
+      "attackMs": 55.0,
+      "estCentroidHz": 74,
+      "highFreqRatio": 0.0,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-freesound-830856",
+      "file": "cc0-freesound-830856.ogg",
+      "title": "whoosh low",
+      "category": "掠过",
+      "durationSec": 0.397,
+      "rmsDb": -14.5,
+      "peakDb": -1.2,
+      "crestDb": 13.3,
+      "attackMs": 30.0,
+      "estCentroidHz": 89,
+      "highFreqRatio": 0.0,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-freesound-127197",
+      "file": "cc0-freesound-127197.ogg",
+      "title": "fast simple chop 5.aif",
+      "category": "掠过",
+      "durationSec": 0.477,
+      "rmsDb": -16.5,
+      "peakDb": -0.6,
+      "crestDb": 15.8,
+      "attackMs": 80.0,
+      "estCentroidHz": 132,
+      "highFreqRatio": 0.003,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-859482",
+      "file": "cc0-freesound-859482.ogg",
+      "title": "Cinematic Riser #3 subtle",
+      "category": "蓄力",
+      "durationSec": 2.014,
+      "rmsDb": -16.0,
+      "peakDb": -0.6,
+      "crestDb": 15.4,
+      "attackMs": 1525.0,
+      "estCentroidHz": 182,
+      "highFreqRatio": 0.001,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-426767",
+      "file": "cc0-freesound-426767.ogg",
+      "title": "Apartment Room Tone.wav",
+      "category": "环境音",
+      "durationSec": 20.0,
+      "rmsDb": -31.1,
+      "peakDb": -15.1,
+      "crestDb": 16.0,
+      "attackMs": 18590.0,
+      "estCentroidHz": 229,
+      "highFreqRatio": 0.002,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-683096",
+      "file": "cc0-freesound-683096.ogg",
+      "title": "Woosh",
+      "category": "转场",
+      "durationSec": 1.497,
+      "rmsDb": -14.7,
+      "peakDb": -0.9,
+      "crestDb": 13.8,
+      "attackMs": 390.0,
+      "estCentroidHz": 239,
+      "highFreqRatio": 0.003,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-323432",
+      "file": "cc0-freesound-323432.ogg",
+      "title": "typing",
+      "category": "打字",
+      "durationSec": 3.994,
+      "rmsDb": -14.3,
+      "peakDb": -1.7,
+      "crestDb": 12.7,
+      "attackMs": 925.0,
+      "estCentroidHz": 249,
+      "highFreqRatio": 0.008,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-pepsound1",
+      "file": "cc0-kenney-digital-pepsound1.ogg",
+      "title": "pepSound1",
+      "category": "界面提示",
+      "durationSec": 0.315,
+      "rmsDb": -9.5,
+      "peakDb": 0.2,
+      "crestDb": 9.7,
+      "attackMs": 60.0,
+      "estCentroidHz": 267,
+      "highFreqRatio": 0.004,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-pepsound2",
+      "file": "cc0-kenney-digital-pepsound2.ogg",
+      "title": "pepSound2",
+      "category": "界面提示",
+      "durationSec": 0.364,
+      "rmsDb": -10.8,
+      "peakDb": -0.0,
+      "crestDb": 10.8,
+      "attackMs": 205.0,
+      "estCentroidHz": 276,
+      "highFreqRatio": 0.003,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-phaserup1",
+      "file": "cc0-kenney-digital-phaserup1.ogg",
+      "title": "phaserUp1",
+      "category": "蓄力",
+      "durationSec": 0.407,
+      "rmsDb": -15.7,
+      "peakDb": -3.8,
+      "crestDb": 11.9,
+      "attackMs": 220.0,
+      "estCentroidHz": 278,
+      "highFreqRatio": 0.014,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-freesound-60013",
+      "file": "cc0-freesound-60013.ogg",
+      "title": "Whoosh",
+      "category": "掠过",
+      "durationSec": 0.423,
+      "rmsDb": -17.5,
+      "peakDb": -1.6,
+      "crestDb": 16.0,
+      "attackMs": 30.0,
+      "estCentroidHz": 334,
+      "highFreqRatio": 0.007,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-freesound-169867",
+      "file": "cc0-freesound-169867.ogg",
+      "title": "swoosh",
+      "category": "掠过",
+      "durationSec": 2.136,
+      "rmsDb": -15.9,
+      "peakDb": -0.1,
+      "crestDb": 15.8,
+      "attackMs": 715.0,
+      "estCentroidHz": 335,
+      "highFreqRatio": 0.003,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-threetone1",
+      "file": "cc0-kenney-digital-threetone1.ogg",
+      "title": "threeTone1",
+      "category": "界面提示",
+      "durationSec": 0.488,
+      "rmsDb": -8.6,
+      "peakDb": 0.0,
+      "crestDb": 8.7,
+      "attackMs": 20.0,
+      "estCentroidHz": 337,
+      "highFreqRatio": 0.004,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-786514",
+      "file": "cc0-freesound-786514.ogg",
+      "title": "swoosh_v2",
+      "category": "转场",
+      "durationSec": 0.301,
+      "rmsDb": -3.1,
+      "peakDb": 0.7,
+      "crestDb": 3.8,
+      "attackMs": 180.0,
+      "estCentroidHz": 358,
+      "highFreqRatio": 0.007,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-maximize-006",
+      "file": "cc0-kenney-interface-maximize-006.ogg",
+      "title": "maximize_006",
+      "category": "转场",
+      "durationSec": 0.365,
+      "rmsDb": -13.0,
+      "peakDb": 0.0,
+      "crestDb": 13.1,
+      "attackMs": 60.0,
+      "estCentroidHz": 420,
+      "highFreqRatio": 0.005,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-phaserup3",
+      "file": "cc0-kenney-digital-phaserup3.ogg",
+      "title": "phaserUp3",
+      "category": "蓄力",
+      "durationSec": 0.38,
+      "rmsDb": -15.8,
+      "peakDb": -3.7,
+      "crestDb": 12.1,
+      "attackMs": 105.0,
+      "estCentroidHz": 514,
+      "highFreqRatio": 0.021,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-pepsound3",
+      "file": "cc0-kenney-digital-pepsound3.ogg",
+      "title": "pepSound3",
+      "category": "界面提示",
+      "durationSec": 0.32,
+      "rmsDb": -8.9,
+      "peakDb": 0.0,
+      "crestDb": 8.9,
+      "attackMs": 40.0,
+      "estCentroidHz": 551,
+      "highFreqRatio": 0.008,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-twotone2",
+      "file": "cc0-kenney-digital-twotone2.ogg",
+      "title": "twoTone2",
+      "category": "界面提示",
+      "durationSec": 0.381,
+      "rmsDb": -10.5,
+      "peakDb": -0.1,
+      "crestDb": 10.4,
+      "attackMs": 75.0,
+      "estCentroidHz": 576,
+      "highFreqRatio": 0.016,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-threetone2",
+      "file": "cc0-kenney-digital-threetone2.ogg",
+      "title": "threeTone2",
+      "category": "界面提示",
+      "durationSec": 0.57,
+      "rmsDb": -11.2,
+      "peakDb": -0.8,
+      "crestDb": 10.4,
+      "attackMs": 215.0,
+      "estCentroidHz": 604,
+      "highFreqRatio": 0.021,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-177242",
+      "file": "cc0-freesound-177242.ogg",
+      "title": "Cinematic Impact",
+      "category": "重音",
+      "durationSec": 3.997,
+      "rmsDb": -13.9,
+      "peakDb": -1.0,
+      "crestDb": 12.9,
+      "attackMs": 2360.0,
+      "estCentroidHz": 633,
+      "highFreqRatio": 0.014,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-329569",
+      "file": "cc0-freesound-329569.ogg",
+      "title": "Roomtone Bedroom Yew",
+      "category": "环境音",
+      "durationSec": 20.0,
+      "rmsDb": -33.0,
+      "peakDb": -20.0,
+      "crestDb": 13.0,
+      "attackMs": 1050.0,
+      "estCentroidHz": 717,
+      "highFreqRatio": 0.019,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-393811",
+      "file": "cc0-freesound-393811.ogg",
+      "title": "Swish Single 4",
+      "category": "掠过",
+      "durationSec": 0.17,
+      "rmsDb": -13.4,
+      "peakDb": -1.7,
+      "crestDb": 11.7,
+      "attackMs": 35.0,
+      "estCentroidHz": 1304,
+      "highFreqRatio": 0.124,
+      "warmthScore": 88,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-sci-lowfrequency-explosion-000",
+      "file": "cc0-kenney-sci-lowfrequency-explosion-000.ogg",
+      "title": "lowFrequency_explosion_000",
+      "category": "重音",
+      "durationSec": 1.993,
+      "rmsDb": -17.1,
+      "peakDb": 0.0,
+      "crestDb": 17.1,
+      "attackMs": 150.0,
+      "estCentroidHz": 50,
+      "highFreqRatio": 0.0,
+      "warmthScore": 86,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-683101",
+      "file": "cc0-freesound-683101.ogg",
+      "title": "quick woosh",
+      "category": "掠过",
+      "durationSec": 0.279,
+      "rmsDb": -20.8,
+      "peakDb": -3.3,
+      "crestDb": 17.5,
+      "attackMs": 20.0,
+      "estCentroidHz": 844,
+      "highFreqRatio": 0.04,
+      "warmthScore": 86,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-freesound-685256",
+      "file": "cc0-freesound-685256.ogg",
+      "title": "Riser sound effect short.wav",
+      "category": "蓄力",
+      "durationSec": 2.459,
+      "rmsDb": -16.9,
+      "peakDb": 0.2,
+      "crestDb": 17.0,
+      "attackMs": 1615.0,
+      "estCentroidHz": 1512,
+      "highFreqRatio": 0.092,
+      "warmthScore": 86,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-810485",
+      "file": "cc0-freesound-810485.ogg",
+      "title": "Analog Bass, Sweeps, and FX-001",
+      "category": "掠过",
+      "durationSec": 0.588,
+      "rmsDb": -17.0,
+      "peakDb": -2.1,
+      "crestDb": 15.0,
+      "attackMs": 15.0,
+      "estCentroidHz": 1733,
+      "highFreqRatio": 0.163,
+      "warmthScore": 86,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-174363",
+      "file": "cc0-freesound-174363.ogg",
+      "title": "Rewind",
+      "category": "蓄力",
+      "durationSec": 5.998,
+      "rmsDb": -21.9,
+      "peakDb": -4.1,
+      "crestDb": 17.7,
+      "attackMs": 2645.0,
+      "estCentroidHz": 1302,
+      "highFreqRatio": 0.081,
+      "warmthScore": 85,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-524817",
+      "file": "cc0-freesound-524817.ogg",
+      "title": "Oil Drum Soft Impact.wav",
+      "category": "重音",
+      "durationSec": 0.747,
+      "rmsDb": -15.1,
+      "peakDb": 0.0,
+      "crestDb": 15.1,
+      "attackMs": 10.0,
+      "estCentroidHz": 175,
+      "highFreqRatio": 0.001,
+      "warmthScore": 82,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-kenney-ui-rollover4",
+      "file": "cc0-kenney-ui-rollover4.ogg",
+      "title": "rollover4",
+      "category": "界面提示",
+      "durationSec": 0.064,
+      "rmsDb": -21.1,
+      "peakDb": -4.5,
+      "crestDb": 16.5,
+      "attackMs": 10.0,
+      "estCentroidHz": 1196,
+      "highFreqRatio": 0.082,
+      "warmthScore": 82,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-powerup3",
+      "file": "cc0-kenney-digital-powerup3.ogg",
+      "title": "powerUp3",
+      "category": "蓄力",
+      "durationSec": 0.856,
+      "rmsDb": -14.3,
+      "peakDb": -0.4,
+      "crestDb": 13.9,
+      "attackMs": 545.0,
+      "estCentroidHz": 1476,
+      "highFreqRatio": 0.216,
+      "warmthScore": 81,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-850347",
+      "file": "cc0-freesound-850347.ogg",
+      "title": "swipe various",
+      "category": "转场",
+      "durationSec": 3.667,
+      "rmsDb": -22.3,
+      "peakDb": -0.1,
+      "crestDb": 22.1,
+      "attackMs": 1230.0,
+      "estCentroidHz": 330,
+      "highFreqRatio": 0.003,
+      "warmthScore": 79,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-464250",
+      "file": "cc0-freesound-464250.ogg",
+      "title": "Echo Chromatic Riser.wav",
+      "category": "蓄力",
+      "durationSec": 5.965,
+      "rmsDb": -24.3,
+      "peakDb": -2.2,
+      "crestDb": 22.1,
+      "attackMs": 2770.0,
+      "estCentroidHz": 467,
+      "highFreqRatio": 0.012,
+      "warmthScore": 79,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "warm-whoosh",
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-twotone1",
+      "file": "cc0-kenney-digital-twotone1.ogg",
+      "title": "twoTone1",
+      "category": "界面提示",
+      "durationSec": 0.361,
+      "rmsDb": -10.3,
+      "peakDb": 0.3,
+      "crestDb": 10.6,
+      "attackMs": 5.0,
+      "estCentroidHz": 405,
+      "highFreqRatio": 0.011,
+      "warmthScore": 77,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-384187",
+      "file": "cc0-freesound-384187.ogg",
+      "title": "Click Tick.wav",
+      "category": "节拍滴答",
+      "durationSec": 0.075,
+      "rmsDb": -16.9,
+      "peakDb": -2.8,
+      "crestDb": 14.1,
+      "attackMs": 5.0,
+      "estCentroidHz": 435,
+      "highFreqRatio": 0.132,
+      "warmthScore": 77,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-824189",
+      "file": "cc0-freesound-824189.ogg",
+      "title": "Pop in sfx",
+      "category": "弹出",
+      "durationSec": 0.208,
+      "rmsDb": -21.1,
+      "peakDb": -0.6,
+      "crestDb": 20.5,
+      "attackMs": 10.0,
+      "estCentroidHz": 588,
+      "highFreqRatio": 0.032,
+      "warmthScore": 76,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air",
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-bong-001",
+      "file": "cc0-kenney-interface-bong-001.ogg",
+      "title": "bong_001",
+      "category": "清脆提示",
+      "durationSec": 0.117,
+      "rmsDb": -15.2,
+      "peakDb": -0.1,
+      "crestDb": 15.2,
+      "attackMs": 1.0,
+      "estCentroidHz": 107,
+      "highFreqRatio": 0.002,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-phaserup2",
+      "file": "cc0-kenney-digital-phaserup2.ogg",
+      "title": "phaserUp2",
+      "category": "蓄力",
+      "durationSec": 0.337,
+      "rmsDb": -16.0,
+      "peakDb": -3.3,
+      "crestDb": 12.7,
+      "attackMs": 1.0,
+      "estCentroidHz": 655,
+      "highFreqRatio": 0.022,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-527522",
+      "file": "cc0-freesound-527522.ogg",
+      "title": "ppop.wav",
+      "category": "弹出",
+      "durationSec": 0.092,
+      "rmsDb": -13.9,
+      "peakDb": 0.1,
+      "crestDb": 13.9,
+      "attackMs": 1.0,
+      "estCentroidHz": 674,
+      "highFreqRatio": 0.024,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-confirmation-001",
+      "file": "cc0-kenney-interface-confirmation-001.ogg",
+      "title": "confirmation_001",
+      "category": "清脆提示",
+      "durationSec": 0.285,
+      "rmsDb": -10.3,
+      "peakDb": 0.1,
+      "crestDb": 10.3,
+      "attackMs": 1.0,
+      "estCentroidHz": 797,
+      "highFreqRatio": 0.011,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-776016",
+      "file": "cc0-freesound-776016.ogg",
+      "title": "POP SFX Neutral",
+      "category": "弹出",
+      "durationSec": 0.113,
+      "rmsDb": -15.2,
+      "peakDb": 0.1,
+      "crestDb": 15.4,
+      "attackMs": 1.0,
+      "estCentroidHz": 946,
+      "highFreqRatio": 0.035,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-323738",
+      "file": "cc0-freesound-323738.ogg",
+      "title": "mouth pop4.wav",
+      "category": "弹出",
+      "durationSec": 0.078,
+      "rmsDb": -14.9,
+      "peakDb": 0.0,
+      "crestDb": 14.9,
+      "attackMs": 1.0,
+      "estCentroidHz": 966,
+      "highFreqRatio": 0.03,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-467951",
+      "file": "cc0-freesound-467951.ogg",
+      "title": "UI Button Click",
+      "category": "弹出",
+      "durationSec": 0.096,
+      "rmsDb": -15.1,
+      "peakDb": -0.3,
+      "crestDb": 14.8,
+      "attackMs": 1.0,
+      "estCentroidHz": 992,
+      "highFreqRatio": 0.049,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-202230",
+      "file": "cc0-freesound-202230.ogg",
+      "title": "Pop sound",
+      "category": "弹出",
+      "durationSec": 0.194,
+      "rmsDb": -13.7,
+      "peakDb": 0.4,
+      "crestDb": 14.1,
+      "attackMs": 1.0,
+      "estCentroidHz": 1198,
+      "highFreqRatio": 0.056,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-select-002",
+      "file": "cc0-kenney-interface-select-002.ogg",
+      "title": "select_002",
+      "category": "点击",
+      "durationSec": 0.038,
+      "rmsDb": -14.8,
+      "peakDb": 0.1,
+      "crestDb": 14.9,
+      "attackMs": 1.0,
+      "estCentroidHz": 1234,
+      "highFreqRatio": 0.088,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-721514",
+      "file": "cc0-freesound-721514.ogg",
+      "title": "Points_Tick2",
+      "category": "节拍滴答",
+      "durationSec": 0.02,
+      "rmsDb": -9.9,
+      "peakDb": -0.9,
+      "crestDb": 9.0,
+      "attackMs": 1.0,
+      "estCentroidHz": 1854,
+      "highFreqRatio": 0.041,
+      "warmthScore": 73,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-impact-impactsoft-heavy-001",
+      "file": "cc0-kenney-impact-impactsoft-heavy-001.ogg",
+      "title": "impactSoft_heavy_001",
+      "category": "重音",
+      "durationSec": 0.566,
+      "rmsDb": -16.3,
+      "peakDb": 0.1,
+      "crestDb": 16.4,
+      "attackMs": 1.0,
+      "estCentroidHz": 63,
+      "highFreqRatio": 0.0,
+      "warmthScore": 72,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-kenney-impact-impactsoft-heavy-000",
+      "file": "cc0-kenney-impact-impactsoft-heavy-000.ogg",
+      "title": "impactSoft_heavy_000",
+      "category": "重音",
+      "durationSec": 0.527,
+      "rmsDb": -16.4,
+      "peakDb": 0.1,
+      "crestDb": 16.5,
+      "attackMs": 1.0,
+      "estCentroidHz": 66,
+      "highFreqRatio": 0.0,
+      "warmthScore": 72,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-freesound-79388",
+      "file": "cc0-freesound-79388.ogg",
+      "title": "keyboard_typing.wav",
+      "category": "打字",
+      "durationSec": 3.994,
+      "rmsDb": -29.9,
+      "peakDb": -5.0,
+      "crestDb": 24.9,
+      "attackMs": 2045.0,
+      "estCentroidHz": 710,
+      "highFreqRatio": 0.176,
+      "warmthScore": 71,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "soft-air",
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-freesound-447910",
+      "file": "cc0-freesound-447910.ogg",
+      "title": "Plop!",
+      "category": "弹出",
+      "durationSec": 0.24,
+      "rmsDb": -16.6,
+      "peakDb": 0.5,
+      "crestDb": 17.1,
+      "attackMs": 1.0,
+      "estCentroidHz": 1055,
+      "highFreqRatio": 0.07,
+      "warmthScore": 71,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-toggle-001",
+      "file": "cc0-kenney-interface-toggle-001.ogg",
+      "title": "toggle_001",
+      "category": "点击",
+      "durationSec": 0.099,
+      "rmsDb": -11.8,
+      "peakDb": 0.2,
+      "crestDb": 12.0,
+      "attackMs": 1.0,
+      "estCentroidHz": 1515,
+      "highFreqRatio": 0.16,
+      "warmthScore": 71,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "soft-air"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-drop-003",
+      "file": "cc0-kenney-interface-drop-003.ogg",
+      "title": "drop_003",
+      "category": "弹出",
+      "durationSec": 0.185,
+      "rmsDb": -18.4,
+      "peakDb": 0.2,
+      "crestDb": 18.5,
+      "attackMs": 1.0,
+      "estCentroidHz": 348,
+      "highFreqRatio": 0.019,
+      "warmthScore": 69,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-drop-002",
+      "file": "cc0-kenney-interface-drop-002.ogg",
+      "title": "drop_002",
+      "category": "弹出",
+      "durationSec": 0.185,
+      "rmsDb": -18.6,
+      "peakDb": 0.1,
+      "crestDb": 18.7,
+      "attackMs": 1.0,
+      "estCentroidHz": 407,
+      "highFreqRatio": 0.02,
+      "warmthScore": 69,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-634690",
+      "file": "cc0-freesound-634690.ogg",
+      "title": "Lil Pip",
+      "category": "清脆提示",
+      "durationSec": 0.079,
+      "rmsDb": -19.9,
+      "peakDb": -0.6,
+      "crestDb": 19.4,
+      "attackMs": 1.0,
+      "estCentroidHz": 2046,
+      "highFreqRatio": 0.08,
+      "warmthScore": 68,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-258269",
+      "file": "cc0-freesound-258269.ogg",
+      "title": "Mouth pop",
+      "category": "弹出",
+      "durationSec": 0.26,
+      "rmsDb": -20.0,
+      "peakDb": -0.2,
+      "crestDb": 19.8,
+      "attackMs": 1.0,
+      "estCentroidHz": 566,
+      "highFreqRatio": 0.016,
+      "warmthScore": 67,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-drop-001",
+      "file": "cc0-kenney-interface-drop-001.ogg",
+      "title": "drop_001",
+      "category": "弹出",
+      "durationSec": 0.107,
+      "rmsDb": -19.8,
+      "peakDb": -0.3,
+      "crestDb": 19.5,
+      "attackMs": 1.0,
+      "estCentroidHz": 1458,
+      "highFreqRatio": 0.102,
+      "warmthScore": 67,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-scroll-002",
+      "file": "cc0-kenney-interface-scroll-002.ogg",
+      "title": "scroll_002",
+      "category": "转场",
+      "durationSec": 0.997,
+      "rmsDb": -21.1,
+      "peakDb": -0.0,
+      "crestDb": 21.1,
+      "attackMs": 1.0,
+      "estCentroidHz": 88,
+      "highFreqRatio": 0.016,
+      "warmthScore": 65,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-514833",
+      "file": "cc0-freesound-514833.ogg",
+      "title": "User interface menu sounds.wav",
+      "category": "弹出",
+      "durationSec": 3.793,
+      "rmsDb": -25.8,
+      "peakDb": -1.1,
+      "crestDb": 24.7,
+      "attackMs": 1190.0,
+      "estCentroidHz": 620,
+      "highFreqRatio": 0.248,
+      "warmthScore": 65,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "ambient-swell"
+      ]
+    },
+    {
+      "id": "cc0-kenney-ui-rollover2",
+      "file": "cc0-kenney-ui-rollover2.ogg",
+      "title": "rollover2",
+      "category": "界面提示",
+      "durationSec": 0.047,
+      "rmsDb": -22.5,
+      "peakDb": -1.4,
+      "crestDb": 21.1,
+      "attackMs": 1.0,
+      "estCentroidHz": 1195,
+      "highFreqRatio": 0.122,
+      "warmthScore": 65,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-pluck-001",
+      "file": "cc0-kenney-interface-pluck-001.ogg",
+      "title": "pluck_001",
+      "category": "弹出",
+      "durationSec": 0.097,
+      "rmsDb": -21.8,
+      "peakDb": -4.8,
+      "crestDb": 17.0,
+      "attackMs": 1.0,
+      "estCentroidHz": 1677,
+      "highFreqRatio": 0.207,
+      "warmthScore": 65,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-pluck-002",
+      "file": "cc0-kenney-interface-pluck-002.ogg",
+      "title": "pluck_002",
+      "category": "弹出",
+      "durationSec": 0.114,
+      "rmsDb": -21.5,
+      "peakDb": -5.2,
+      "crestDb": 16.3,
+      "attackMs": 1.0,
+      "estCentroidHz": 1688,
+      "highFreqRatio": 0.225,
+      "warmthScore": 64,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-788933",
+      "file": "cc0-freesound-788933.ogg",
+      "title": "Mouse_Click_1",
+      "category": "点击",
+      "durationSec": 0.123,
+      "rmsDb": -25.4,
+      "peakDb": -3.1,
+      "crestDb": 22.2,
+      "attackMs": 5.0,
+      "estCentroidHz": 1593,
+      "highFreqRatio": 0.184,
+      "warmthScore": 63,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-select-001",
+      "file": "cc0-kenney-interface-select-001.ogg",
+      "title": "select_001",
+      "category": "点击",
+      "durationSec": 0.037,
+      "rmsDb": -16.0,
+      "peakDb": -0.7,
+      "crestDb": 15.3,
+      "attackMs": 1.0,
+      "estCentroidHz": 2446,
+      "highFreqRatio": 0.228,
+      "warmthScore": 62,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-toggle-002",
+      "file": "cc0-kenney-interface-toggle-002.ogg",
+      "title": "toggle_002",
+      "category": "点击",
+      "durationSec": 0.094,
+      "rmsDb": -9.7,
+      "peakDb": 0.6,
+      "crestDb": 10.3,
+      "attackMs": 1.0,
+      "estCentroidHz": 2526,
+      "highFreqRatio": 0.225,
+      "warmthScore": 62,
+      "safeForEditorial": true,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-powerup2",
+      "file": "cc0-kenney-digital-powerup2.ogg",
+      "title": "powerUp2",
+      "category": "蓄力",
+      "durationSec": 0.177,
+      "rmsDb": -12.7,
+      "peakDb": -1.0,
+      "crestDb": 11.7,
+      "attackMs": 80.0,
+      "estCentroidHz": 2790,
+      "highFreqRatio": 0.301,
+      "warmthScore": 67,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "gentle-accent"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-confirmation-002",
+      "file": "cc0-kenney-interface-confirmation-002.ogg",
+      "title": "confirmation_002",
+      "category": "清脆提示",
+      "durationSec": 0.537,
+      "rmsDb": -13.9,
+      "peakDb": 0.1,
+      "crestDb": 14.0,
+      "attackMs": 1.0,
+      "estCentroidHz": 2862,
+      "highFreqRatio": 0.146,
+      "warmthScore": 66,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-digital-powerup1",
+      "file": "cc0-kenney-digital-powerup1.ogg",
+      "title": "powerUp1",
+      "category": "蓄力",
+      "durationSec": 0.952,
+      "rmsDb": -12.6,
+      "peakDb": -0.0,
+      "crestDb": 12.6,
+      "attackMs": 5.0,
+      "estCentroidHz": 2143,
+      "highFreqRatio": 0.288,
+      "warmthScore": 63,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-click-001",
+      "file": "cc0-kenney-interface-click-001.ogg",
+      "title": "click_001",
+      "category": "点击",
+      "durationSec": 0.094,
+      "rmsDb": -25.3,
+      "peakDb": -1.0,
+      "crestDb": 24.4,
+      "attackMs": 1.0,
+      "estCentroidHz": 312,
+      "highFreqRatio": 0.104,
+      "warmthScore": 60,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-select-003",
+      "file": "cc0-kenney-interface-select-003.ogg",
+      "title": "select_003",
+      "category": "点击",
+      "durationSec": 0.204,
+      "rmsDb": -15.6,
+      "peakDb": -0.2,
+      "crestDb": 15.4,
+      "attackMs": 5.0,
+      "estCentroidHz": 2089,
+      "highFreqRatio": 0.329,
+      "warmthScore": 59,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-447909",
+      "file": "cc0-freesound-447909.ogg",
+      "title": "Keyboard typing",
+      "category": "打字",
+      "durationSec": 3.799,
+      "rmsDb": -29.0,
+      "peakDb": -3.2,
+      "crestDb": 25.8,
+      "attackMs": 2950.0,
+      "estCentroidHz": 1357,
+      "highFreqRatio": 0.304,
+      "warmthScore": 58,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-702773",
+      "file": "cc0-freesound-702773.ogg",
+      "title": "Swipe.wav",
+      "category": "转场",
+      "durationSec": 0.836,
+      "rmsDb": -19.3,
+      "peakDb": -2.5,
+      "crestDb": 16.8,
+      "attackMs": 110.0,
+      "estCentroidHz": 3060,
+      "highFreqRatio": 0.405,
+      "warmthScore": 54,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-347561",
+      "file": "cc0-freesound-347561.ogg",
+      "title": "Micheal Bay Hit",
+      "category": "重音",
+      "durationSec": 3.999,
+      "rmsDb": -11.9,
+      "peakDb": -0.5,
+      "crestDb": 11.4,
+      "attackMs": 1240.0,
+      "estCentroidHz": 167,
+      "highFreqRatio": 0.002,
+      "warmthScore": 53,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-sci-computernoise-002",
+      "file": "cc0-kenney-sci-computernoise-002.ogg",
+      "title": "computerNoise_002",
+      "category": "故障",
+      "durationSec": 3.998,
+      "rmsDb": -10.6,
+      "peakDb": -0.4,
+      "crestDb": 10.2,
+      "attackMs": 190.0,
+      "estCentroidHz": 767,
+      "highFreqRatio": 0.032,
+      "warmthScore": 53,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-sci-computernoise-000",
+      "file": "cc0-kenney-sci-computernoise-000.ogg",
+      "title": "computerNoise_000",
+      "category": "故障",
+      "durationSec": 3.999,
+      "rmsDb": -6.9,
+      "peakDb": -0.1,
+      "crestDb": 6.9,
+      "attackMs": 290.0,
+      "estCentroidHz": 986,
+      "highFreqRatio": 0.05,
+      "warmthScore": 53,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-freesound-402451",
+      "file": "cc0-freesound-402451.ogg",
+      "title": "Fast Forward",
+      "category": "故障",
+      "durationSec": 3.991,
+      "rmsDb": -17.2,
+      "peakDb": -2.4,
+      "crestDb": 14.7,
+      "attackMs": 3105.0,
+      "estCentroidHz": 1205,
+      "highFreqRatio": 0.05,
+      "warmthScore": 53,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-confirmation-003",
+      "file": "cc0-kenney-interface-confirmation-003.ogg",
+      "title": "confirmation_003",
+      "category": "清脆提示",
+      "durationSec": 0.313,
+      "rmsDb": -14.2,
+      "peakDb": 0.2,
+      "crestDb": 14.4,
+      "attackMs": 1.0,
+      "estCentroidHz": 3405,
+      "highFreqRatio": 0.231,
+      "warmthScore": 53,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-222517",
+      "file": "cc0-freesound-222517.ogg",
+      "title": "Dramatic Hit",
+      "category": "重音",
+      "durationSec": 3.978,
+      "rmsDb": -16.7,
+      "peakDb": -0.3,
+      "crestDb": 16.4,
+      "attackMs": 320.0,
+      "estCentroidHz": 157,
+      "highFreqRatio": 0.004,
+      "warmthScore": 52,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-freesound-867126",
+      "file": "cc0-freesound-867126.ogg",
+      "title": "Short Glitch Riser SFX",
+      "category": "蓄力",
+      "durationSec": 2.018,
+      "rmsDb": -22.6,
+      "peakDb": -5.2,
+      "crestDb": 17.4,
+      "attackMs": 955.0,
+      "estCentroidHz": 975,
+      "highFreqRatio": 0.03,
+      "warmthScore": 51,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-freesound-396161",
+      "file": "cc0-freesound-396161.ogg",
+      "title": "Scary Hits & Risers 001",
+      "category": "蓄力",
+      "durationSec": 5.968,
+      "rmsDb": -20.2,
+      "peakDb": -2.0,
+      "crestDb": 18.2,
+      "attackMs": 500.0,
+      "estCentroidHz": 563,
+      "highFreqRatio": 0.009,
+      "warmthScore": 50,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-freesound-396160",
+      "file": "cc0-freesound-396160.ogg",
+      "title": "Scary Hits & Risers 002",
+      "category": "蓄力",
+      "durationSec": 5.978,
+      "rmsDb": -20.6,
+      "peakDb": -2.2,
+      "crestDb": 18.4,
+      "attackMs": 515.0,
+      "estCentroidHz": 807,
+      "highFreqRatio": 0.022,
+      "warmthScore": 49,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-impact-impactpunch-heavy-001",
+      "file": "cc0-kenney-impact-impactpunch-heavy-001.ogg",
+      "title": "impactPunch_heavy_001",
+      "category": "重音",
+      "durationSec": 0.439,
+      "rmsDb": -15.4,
+      "peakDb": 0.2,
+      "crestDb": 15.6,
+      "attackMs": 10.0,
+      "estCentroidHz": 101,
+      "highFreqRatio": 0.002,
+      "warmthScore": 48,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-freesound-144546",
+      "file": "cc0-freesound-144546.ogg",
+      "title": "touchS.wav",
+      "category": "故障",
+      "durationSec": 3.988,
+      "rmsDb": -24.9,
+      "peakDb": -5.3,
+      "crestDb": 19.5,
+      "attackMs": 3140.0,
+      "estCentroidHz": 589,
+      "highFreqRatio": 0.025,
+      "warmthScore": 48,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-freesound-528561",
+      "file": "cc0-freesound-528561.ogg",
+      "title": "Soft UI Button Click",
+      "category": "节拍滴答",
+      "durationSec": 0.073,
+      "rmsDb": -15.1,
+      "peakDb": -1.4,
+      "crestDb": 13.7,
+      "attackMs": 1.0,
+      "estCentroidHz": 3414,
+      "highFreqRatio": 0.281,
+      "warmthScore": 48,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-671105",
+      "file": "cc0-freesound-671105.ogg",
+      "title": "Classic Click",
+      "category": "点击",
+      "durationSec": 0.09,
+      "rmsDb": -22.2,
+      "peakDb": -2.7,
+      "crestDb": 19.5,
+      "attackMs": 1.0,
+      "estCentroidHz": 3054,
+      "highFreqRatio": 0.283,
+      "warmthScore": 46,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-maximize-005",
+      "file": "cc0-kenney-interface-maximize-005.ogg",
+      "title": "maximize_005",
+      "category": "转场",
+      "durationSec": 0.5,
+      "rmsDb": -17.8,
+      "peakDb": -2.0,
+      "crestDb": 15.8,
+      "attackMs": 265.0,
+      "estCentroidHz": 3502,
+      "highFreqRatio": 0.608,
+      "warmthScore": 44,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-ui-rollover3",
+      "file": "cc0-kenney-ui-rollover3.ogg",
+      "title": "rollover3",
+      "category": "界面提示",
+      "durationSec": 0.064,
+      "rmsDb": -18.9,
+      "peakDb": -4.9,
+      "crestDb": 14.0,
+      "attackMs": 35.0,
+      "estCentroidHz": 3600,
+      "highFreqRatio": 0.499,
+      "warmthScore": 43,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-maximize-001",
+      "file": "cc0-kenney-interface-maximize-001.ogg",
+      "title": "maximize_001",
+      "category": "弹出",
+      "durationSec": 0.253,
+      "rmsDb": -12.2,
+      "peakDb": -0.8,
+      "crestDb": 11.4,
+      "attackMs": 215.0,
+      "estCentroidHz": 3642,
+      "highFreqRatio": 0.601,
+      "warmthScore": 43,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-tick-001",
+      "file": "cc0-kenney-interface-tick-001.ogg",
+      "title": "tick_001",
+      "category": "点击",
+      "durationSec": 0.011,
+      "rmsDb": -19.9,
+      "peakDb": -5.5,
+      "crestDb": 14.4,
+      "attackMs": 1.0,
+      "estCentroidHz": 3088,
+      "highFreqRatio": 0.383,
+      "warmthScore": 41,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-minimize-002",
+      "file": "cc0-kenney-interface-minimize-002.ogg",
+      "title": "minimize_002",
+      "category": "转场",
+      "durationSec": 0.253,
+      "rmsDb": -10.5,
+      "peakDb": -1.2,
+      "crestDb": 9.3,
+      "attackMs": 15.0,
+      "estCentroidHz": 3859,
+      "highFreqRatio": 0.626,
+      "warmthScore": 41,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-416777",
+      "file": "cc0-freesound-416777.ogg",
+      "title": "digital_typing.wav",
+      "category": "打字",
+      "durationSec": 1.0,
+      "rmsDb": -14.3,
+      "peakDb": -2.6,
+      "crestDb": 11.7,
+      "attackMs": 30.0,
+      "estCentroidHz": 3901,
+      "highFreqRatio": 0.631,
+      "warmthScore": 41,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-349504",
+      "file": "cc0-freesound-349504.ogg",
+      "title": "Triangle_Open_04",
+      "category": "清脆提示",
+      "durationSec": 3.545,
+      "rmsDb": -30.9,
+      "peakDb": -10.2,
+      "crestDb": 20.7,
+      "attackMs": 1.0,
+      "estCentroidHz": 2708,
+      "highFreqRatio": 0.366,
+      "warmthScore": 39,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-maximize-002",
+      "file": "cc0-kenney-interface-maximize-002.ogg",
+      "title": "maximize_002",
+      "category": "弹出",
+      "durationSec": 0.256,
+      "rmsDb": -10.4,
+      "peakDb": 6.5,
+      "crestDb": 16.9,
+      "attackMs": 205.0,
+      "estCentroidHz": 3871,
+      "highFreqRatio": 0.63,
+      "warmthScore": 39,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-glitch-002",
+      "file": "cc0-kenney-interface-glitch-002.ogg",
+      "title": "glitch_002",
+      "category": "故障",
+      "durationSec": 0.024,
+      "rmsDb": -12.6,
+      "peakDb": -1.7,
+      "crestDb": 10.8,
+      "attackMs": 1.0,
+      "estCentroidHz": 716,
+      "highFreqRatio": 0.116,
+      "warmthScore": 38,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-freesound-339521",
+      "file": "cc0-freesound-339521.ogg",
+      "title": "VHS Rewind/Forward and Eject",
+      "category": "故障",
+      "durationSec": 3.976,
+      "rmsDb": -30.3,
+      "peakDb": -0.8,
+      "crestDb": 29.5,
+      "attackMs": 510.0,
+      "estCentroidHz": 838,
+      "highFreqRatio": 0.104,
+      "warmthScore": 38,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-sci-computernoise-001",
+      "file": "cc0-kenney-sci-computernoise-001.ogg",
+      "title": "computerNoise_001",
+      "category": "故障",
+      "durationSec": 3.999,
+      "rmsDb": -7.9,
+      "peakDb": -0.3,
+      "crestDb": 7.7,
+      "attackMs": 1.0,
+      "estCentroidHz": 989,
+      "highFreqRatio": 0.048,
+      "warmthScore": 38,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-impact-impactpunch-heavy-000",
+      "file": "cc0-kenney-impact-impactpunch-heavy-000.ogg",
+      "title": "impactPunch_heavy_000",
+      "category": "重音",
+      "durationSec": 0.548,
+      "rmsDb": -16.2,
+      "peakDb": 0.2,
+      "crestDb": 16.4,
+      "attackMs": 1.0,
+      "estCentroidHz": 82,
+      "highFreqRatio": 0.001,
+      "warmthScore": 37,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-scroll-001",
+      "file": "cc0-kenney-interface-scroll-001.ogg",
+      "title": "scroll_001",
+      "category": "转场",
+      "durationSec": 0.957,
+      "rmsDb": -24.9,
+      "peakDb": -0.7,
+      "crestDb": 24.2,
+      "attackMs": 1.0,
+      "estCentroidHz": 1154,
+      "highFreqRatio": 0.416,
+      "warmthScore": 34,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.1,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-glass-001",
+      "file": "cc0-kenney-interface-glass-001.ogg",
+      "title": "glass_001",
+      "category": "清脆提示",
+      "durationSec": 0.273,
+      "rmsDb": -18.8,
+      "peakDb": -0.3,
+      "crestDb": 18.5,
+      "attackMs": 1.0,
+      "estCentroidHz": 1904,
+      "highFreqRatio": 0.133,
+      "warmthScore": 34,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-glass-002",
+      "file": "cc0-kenney-interface-glass-002.ogg",
+      "title": "glass_002",
+      "category": "清脆提示",
+      "durationSec": 0.143,
+      "rmsDb": -18.9,
+      "peakDb": -0.2,
+      "crestDb": 18.7,
+      "attackMs": 1.0,
+      "estCentroidHz": 1307,
+      "highFreqRatio": 0.142,
+      "warmthScore": 33,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-freesound-571513",
+      "file": "cc0-freesound-571513.ogg",
+      "title": "Soft-Notifications - Bell - Ding-Dong.mp3",
+      "category": "清脆提示",
+      "durationSec": 0.692,
+      "rmsDb": -25.0,
+      "peakDb": -6.5,
+      "crestDb": 18.5,
+      "attackMs": 150.0,
+      "estCentroidHz": 2404,
+      "highFreqRatio": 0.329,
+      "warmthScore": 29,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-ui-rollover1",
+      "file": "cc0-kenney-ui-rollover1.ogg",
+      "title": "rollover1",
+      "category": "界面提示",
+      "durationSec": 0.181,
+      "rmsDb": -26.1,
+      "peakDb": -3.0,
+      "crestDb": 23.1,
+      "attackMs": 5.0,
+      "estCentroidHz": 3316,
+      "highFreqRatio": 0.433,
+      "warmthScore": 28,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-745291",
+      "file": "cc0-freesound-745291.ogg",
+      "title": "Ceramic clack / glass hit",
+      "category": "重音",
+      "durationSec": 0.26,
+      "rmsDb": -24.1,
+      "peakDb": -0.7,
+      "crestDb": 23.3,
+      "attackMs": 1.0,
+      "estCentroidHz": 1020,
+      "highFreqRatio": 0.084,
+      "warmthScore": 27,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.12,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    },
+    {
+      "id": "cc0-kenney-interface-minimize-001",
+      "file": "cc0-kenney-interface-minimize-001.ogg",
+      "title": "minimize_001",
+      "category": "转场",
+      "durationSec": 0.252,
+      "rmsDb": -12.4,
+      "peakDb": -1.3,
+      "crestDb": 11.0,
+      "attackMs": 1.0,
+      "estCentroidHz": 3645,
+      "highFreqRatio": 0.601,
+      "warmthScore": 27,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-683048",
+      "file": "cc0-freesound-683048.ogg",
+      "title": "Click / Tick",
+      "category": "节拍滴答",
+      "durationSec": 0.021,
+      "rmsDb": -16.8,
+      "peakDb": -0.2,
+      "crestDb": 16.6,
+      "attackMs": 1.0,
+      "estCentroidHz": 4598,
+      "highFreqRatio": 0.844,
+      "warmthScore": 18,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-511418",
+      "file": "cc0-freesound-511418.ogg",
+      "title": "Data Reveal Sound",
+      "category": "打字",
+      "durationSec": 2.03,
+      "rmsDb": -30.6,
+      "peakDb": -3.3,
+      "crestDb": 27.3,
+      "attackMs": 795.0,
+      "estCentroidHz": 5054,
+      "highFreqRatio": 0.888,
+      "warmthScore": 15,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "general-fx"
+      ]
+    },
+    {
+      "id": "cc0-freesound-856168",
+      "file": "cc0-freesound-856168.ogg",
+      "title": "Cyberpunk Glitch Hologram Transition Whoosh",
+      "category": "转场",
+      "durationSec": 1.798,
+      "rmsDb": -22.2,
+      "peakDb": -3.4,
+      "crestDb": 18.8,
+      "attackMs": 605.0,
+      "estCentroidHz": 4118,
+      "highFreqRatio": 0.55,
+      "warmthScore": 0,
+      "safeForEditorial": false,
+      "recommendedVolume": 0.08,
+      "moodTags": [
+        "harsh-blocked"
+      ]
+    }
+  ]
+}

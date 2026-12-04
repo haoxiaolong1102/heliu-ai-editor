@@ -1,0 +1,13 @@
+萌样剪辑工作台 · 内置示例素材
+
+moon-phase.mp4, moon-phase.jpg
+NASA's Scientific Visualization Studio — Moon Phase and Libration, 2025
+https://svs.gsfc.nasa.gov/5415/
+Visualizer: Ernie Wright. Scientist: Noah Petro. Producer: James Tralie.
+Public domain visualization. NASA SVS reuse guidance: https://svs.gsfc.nasa.gov/help/
+The 6-second, silent MP4 excerpt is 00:18–00:24 of the plain 720p version, re-encoded for playback. The poster is a resized frame of that excerpt. No original audio or NASA marks were incorporated.
+Original: https://svs.gsfc.nasa.gov/vis/a000000/a005400/a005415/phases_2025_plain_720p30.mp4
+
+lunar-steps.mp3
+Lunar Steps (月面漫步) — original synthesized demonstration music for 萌样剪辑工作台.
+The arpeggios and resolving chord were rendered from newly authored note events without imported recordings.

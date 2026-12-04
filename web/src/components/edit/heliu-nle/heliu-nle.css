@@ -1,0 +1,1301 @@
+/* ============================================================================
+ * HeliuNLE Pro — Carbon Neutral Studio Theme (Clean-Room Pro NLE Layout)
+ * ============================================================================ */
+
+.heliu-nle-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #0e0e10;
+  color: #ececf0;
+  overflow: hidden;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', system-ui, sans-serif;
+}
+
+.heliu-nle-upper {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* --- Left Horizontal-Tab Resource & Script Panel --- */
+.heliu-nle-drawer {
+  width: 314px;
+  min-width: 280px;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: #141417;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.heliu-nle-toptabs {
+  height: 38px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #141417;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.heliu-nle-toptabs::-webkit-scrollbar {
+  display: none;
+}
+
+.heliu-nle-toptab {
+  position: relative;
+  height: 38px;
+  padding: 0 5px;
+  border: 0;
+  background: transparent;
+  color: #8b8b96;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color 120ms;
+}
+
+.heliu-nle-toptab:hover {
+  color: #e4e4ec;
+}
+
+.heliu-nle-toptab[data-active='true'] {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.heliu-nle-toptab[data-active='true']::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #e07b42;
+}
+
+.heliu-nle-drawer-head {
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c8c8d2;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.heliu-nle-drawer-head > span {
+  white-space: nowrap;
+}
+
+.heliu-nle-drawer-subbar {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.heliu-nle-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heliu-nle-empty {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #7c7c88;
+  text-align: center;
+  padding: 18px 12px;
+}
+
+.heliu-nle-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b8b96;
+  margin-top: 4px;
+}
+
+/* Visual Media Pool Tiles (Zero wrapping / squished badges!) */
+.heliu-nle-media-tile {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #1a1a1e;
+  transition: border-color 120ms, background 120ms;
+}
+
+.heliu-nle-media-tile:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #1f1f24;
+}
+
+.heliu-nle-media-thumb {
+  position: relative;
+  width: 72px;
+  height: 54px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0d0d10;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.heliu-nle-media-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.heliu-nle-media-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7c7c88;
+  background: #17171b;
+}
+
+.heliu-nle-media-thumb-fallback[data-kind='audio'] {
+  color: #56c278;
+  background: rgba(74, 168, 101, 0.12);
+}
+
+.heliu-nle-thumb-tag {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.88);
+  color: #071b13;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.heliu-nle-thumb-tag[data-tone='warn'] {
+  background: rgba(245, 158, 11, 0.9);
+  color: #1c1204;
+}
+
+.heliu-nle-media-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.heliu-nle-media-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+/* Generic Compact Cards (SFX / Captions / Transitions / FX) */
+.heliu-nle-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #1a1a1e;
+}
+
+.heliu-nle-card[data-active='true'] {
+  border-color: rgba(224, 123, 66, 0.6);
+  background: rgba(224, 123, 66, 0.09);
+}
+
+.heliu-nle-card-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.heliu-nle-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.heliu-nle-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: #222227;
+  color: #dcdce4;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms, color 120ms;
+}
+
+.heliu-nle-mini-btn:hover {
+  background: #2c2c33;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.heliu-nle-mini-btn[data-primary='true'] {
+  background: rgba(224, 123, 66, 0.2);
+  border-color: rgba(224, 123, 66, 0.55);
+  color: #ffd3b6;
+}
+
+.heliu-nle-mini-btn[data-primary='true']:hover {
+  background: rgba(224, 123, 66, 0.34);
+  color: #ffffff;
+}
+
+.heliu-nle-audition-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #232329;
+  color: #ececf0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.heliu-nle-audition-btn:hover {
+  background: rgba(224, 123, 66, 0.28);
+  border-color: #e07b42;
+}
+
+.heliu-nle-media-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ececf2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heliu-nle-media-meta {
+  font-size: 10.5px;
+  color: #82828e;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.heliu-nle-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(52, 211, 153, 0.15);
+  color: #4ade80;
+}
+
+.heliu-nle-badge[data-tone='warn'] {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+.heliu-nle-badge[data-tone='accent'] {
+  background: rgba(224, 123, 66, 0.18);
+  color: #f4a272;
+}
+
+/* Script / Transcript-based Editor Rows (ChatCut Signature!) */
+.heliu-nle-script-row {
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #18181c;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 120ms, background 120ms;
+}
+
+.heliu-nle-script-row[data-active='true'] {
+  border-color: rgba(224, 123, 66, 0.72);
+  background: rgba(224, 123, 66, 0.1);
+}
+
+.heliu-nle-script-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.heliu-nle-script-ts {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: #8b8b96;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.heliu-nle-script-row[data-active='true'] .heliu-nle-script-ts {
+  color: #f4a272;
+}
+
+.heliu-nle-script-del {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 0;
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  font-size: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.heliu-nle-script-del:hover {
+  background: rgba(239, 68, 68, 0.3);
+  color: #ffffff;
+}
+
+.heliu-nle-script-input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #ededf2;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 1px 0;
+}
+
+.heliu-nle-caption-preview {
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heliu-nle-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.heliu-nle-pill {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: #8e8e98;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.heliu-nle-pill[data-active='true'] {
+  background: rgba(224, 123, 66, 0.22);
+  border-color: rgba(224, 123, 66, 0.6);
+  color: #ffffff;
+}
+
+.heliu-nle-look-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.heliu-nle-look-card {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 6px;
+  background: #1a1a1e;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.heliu-nle-look-swatch {
+  height: 36px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.heliu-nle-look-title {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Center/Right Pro Video Preview Stage --- */
+.heliu-nle-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b0b0d;
+  position: relative;
+}
+
+.heliu-nle-stage-head {
+  height: 38px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #141417;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.heliu-nle-stage-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f0f0f4;
+  white-space: nowrap;
+}
+
+.heliu-nle-stage-meta {
+  font-size: 11px;
+  color: #7c7c88;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+
+.heliu-nle-proxy-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #6ee7b7;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.heliu-nle-proxy-dot i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #22c55e;
+  display: inline-block;
+}
+
+.heliu-nle-stage-canvas-wrap {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  overflow: hidden;
+  background: #09090b;
+}
+
+.heliu-nle-canvas-holder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+}
+
+.heliu-nle-stage-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  background: #050507;
+}
+
+.heliu-nle-gizmo-box {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(245, 158, 11, 0.9);
+  box-sizing: border-box;
+  cursor: move;
+  transform-origin: center center;
+}
+
+.heliu-nle-gizmo-label {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(14, 14, 18, 0.84);
+  color: #fbbf24;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.heliu-nle-gizmo-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #fbbf24;
+  border: 1.5px solid #111;
+  border-radius: 2px;
+  cursor: nwse-resize;
+}
+
+.heliu-nle-gizmo-handle.tl { top: -4.5px; left: -4.5px; }
+.heliu-nle-gizmo-handle.tr { top: -4.5px; right: -4.5px; cursor: nesw-resize; }
+.heliu-nle-gizmo-handle.bl { bottom: -4.5px; left: -4.5px; cursor: nesw-resize; }
+.heliu-nle-gizmo-handle.br { bottom: -4.5px; right: -4.5px; }
+
+/* --- Draggable Horizontal Splitter --- */
+.heliu-nle-splitter {
+  height: 5px;
+  cursor: row-resize;
+  background: #141417;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  transition: background 120ms;
+}
+
+.heliu-nle-splitter:hover {
+  background: rgba(224, 123, 66, 0.45);
+}
+
+/* --- Unified Single Transport + Timeline Toolbar --- */
+.heliu-nle-transport-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.heliu-nle-transport-center {
+  gap: 5px;
+}
+
+.heliu-nle-sep {
+  width: 1px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+.heliu-nle-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #c8c8d2;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+
+.heliu-nle-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.heliu-nle-icon-btn[data-active='true'] {
+  background: rgba(224, 123, 66, 0.2);
+  border-color: rgba(224, 123, 66, 0.55);
+  color: #ffd3b6;
+}
+
+.heliu-nle-icon-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.heliu-nle-play-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #25252b;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms;
+}
+
+.heliu-nle-play-btn:hover {
+  background: #32323a;
+}
+
+.heliu-nle-play-btn[data-active='true'] {
+  background: #e07b42;
+  border-color: #e07b42;
+  color: #ffffff;
+}
+
+.heliu-nle-timecode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #e6e6ee;
+  margin-left: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.heliu-nle-timecode-sep {
+  color: #6b6b76;
+  margin: 0 2px;
+}
+
+.heliu-nle-cc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1f1f24;
+  color: #9e9ea8;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.heliu-nle-cc-pill[data-active='true'] {
+  background: #26262d;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f4f4f6;
+}
+
+/* --- On-Demand Right 5-Tab Pro Inspector --- */
+.heliu-nle-inspector {
+  width: 268px;
+  min-width: 248px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.heliu-nle-inspector-title {
+  height: 38px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.heliu-nle-insp-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  padding: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.heliu-nle-insp-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 2px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #8b8b96;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.heliu-nle-insp-tab:hover {
+  color: #e4e4ec;
+}
+
+.heliu-nle-insp-tab[data-active='true'] {
+  background: rgba(224, 123, 66, 0.2);
+  color: #ffd3b6;
+}
+
+.heliu-nle-insp-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.heliu-nle-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: #d4d4dc;
+}
+
+.heliu-nle-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: #8e8e98;
+}
+
+.heliu-nle-field input[type='number'],
+.heliu-nle-field textarea,
+.heliu-nle-field input[type='text'] {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #101013;
+  color: #f2f2f5;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.heliu-nle-field input[type='color'] {
+  width: 100%;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  cursor: pointer;
+}
+
+.heliu-nle-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* --- Bottom Timeline Dock --- */
+.heliu-nle-lower {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  background: #111113;
+  flex-shrink: 0;
+}
+
+.heliu-nle-tl-toolbar {
+  height: 40px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: #141417;
+  font-size: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.heliu-nle-tl-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.heliu-nle-timeline-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+
+/* --- Director Taste Control Panel (审美定调台) --- */
+.heliu-taste-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.heliu-taste-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.heliu-taste-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #b8b8c4;
+  letter-spacing: 0.02em;
+}
+
+.heliu-taste-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.heliu-taste-chip {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  color: #a8a8b5;
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.heliu-taste-chip:hover {
+  color: #f0f0f5;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.heliu-taste-chip[data-active='true'] {
+  background: rgba(224, 123, 66, 0.2);
+  border-color: rgba(224, 123, 66, 0.72);
+  color: #ffe2cc;
+  font-weight: 600;
+}
+
+.heliu-taste-note {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #8f8f9d;
+  padding-top: 2px;
+}
+
+.heliu-taste-lut-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.heliu-taste-lut-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  color: #d4d4df;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: all 140ms ease;
+}
+
+.heliu-taste-lut-btn:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.heliu-taste-lut-btn[data-active='true'] {
+  background: rgba(224, 123, 66, 0.16);
+  border-color: rgba(224, 123, 66, 0.72);
+}
+
+.heliu-taste-lut-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.heliu-taste-lut-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.heliu-taste-lut-text strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ececf2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heliu-taste-lut-text small {
+  font-size: 10px;
+  color: #868694;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heliu-taste-audit {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.38);
+  background: rgba(239, 68, 68, 0.09);
+  font-size: 11px;
+  line-height: 1.5;
+  color: #fecaca;
+}
+
+.heliu-taste-audit[data-pass='true'] {
+  border-color: rgba(34, 197, 94, 0.36);
+  background: rgba(34, 197, 94, 0.09);
+  color: #bbf7d0;
+}
+
+.heliu-taste-audit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.heliu-taste-audit-list {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 3px;
+}
+
+.heliu-taste-audit-ok {
+  opacity: 0.9;
+}
+
+.heliu-taste-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(224, 123, 66, 0.65);
+  background: linear-gradient(135deg, rgba(224, 123, 66, 0.28), rgba(212, 166, 74, 0.22));
+  color: #fff3e6;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.heliu-taste-apply-btn:hover {
+  background: linear-gradient(135deg, rgba(224, 123, 66, 0.42), rgba(212, 166, 74, 0.34));
+}
+
+.heliu-taste-stage-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 123, 66, 0.36);
+  background: rgba(224, 123, 66, 0.12);
+  color: #ffd7ba;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.heliu-taste-stage-pill:hover {
+  background: rgba(224, 123, 66, 0.22);
+}
+
+/* Xiaoyuan Canvas Theme Gallery (小圆画布 12 套开源主题) */
+.heliu-canvas-panel {
+  gap: 10px;
+}
+
+.heliu-canvas-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.heliu-canvas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.heliu-canvas-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1a1a20;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.heliu-canvas-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.heliu-canvas-card[data-active='true'] {
+  border-color: rgba(224, 123, 66, 0.82);
+  box-shadow: 0 0 0 1px rgba(224, 123, 66, 0.35);
+}
+
+.heliu-canvas-thumb-btn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: #101218;
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+}
+
+.heliu-canvas-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 180ms ease;
+}
+
+.heliu-canvas-card:hover .heliu-canvas-thumb-btn img {
+  transform: scale(1.03);
+}
+
+.heliu-canvas-thumb-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+.heliu-canvas-active-tag {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(224, 123, 66, 0.92);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.heliu-canvas-card-meta {
+  padding: 6px 7px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.heliu-canvas-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.heliu-canvas-card-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ececf2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heliu-canvas-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.heliu-canvas-swatches i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-block;
+}
+
+.heliu-canvas-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.heliu-canvas-card-actions .heliu-nle-mini-btn {
+  flex: 1;
+  justify-content: center;
+  padding: 2px 5px;
+  font-size: 10.5px;
+}
+
+.heliu-canvas-credit {
+  font-size: 10px;
+  line-height: 1.45;
+  color: #747482;
+  text-align: center;
+  padding: 4px 2px 8px;
+}
+
+/* AI Media Pool Sort & Rename Linkage */
+.heliu-media-plan-banner {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(224, 123, 66, 0.42);
+  background: rgba(224, 123, 66, 0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.heliu-media-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #ffd7ba;
+}
+
+.heliu-media-plan-head span {
+  font-size: 10.5px;
+  color: #c8c8d2;
+}
+
+.heliu-media-plan-summary {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #e4e4ec;
+}
+
+.heliu-nle-media-tile[data-rejected='true'] {
+  opacity: 0.56;
+  border-style: dashed;
+}
+
+.heliu-nle-seq-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(14, 15, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.heliu-nle-seq-badge[data-rejected='true'] {
+  background: rgba(185, 28, 28, 0.86);
+  border-color: rgba(252, 165, 165, 0.4);
+  color: #fee2e2;
+}
+
+.heliu-nle-media-script {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #a6a6b6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

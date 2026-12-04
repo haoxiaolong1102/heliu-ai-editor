@@ -1,0 +1,462 @@
+{
+  "revision": "bdd94be16d60fa8f",
+  "upstream": "https://vincentwei1021.github.io/video-shotcraft/",
+  "cards": [
+    {
+      "name": "bottom-push-stack-wipe",
+      "summary": "底边上推换章——新场景连底色整屏从底边向上推入，把旧场景物理顶出画外，连推数章各配一种饱和底色，内容钉死在各自色底坐标系里随底色走",
+      "use": "多章节产品片的换章骨架（每章一个卖点一种底色）；需要\"翻页节奏感\"贯穿全片的段落切换",
+      "duration": "demo 三连推 170f（~5.7s）；单次推入 26f + 章内 hold ~1.2s",
+      "energy": "中",
+      "intention": "wipe-transitions 是一条边界扫过、新旧页都不动；page-turn 是旧页对开门 裂开滑出。本卡是第三种物性：**新章把旧章顶出去**——两屏刚性接触、同速 同向位移，像自动售货机压栈。命门是\"连底色整屏走\"：底色+窗口卡+装饰 条焊成一块整料从底边推入，观众读到\"换了个世界\"而不是\"换了张卡\"。 重 ease-out（快进慢停）给推入一个\"哐\"的落位感；上缘 40px 接缝阴影 是两屏物理接触的证据。连推三章且底色饱和度拉满，换章本身就成了全片 的节拍器——slack 原片全片就靠这一招做骨架。",
+      "source": "references/shots/transition/bottom-push-stack-wipe.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "bottom-push-stack-wipe",
+          "label": "bottom-push-stack-wipe",
+          "description": "底边上推换章——新场景连底色整屏从底边向上推入，把旧场景物理顶出画外，连推数章各配一种饱和底色，内容钉死在各自色底坐标系里随底色走",
+          "media": {
+            "url": "./media/bottom-push-stack-wipe.mp4?v=1790980736775",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/bottom-push-stack-wipe.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "card-flip-reveal",
+      "summary": "功能卡 3D 翻面揭示——卡片沿 Y 轴翻 180°，正面 UI 翻到侧棱最薄处掠过一道随角度移动的受光，背面揭出大号结论数字，逐张错峰扫过整排",
+      "use": "\"功能→成果\"的成对叙事：一排功能卡逐张翻出各自的指标/结论；元素级转场卡",
+      "duration": "全程 150f（~5s，含 hold）；单卡 4f 预备 + 16f 翻 + ~10f 弹簧落定，三卡错峰 12f",
+      "energy": "中高",
+      "intention": "库内\"翻\"字辈已有 wipe-transitions 百叶窗（叶片逐条翻面，讲换页）。 本卡是**语义翻面**：一张卡的正反两面是一对因果——正面是功能界面， 背面是它带来的数字结论。翻面动作本身 就是\"所以呢？\"的回答，Apple bento 段落的标准语法。逐张错峰 10f 扫过 一排，三张卡三个数字节奏读作\"成果连报\"。",
+      "source": "references/shots/transition/card-flip-reveal.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "card-flip-reveal",
+          "label": "card-flip-reveal",
+          "description": "功能卡 3D 翻面揭示——卡片沿 Y 轴翻 180°，正面 UI 翻到侧棱最薄处掠过一道随角度移动的受光，背面揭出大号结论数字，逐张错峰扫过整排",
+          "media": {
+            "url": "./media/card-flip-reveal.mp4?v=1790980736781",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/card-flip-reveal.md",
+      "category": "transition",
+      "tags": [
+        "transition",
+        "data"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "card-flock-tumble",
+      "summary": "三张 UI 页卡从侧棱薄边 3D 翻飞成阶梯站定（全程清晰、样条连续丝滑），站定后保持慢转不停，快速收束吸入中心，炸出单个湍流烟雾环扩散，巨字横贯收场",
+      "use": "能量高潮段（功能页群→品牌口号的爆点转场）；霓虹/极光暗场调性；\"多页面能力\"收束成一句话的段落",
+      "duration": "翻飞 ~1.5s + 慢转展示 ~0.3s + 收束 0.3s + 烟环+巨字 ~2s；全段 4.5s",
+      "energy": "极高（全片能量顶点用）",
+      "intention": "三张页卡像被甩出的扑克在 3D 空间翻飞列队，站定亮相后被瞬间 吸入中心，炸出一圈烟雾环，品牌巨字穿环而出——\"能力展示→能量 坍缩→口号爆发\"一气呵成。命门有三：**丝滑**（侧棱→翻飞→站定 一条 Catmull-Rom 样条导数连续，分段插值的顿挫会被读出来）、 **不许停**（站定后保持低角速度慢转到收束，静止段被裁\"不要停住， 保持旋转\"——高潮段没有静帧）、**全程清晰**（motion blur/景深糊 全删，被裁\"不要加模糊效果\"）。",
+      "source": "references/shots/transition/card-flock-tumble.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "card-flock-tumble",
+          "label": "card-flock-tumble",
+          "description": "三张 UI 页卡从侧棱薄边 3D 翻飞成阶梯站定（全程清晰、样条连续丝滑），站定后保持慢转不停，快速收束吸入中心，炸出单个湍流烟雾环扩散，巨字横贯收场",
+          "media": {
+            "url": "./media/card-flock-tumble.mp4?v=1790980736782",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/card-flock-tumble.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "circle-match-iris",
+      "summary": "圆心匹配光圈切——光圈从页面上圆形元素的圆心炸开，圈内新页的圆形图表接在同一个圆上；匹配剪辑给光圈一个语义锚点",
+      "use": "前景有圆形元素（头像/图标/圆钮）、后景有圆形主体（donut 图/圆环进度）的接缝；转场技法卡",
+      "duration": "5.5s / 165f（入场+定睛 40f + 蓄力 7f + 接圆开圈 37f + sweep 58f + 静止 47f）",
+      "energy": "中高",
+      "intention": "普通 iris 光圈（词汇表原条目）从任意点开圈，观众只读到\"换页了\"。 本卡把它和 match-cut 焊死：光圈必须从前景一个**真实圆形元素**的圆心 炸开，圈内长出的新页里有个圆形图表恰好接在同一个圆上——观众看到的 是\"头像的圆变成了图表的圆\"，圆形本身完成叙事（这个人→这个人的数据）。 这是 match-cut 在 UI 语境里的落地形态：不靠构图巧合，靠语义圆对圆。 与穿越三式同属\"后景在前景里预先在场\"，但锚点是抽象形状而非容器。",
+      "source": "references/shots/transition/circle-match-iris.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "circle-match-iris",
+          "label": "circle-match-iris",
+          "description": "圆心匹配光圈切——光圈从页面上圆形元素的圆心炸开，圈内新页的圆形图表接在同一个圆上；匹配剪辑给光圈一个语义锚点",
+          "media": {
+            "url": "./media/circle-match-iris.mp4?v=1790980736789",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/circle-match-iris.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "gradient-transition",
+      "summary": "背景在 linear、radial、conic 三类 CSS 渐变间平滑过渡——角度、色标、中心、半径逐参数插值，段间交叉淡化换类型",
+      "use": "氛围底/章节底色的连续变奏；给静态排版段落提供\"活着\"的背景层",
+      "duration": "约 6.7s（200f@30fps；linear 0–2.3s · radial 1.9–4.4s · conic 3.9–6.7s）",
+      "energy": "低（纯背景运动，为前景内容让路）",
+      "intention": "渐变不是静态贴图而是可动画的参数集：同类型渐变内部任何参数都能插值出丝滑变化，跨类型则用短交叉淡化衔接。作背景层用，给\"没有主体运动\"的段落一层持续的低速能量。",
+      "source": "references/shots/transition/gradient-transition.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "gradient-transition",
+          "label": "gradient-transition",
+          "description": "背景在 linear、radial、conic 三类 CSS 渐变间平滑过渡——角度、色标、中心、半径逐参数插值，段间交叉淡化换类型",
+          "media": {
+            "url": "./media/gradient-transition.mp4?v=1790980736813",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/gradient-transition.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-08-07T04:03:34.000Z"
+    },
+    {
+      "name": "line-carry-transition",
+      "summary": "线条接力横移转场——场景 A 的进度条延伸出画，镜头跟线横移，线在移动中拐角围出场景 B 的卡框，全程无剪切",
+      "use": "两个有图形亲缘的场景之间（进度条→卡框、下划线→图表轴）；一支片子的招牌转场位，Catch Me If You Can 片头的图形接力",
+      "duration": "~6.3s / 190f（进度条走满 36f + 冲出 10f + 横移 56f + 收框 24f + 框内海报 30f + 静止 24f）",
+      "energy": "中",
+      "intention": "转场库三大族（穿越/藏切/体块）都在回答\"场景怎么换\"；本卡的回答是 **根本不换——一条线牵着你走过去**。进度条走满后末端延伸成长线冲出 卡缘，镜头跟着线横移 1920px 进入新世界，线在移动中拐直角围出 B 场景 的卡框，框闭合、内容淡入，从头到尾观众的眼睛没离开过这条线。图形 连续性本身就是转场。与 match-cut 的区别：那是切点两侧形状对位—— 终究还是切；这是连续绘制——**没有切**。线的身份要有叙事逻辑（进度条 \"走完了\"所以延伸出去），无来由的线只是装饰。",
+      "source": "references/shots/transition/line-carry-transition.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "line-carry-transition",
+          "label": "line-carry-transition",
+          "description": "线条接力横移转场——场景 A 的进度条延伸出画，镜头跟线横移，线在移动中拐角围出场景 B 的卡框，全程无剪切",
+          "media": {
+            "url": "./media/line-carry-transition.mp4?v=1790980736827",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/line-carry-transition.md",
+      "category": "transition",
+      "tags": [
+        "transition",
+        "camera"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "mosaic-reframe",
+      "summary": "12 张瓦片在规则网格、feature mosaic、对角瀑布串三种排版间连续变形，位置宽高各自插值、逐片微错峰，段间留 hold",
+      "use": "\"同一批内容多种看法\"的陈列转场：作品集/模板库/相册产品的布局能力展示",
+      "duration": "约 7.1s（214f@30fps；浮现 0–22f · hold A · A→B 56–92f · hold B · B→C 132–176f · hold C 至 214f）",
+      "energy": "中（连续流动的重排，无爆点，气质从容）",
+      "intention": "让观众看见\"布局本身在思考\"：同样 12 张内容，从整齐档案态（网格）变成有主次的策展态（feature mosaic），再变成有态度的动态态（对角瀑布）。## 动效核心 - 三套布局按 1920×1080 原生像素硬编码为坐标表（内容区 x 96–1824、y 212–984）：A=4×3 规则网格（间距 24）； B=6×4 单元格 mosaic（首片占 3×2 大位，间距 16）；C=竖幅相纸 300×372 沿 (850,214)→(1724,930) 对角摊开， `rot = −15° + i·3°` 递增旋转 - 每片对中心 x/y、w/h、rot **独立插值**，不走 transform 整体缩放——宽高真实变化，圆角阴影不变形； 位置先到：w/h 晚 2f、旋转晚 4f 收敛，B→C 的旋转带一次轻过冲（bezier 0.45,0,0.3,1.22） - 换位曲线 bezier(0.75,0,0.15,1)（慢起 → 急走 → 长尾软落），A→B 每片 26f、B→C 每片 30f； 途中按段进度 sin 包络抬起（放大 3.5% + 阴影变大变虚），落位贴回 - 因果驱动：右上角分段控件 Grid / Mosaic / Cascade 的强调色胶囊先滑到下一档（snappy 12f，途中横向拉长）， 瓦片晚 4f 才开始重排（父先动、子跟随） - 错峰：A→B 按序号先密后疏扫过（10f 跨度）；B→C 像发牌一样等间隔依次摊开（14f 跨度）， B→C 起叠放次序切换为\"后发的压上面\"（B 态无重叠，切换不可见） - 三态三种语气：B 态主图压衬线大字图注（Featured shot / Golden Hour / Shot 01 · Crash zoom · 4.5 s 逐词升起）； C 态瓦片长出 14px 相纸白边，左下留白处升起衬线大标题 + 副行，尾帧是完整海报 （demo 是 video-shotcraft 的 12 镜分镜板：页眉标志 + 字标 + Storyboard，收尾「Every shot, in sequence.」+ 品牌 tagline） - 开场：12 张照片沿对角线错峰升起（16f snappy），全程相机极缓推近 1→1.025",
+      "source": "references/shots/transition/mosaic-reframe.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "mosaic-reframe",
+          "label": "mosaic-reframe",
+          "description": "12 张瓦片在规则网格、feature mosaic、对角瀑布串三种排版间连续变形，位置宽高各自插值、逐片微错峰，段间留 hold",
+          "media": {
+            "url": "./media/mosaic-reframe.mp4?v=1790980736833",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/mosaic-reframe.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-08-07T04:03:34.000Z"
+    },
+    {
+      "name": "page-turn-transitions",
+      "summary": "整页体块转场——barn-door-split 对开门裂幕（旧页裂两半滑出、新页迎上）",
+      "use": "章节级换页：新旧交替的两个大段落之间的\"翻篇\"仪式；与 shot-transitions 系（镜头交棒）分工——那是\"航拍机移过去\"，这是\"页面自己是实体\"",
+      "duration": "单式 150f（前态建立 30–40f + 转场 24–40f + 跟随与收尾 ≥70f），约 5.0s",
+      "energy": "中高",
+      "intention": "shot-transitions 三式和 transition-travel/hidden-cut 都把页面当\"场景\" ——相机在场景间移动。本卡把页面当**实体**：它有厚度、有重量、会 裂开。体块隐喻的仪式感更强，适合章节级大换页（功能 A 讲完→功能 B） 而非镜头级小交棒。对开门是\"旧的让位\"——旧页从正中撕开滑走、新页 从底下迎上来，暗示取代关系，专管新旧交替。",
+      "source": "references/shots/transition/page-turn-transitions.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "barn-door-split",
+          "label": "barn-door-split",
+          "description": "整页体块转场——barn-door-split 对开门裂幕（旧页裂两半滑出、新页迎上）",
+          "use": "新旧交替：改版前后、方案 A→方案 B",
+          "media": {
+            "url": "./media/barn-door-split.mp4?v=1790980736842",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/page-turn-transitions.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "print-texture-transitions",
+      "summary": "印刷质感转场——ink-bleed-reveal 墨渗揭示（须状渗边洇开吃掉旧景）",
+      "use": "换景接缝的纸墨审美款；与交棒三式/穿越式并列的第三族——\"介质显影\"型转场",
+      "duration": "4–4.5s（洇开段 55–80f + 静止收尾 ≥30f）",
+      "energy": "中（渐进显形，无冲击拍）",
+      "intention": "转场语言已有交棒（shot-transitions 三式）和穿越（transition-travel） ，都是空间/光学隐喻。本式开第三族：**介质隐喻**——新画面不是\"到来\" 而是\"印染\"出来的，直接调用库内纸墨审美的物理想象：像一滴墨落在 宣纸上洇开吃掉旧景，有机、书写感。天然亲和 paper/ink 调性的片子， 是 light-leak-burn（强调色漏光）之外的另一个\"介质系\"接缝选择。",
+      "source": "references/shots/transition/print-texture-transitions.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "ink-bleed-reveal",
+          "label": "ink-bleed-reveal 墨渗揭示",
+          "description": "印刷质感转场——ink-bleed-reveal 墨渗揭示（须状渗边洇开吃掉旧景）",
+          "use": "旧景→新景替换；书写感、叙事调性",
+          "media": {
+            "url": "./media/ink-bleed-reveal.mp4?v=1790980736849",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/print-texture-transitions.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "shot-transitions",
+      "summary": "镜头交棒三式——推进流白、whip-pan 甩镜（急刹款）、mask-wipe 穿窗（纵深款），按能量落差与接缝语义选型",
+      "use": "任何两镜衔接处（技法卡，分镜阶段排完镜头后逐个接缝选一式）",
+      "duration": "n/a（技法卡；各式占用帧数见参数表，从相邻镜头预算里划）",
+      "energy": "n/a（技法卡，不占能量位）",
+      "intention": "库内各镜头卡只管自己的入场和收尾，镜与镜\"怎么接\"一直没有词汇—— 接缝裸切会把逐镜头攒出的电影感一次漏光。公认优秀的发布片 （Linear Releases/Agent，2026-07-11 抽帧逆向）全程没有一次裸切： 换景要么靠深度旅行、要么靠焦点接力、要么靠黑场字卡蓄力。本卡收三式： 白闪盖切、甩镜借糊帧换景、穿窗点进详情世界。",
+      "source": "references/shots/transition/shot-transitions.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "flash-cut",
+          "label": "推进流白 flash-cut",
+          "description": "前镜相机推进，切点跨骑一层白闪盖住换页",
+          "use": "交互穿透、能量相近的页面→页面（库内已有，收编）",
+          "media": {
+            "url": "./media/flash-cut.mp4?v=1784437314733",
+            "type": "mp4"
+          }
+        },
+        {
+          "key": "whip-pan",
+          "label": "whip-pan 甩镜",
+          "description": "机位一拍横甩到下一场景，中段运动模糊糊到不可辨，借糊帧换景",
+          "use": "快节奏功能段连打（高能量→高能量的轻快款，比 B 式省帧提速）",
+          "media": {
+            "url": "./media/whip-pan.mp4?v=1790980736865",
+            "type": "mp4"
+          }
+        },
+        {
+          "key": "mask-wipe",
+          "label": "mask-wipe 穿窗",
+          "description": "页面内真实元素（卡片）放大成全屏窗口，新场景从窗内长出接管",
+          "use": "语义化接缝：功能总览→该功能详情（\"点开这张卡进入它的世界\"）",
+          "media": {
+            "url": "./media/mask-wipe.mp4?v=1790980736866",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/shot-transitions.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "tear-streak-transitions",
+      "summary": "撕裂转场——glitch-displace 噪声撕裂（16 横条错位抖动中硬切），数字故障语义的条带级撕裂",
+      "use": "高能换页：数字故障/断裂语义；页面完整性不破、能量拉满的条带级撕裂",
+      "duration": "前态 ≥40f + 撕裂 16–24f + 收尾 ≥40f，约 4.5s（135f）",
+      "energy": "高",
+      "intention": "本卡管**条带级撕裂**——页面被切成横条高速运动，但每条内容完整。 这是反复裁决划出的品味分界：碎块系转场三连否（doom-melt 竖条坠落、 pixel-dissolve 方块翻黑、facade-block 砖块翻飞全部淘汰），条带系过关。碎块读作\"页面被破坏\"，条带读作\"页面在高速 运动\"——完整性不破、能量却拉满。横向撕：条带左右错位抖动 + 双色剪影重影（RGB split 的克制版：同一页内容的两份单色剪影，只用画面强调色两色，±12px 错开）。 适用系统故障/瞬间跳变语义——demo 用它做\"发布控制台从 Rolling out 99% 跳到 is live\"的状态跳变。",
+      "source": "references/shots/transition/tear-streak-transitions.md",
+      "updatedAt": "2026-10-02T14:33:18.000Z",
+      "styles": [
+        {
+          "key": "glitch-displace",
+          "label": "glitch-displace",
+          "description": "撕裂转场——glitch-displace 噪声撕裂（16 横条错位抖动中硬切），数字故障语义的条带级撕裂",
+          "use": "故障/断裂语义；高潮前的暴力换页",
+          "media": {
+            "url": "./media/glitch-displace.mp4?v=1790980736879",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/tear-streak-transitions.md",
+      "category": "transition",
+      "tags": [
+        "transition",
+        "effects"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "transition-hidden-cut",
+      "summary": "藏切点转场三式——前景遮挡隐形切、对撞开屏、暖色漏光，硬切藏进遮挡/撞击/光峰的 1-3 帧里，观众看不见剪刀",
+      "use": "两镜衔接处需要\"无痕换景\"或\"仪式感开屏\"时（技法卡，与 shot-transitions 三式同层选型）",
+      "duration": "n/a（技法卡；各式占用帧数见参数表，从相邻镜头预算里划）",
+      "energy": "n/a（技法卡，不占能量位）",
+      "intention": "与 shot-transitions A 式 flash-cut 同族：flash-cut 用一层白闪盖住硬切， 这三式换了三种\"障眼物\"——扫过的前景卡片（A）、对撞的撞击帧（B）、 爬到顶峰的漏光（C）。共同原理是魔术误导：观众的眼睛被大动作/强光 吸走的那 1-3 帧里完成硬切，回过神来景已经换了，全程\"看不见剪刀\"。 flash-cut 是最素的一款；要方向感选 A，要仪式感选 B，要温度选 C。",
+      "source": "references/shots/transition/transition-hidden-cut.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "invisible-cut",
+          "label": "invisible-cut 前景遮挡隐形切",
+          "description": "一张超画幅卡片带重运动模糊贴脸横扫，糊满全屏的遮挡帧内背景 A→B 硬切，卡片飞出观众以为还是同一镜",
+          "use": "想让换景完全无痕的页面→页面；伪\"一条 take\"的主力款",
+          "media": {
+            "url": "./media/invisible-cut.mp4?v=1790980736890",
+            "type": "mp4"
+          }
+        },
+        {
+          "key": "versus-slam",
+          "label": "versus-slam 对撞开屏",
+          "description": "左右两半屏带斜切边从画外加速对冲撞合，撞击帧白闪+震屏+VS 盖章，切点就是撞击本身",
+          "use": "对比/对阵语义的开屏或章节头（新旧方案、双产品、before/after）",
+          "media": {
+            "url": "./media/versus-slam.mp4?v=1790980736891",
+            "type": "mp4"
+          }
+        },
+        {
+          "key": "light-leak-burn",
+          "label": "light-leak-burn 琥珀漏光",
+          "description": "三团琥珀柔光沿对角线斜扫，光峰帧吞掉旧页约七成时硬切新页，光退散时新页已就位",
+          "use": "想要暖调/胶片味的章节过渡；比白闪柔、有方向、有温度",
+          "media": {
+            "url": "./media/light-leak-burn.mp4?v=1790980736892",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/transition-hidden-cut.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "transition-travel",
+      "summary": "穿越式转场——字腔穿越：巨型章节标题的字形就是一扇窗，镜头钻进字形笔画完成换景",
+      "use": "前后两镜存在\"元素/容器\"级空间关系的接缝（技法卡，与 shot-transitions 三式互补选用）",
+      "duration": "n/a（技法卡；demo 150f，主推动作段 52f，前后 hold 另计，帧数从相邻镜头预算里划）",
+      "energy": "n/a（技法卡，不占能量位）",
+      "intention": "shot-transitions 三式是\"交棒\"型——前镜收尾、后镜入场，接缝靠白闪/糊帧/ 窗口盖住换页瞬间。本卡是\"穿越\"型——后景在前景画面里 以真实元素存在（字形洞），镜头一条连续空间运动钻进去， 观众从头到尾跟着同一个物体，没有交棒瞬间。选型口径：后景能在前景里\"预先 在场\"→穿越；两景只是先后关系、无空间嵌套→交棒。字腔穿越的语义是 \"标题即是门\"（章节字卡与转场二合一）。",
+      "source": "references/shots/transition/transition-travel.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "letterform-zoom",
+          "label": "字腔穿越 letterform-zoom",
+          "description": "穿越式转场——字腔穿越：巨型章节标题的字形就是一扇窗，镜头钻进字形笔画完成换景",
+          "use": "章节标题→正文；替代 D 式黑场字卡的高能量款",
+          "media": {
+            "url": "./media/letterform-zoom.mp4?v=1790980736893",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/transition-travel.md",
+      "category": "transition",
+      "tags": [
+        "transition",
+        "camera"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    },
+    {
+      "name": "white-flash-logo-simplify-cut",
+      "summary": "液态金属质感的彩色词标静置流光，蓄力后从字心炸出一记白闪过曝，曝光回落时同一位置已是扁平版字标——一次闪白完成质感降维",
+      "use": "品牌段落收束（华丽演绎→干净定妆）；情绪从炫技切换到正式宣告的转场拍",
+      "duration": "约 4s（120f@30fps；演出 0–34f · 蓄力 34–46f · 冲白 44–54f · 曝光回落 54–76f · 锁定 72–96f · hold 至 120f）",
+      "energy": "中高（一次脉冲式重音，前后都是静场）",
+      "intention": "先给足华丽（虹彩液态金属在字面上流动、一次斜向高光扫过），再用一次白闪把它\"净化\"成扁平单色字标——观众读到的是\"演出结束，这就是它的正式形象\"。降维是修辞：从感性质感切到理性识别。两版同字号同位置，读作\"同一个字标被净化了\"，不是换了张图。",
+      "source": "references/shots/transition/white-flash-logo-simplify-cut.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "white-flash-logo-simplify-cut",
+          "label": "white-flash-logo-simplify-cut",
+          "description": "液态金属质感的彩色词标静置流光，蓄力后从字心炸出一记白闪过曝，曝光回落时同一位置已是扁平版字标——一次闪白完成质感降维",
+          "media": {
+            "url": "./media/white-flash-logo-simplify-cut.mp4?v=1790980736910",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/white-flash-logo-simplify-cut.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-08-07T04:03:34.000Z"
+    },
+    {
+      "name": "wipe-transitions",
+      "summary": "几何擦除转场——blinds-slice 百叶窗切条（12 根 3D 叶片错峰翻面成波，波扫过后整页由 A 换成 B）",
+      "use": "新旧页都不动、一条几何边界扫过完成交接的通用转场；不依赖构图里有合适元素，哪儿都能用",
+      "duration": "前态 ≥20f + 擦除 ~56f + 收尾 ≥40f，约 4.4s（132f）",
+      "energy": "中",
+      "intention": "转场库已有三族：穿越系（钻进去）、藏切系（遮住切）、体块系（页面是 实体）。本卡是第四族**几何擦除系**——新旧页都不动，一条几何边界扫过 完成交接，擦除的形状即语义：条扫是\"百叶窗逐叶翻面换页\"。与 shot-transitions C 式穿窗（元素遮罩擦除）的区别：C 用页面内真实元素当遮罩 （依赖构图），本卡是纯几何形——通用性即定位。适合横向推进、翻页语义。",
+      "source": "references/shots/transition/wipe-transitions.md",
+      "updatedAt": "2026-10-02T21:01:48.000Z",
+      "styles": [
+        {
+          "key": "blinds-slice",
+          "label": "blinds-slice",
+          "description": "几何擦除转场——blinds-slice 百叶窗切条（12 根 3D 叶片错峰翻面成波，波扫过后整页由 A 换成 B）",
+          "use": "翻页/推进语义；横向阅读动线页面",
+          "media": {
+            "url": "./media/blinds-slice.mp4?v=1790980736911",
+            "type": "mp4"
+          }
+        }
+      ],
+      "sourceUrl": "./source/wipe-transitions.md",
+      "category": "transition",
+      "tags": [
+        "transition"
+      ],
+      "addedAt": "2026-07-19T05:45:41.000Z"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" class="dark font-sans" style="color-scheme: dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="合流剪辑工作台 · 会玩 AI 的人，一起做点事" />
+        <link rel="icon" href="/brand/heliu-favicon.png" type="image/png" />
+        <title>合流剪辑工作台</title>
+        <style>
+            html,
+            body {
+                margin: 0;
+                background: var(--background, #191522);
+            }
+            #root:empty {
+                position: fixed;
+                inset: 0;
+                min-height: 100vh;
+                overflow: hidden;
+                background: #191522;
+            }
+            #root:empty::after {
+                content: "合流";
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                width: min(240px, 42vw);
+                text-align: center;
+                transform: translate(-50%, -50%);
+                color: #d4f075;
+                font: 700 48px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+                letter-spacing: .12em;
+            }
+            @keyframes appearance-bootstrap-shimmer {
+                0%, 12% { background-position: 100% 0; }
+                82%, 100% { background-position: 0 0; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #root:empty::after {
+                    animation: none;
+                    color: #f2f2f2;
+                }
+            }
+        </style>
+        <script>
+            // Match the saved preference before the first paint; invalid storage stays dark.
+            let theme = "dark";
+            try {
+                if (JSON.parse(localStorage.getItem("infinite-canvas:theme_store"))?.state?.theme === "light") theme = "light";
+            } catch {}
+            document.documentElement.classList.toggle("dark", theme === "dark");
+            document.documentElement.style.colorScheme = theme;
+            document.documentElement.style.setProperty("--background", theme === "dark" ? "#191522" : "#f5f6f8");
+        </script>
+    </head>
+    <body class="bg-background text-foreground antialiased">
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

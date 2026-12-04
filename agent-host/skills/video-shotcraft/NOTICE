@@ -1,0 +1,7 @@
+Video Shotcraft
+Copyright 2026 Wei Yihao
+Source: https://github.com/Vincentwei1021/video-shotcraft
+Gallery: https://vincentwei1021.github.io/video-shotcraft/
+Included source and original cards are distributed under Apache License 2.0. See LICENSE.
+
+Mengyang adaptations: a scoped editor workflow, filtered transition index, and native two-shot timeline adapters. The original gallery previews ship as muted, downscaled video samples in edit-host/media/shotcraft-previews. Each filename corresponds to its gallery style key. The native transitions use project footage and the licensed motion recipes. Demo artwork and brand identities remain part of the upstream sample.

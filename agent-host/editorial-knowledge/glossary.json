@@ -1,0 +1,2033 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-12",
+  "definitionBasis": "primary_sources",
+  "usageBasis": "application_rules_not_detection_results",
+  "supportBasis": "current_local_tool_boundaries_not_source_product_features",
+  "terms": [
+    {
+      "id": "media-organization",
+      "name": "素材整理",
+      "aliases": [
+        "logging",
+        "素材编目"
+      ],
+      "category": "制作阶段",
+      "definition": "为素材建立可查的内容、来源和时间索引。",
+      "appliesWhen": [
+        "素材多、需决定哪些能进入故事。"
+      ],
+      "avoidWhen": [
+        "只看文件名就声称已理解内容。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可读取元数据、帧和转写；完整语义索引仍需真实证据。"
+      },
+      "relatedCardIds": [
+        "evidence-and-current-state"
+      ],
+      "sourceIds": [
+        "adobe-editing"
+      ]
+    },
+    {
+      "id": "assembly",
+      "name": "组接",
+      "aliases": [
+        "assembly cut",
+        "初步组接"
+      ],
+      "category": "制作阶段",
+      "definition": "按叙事或步骤把可用内容排成完整雏形。",
+      "appliesWhen": [
+        "先确认故事完整性与素材缺口。"
+      ],
+      "avoidWhen": [
+        "预先截成固定30秒代替内容组织。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可修改原生片段；故事选择依证据和用户目标。"
+      },
+      "relatedCardIds": [
+        "story-assembly"
+      ],
+      "sourceIds": [
+        "adobe-stages"
+      ]
+    },
+    {
+      "id": "rough-cut",
+      "name": "粗剪",
+      "aliases": [
+        "rough cut"
+      ],
+      "category": "制作阶段",
+      "definition": "形成结构完整、节奏尚待细化的剪辑版本。",
+      "appliesWhen": [
+        "已掌握素材内容，需要先验证主线。"
+      ],
+      "avoidWhen": [
+        "把粗剪等同自动压缩到某个时长。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可按证据切分和删除；无声不自动等于无用。"
+      },
+      "relatedCardIds": [
+        "story-assembly",
+        "speech-pause-evidence"
+      ],
+      "sourceIds": [
+        "adobe-stages"
+      ]
+    },
+    {
+      "id": "fine-cut",
+      "name": "精剪",
+      "aliases": [
+        "fine cut",
+        "精修剪辑"
+      ],
+      "category": "制作阶段",
+      "definition": "在当前结构上精修切点、节奏和关联声画。",
+      "appliesWhen": [
+        "已有可用版本，需要更自然的接缝。"
+      ],
+      "avoidWhen": [
+        "重新拿原片覆盖当前版本或只改字幕宣称剪完。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "读取最新revision并验证真实源区间变化；听感仍需听音。"
+      },
+      "relatedCardIds": [
+        "iterative-edit-and-restore",
+        "motivated-pacing"
+      ],
+      "sourceIds": [
+        "adobe-stages"
+      ]
+    },
+    {
+      "id": "picture-lock",
+      "name": "画面锁定",
+      "aliases": [
+        "picture lock",
+        "锁画"
+      ],
+      "category": "制作阶段",
+      "definition": "暂时固定画面顺序与时长，供后续声音和包装对齐。",
+      "appliesWhen": [
+        "结构确认后要稳定下游工作。"
+      ],
+      "avoidWhen": [
+        "用户仍在调整结构却限制其修改。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可记录版本和约束；没有独立不可变锁画引擎。"
+      },
+      "relatedCardIds": [
+        "story-assembly",
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "adobe-stages"
+      ]
+    },
+    {
+      "id": "version-history",
+      "name": "版本历史",
+      "aliases": [
+        "version history",
+        "剪辑历史"
+      ],
+      "category": "制作阶段",
+      "definition": "保留修改记录以比较版本或恢复先前操作。",
+      "appliesWhen": [
+        "继续修改、回退过度剪切或排查冲突。"
+      ],
+      "avoidWhen": [
+        "把旧缓存成片当作当前时间线。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "edit_history与edit_undo_entry提供真实记录；冲突时不强行覆盖。"
+      },
+      "relatedCardIds": [
+        "iterative-edit-and-restore"
+      ],
+      "sourceIds": [
+        "adobe-editing"
+      ]
+    },
+    {
+      "id": "continuity",
+      "name": "连续性剪辑",
+      "aliases": [
+        "continuity editing"
+      ],
+      "category": "叙事与连续性",
+      "definition": "用动作、空间和视线关系让镜头衔接易理解。",
+      "appliesWhen": [
+        "观众需要明确人物位置和动作过程。"
+      ],
+      "avoidWhen": [
+        "故意跳跃、梦境等表达被机械改平。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可看实际帧后规划剪切；没有全片连续性自动判定器。"
+      },
+      "relatedCardIds": [
+        "continuity-and-attention"
+      ],
+      "sourceIds": [
+        "adobe-continuity"
+      ]
+    },
+    {
+      "id": "eyeline",
+      "name": "视线匹配",
+      "aliases": [
+        "eyeline match"
+      ],
+      "category": "叙事与连续性",
+      "definition": "让人物看向与后续被看对象在空间关系上相符。",
+      "appliesWhen": [
+        "建立人物与对象之间的关系。"
+      ],
+      "avoidWhen": [
+        "仅凭转写推断人物目光方向。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "需要相邻镜头的实际画面证据。"
+      },
+      "relatedCardIds": [
+        "continuity-and-attention"
+      ],
+      "sourceIds": [
+        "adobe-continuity"
+      ]
+    },
+    {
+      "id": "axis",
+      "name": "180度轴线",
+      "aliases": [
+        "180 degree rule",
+        "越轴"
+      ],
+      "category": "叙事与连续性",
+      "definition": "连续场景常保持摄像机位于动作轴线同侧，稳定左右关系。",
+      "appliesWhen": [
+        "对话、运动方向需要清楚。"
+      ],
+      "avoidWhen": [
+        "有意越轴或已用镜头重新建立空间时强制套规则。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "需画面建立空间；当前没有几何机位检测。"
+      },
+      "relatedCardIds": [
+        "continuity-and-attention"
+      ],
+      "sourceIds": [
+        "adobe-continuity"
+      ]
+    },
+    {
+      "id": "match-action",
+      "name": "动作匹配",
+      "aliases": [
+        "match on action",
+        "动作接剪"
+      ],
+      "category": "叙事与连续性",
+      "definition": "在动作进程相合的位置衔接不同镜头。",
+      "appliesWhen": [
+        "用不同景别呈现同一个连续动作。"
+      ],
+      "avoidWhen": [
+        "动作阶段不一致却只按节拍硬切。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可精确切分；动作阶段需实际帧核对。"
+      },
+      "relatedCardIds": [
+        "continuity-and-attention"
+      ],
+      "sourceIds": [
+        "adobe-continuity"
+      ]
+    },
+    {
+      "id": "eye-trace",
+      "name": "视点引导",
+      "aliases": [
+        "eye trace",
+        "观众视点"
+      ],
+      "category": "叙事与连续性",
+      "definition": "安排相邻画面关注位置，帮助观众跟随重点。",
+      "appliesWhen": [
+        "切镜或加文字时需要快速找到主体。"
+      ],
+      "avoidWhen": [
+        "把所有主体都固定居中，忽略叙事目的。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可调整构图和图层；不能把视觉推断当眼动测量。"
+      },
+      "relatedCardIds": [
+        "continuity-and-attention",
+        "captions-and-typography"
+      ],
+      "sourceIds": [
+        "adobe-continuity"
+      ]
+    },
+    {
+      "id": "jump-cut",
+      "name": "跳切",
+      "aliases": [
+        "jump cut"
+      ],
+      "category": "叙事与连续性",
+      "definition": "相似构图内时间跳跃产生明显的不连续。",
+      "appliesWhen": [
+        "压缩口播、强调节奏或呈现时间推进。"
+      ],
+      "avoidWhen": [
+        "需要完整动作或自然呼吸时过度碎切。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可删片段形成跳切；是否自然需检查接缝。"
+      },
+      "relatedCardIds": [
+        "continuity-and-attention",
+        "motivated-pacing"
+      ],
+      "sourceIds": [
+        "adobe-continuity"
+      ]
+    },
+    {
+      "id": "match-cut",
+      "name": "匹配剪辑",
+      "aliases": [
+        "match cut"
+      ],
+      "category": "叙事与连续性",
+      "definition": "利用构图、动作等相似性把不同镜头联系起来。",
+      "appliesWhen": [
+        "两镜有可见对应关系并能服务表达。"
+      ],
+      "avoidWhen": [
+        "只因时长相同就称为匹配。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "需两镜实际画面和可用素材；无自动全库匹配检测。"
+      },
+      "relatedCardIds": [
+        "continuity-and-attention",
+        "montage-and-relations"
+      ],
+      "sourceIds": [
+        "adobe-continuity"
+      ]
+    },
+    {
+      "id": "montage",
+      "name": "蒙太奇",
+      "aliases": [
+        "montage"
+      ],
+      "category": "叙事与连续性",
+      "definition": "通过镜头选择与并置组织意义、时间或情绪关系。",
+      "appliesWhen": [
+        "压缩过程、比较事物或形成主题联想。"
+      ],
+      "avoidWhen": [
+        "用随机素材堆砌替代内容逻辑。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可编排镜头；关系必须由素材和语境支持。"
+      },
+      "relatedCardIds": [
+        "montage-and-relations"
+      ],
+      "sourceIds": [
+        "adobe-editing"
+      ]
+    },
+    {
+      "id": "j-cut",
+      "name": "J形剪辑",
+      "aliases": [
+        "J-cut",
+        "J cut",
+        "声音先入"
+      ],
+      "category": "叙事与连续性",
+      "definition": "下一镜的声音先于其画面出现。",
+      "appliesWhen": [
+        "预引下一场或让对话衔接流畅。"
+      ],
+      "avoidWhen": [
+        "提前声音会泄露信息或两边口播相互遮盖。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "需独立音画边界与媒体余量；不是一条无条件转场命令。"
+      },
+      "relatedCardIds": [
+        "jl-split-edits"
+      ],
+      "sourceIds": [
+        "adobe-jl"
+      ]
+    },
+    {
+      "id": "l-cut",
+      "name": "L形剪辑",
+      "aliases": [
+        "L-cut",
+        "L cut",
+        "声音延后"
+      ],
+      "category": "叙事与连续性",
+      "definition": "上一镜的声音延续到下一镜画面。",
+      "appliesWhen": [
+        "保留讲述并切到反应或说明画面。"
+      ],
+      "avoidWhen": [
+        "错误延续造成语义错配或重叠对白。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可安排音画层；需验证两边实际时间和音量。"
+      },
+      "relatedCardIds": [
+        "jl-split-edits"
+      ],
+      "sourceIds": [
+        "adobe-jl"
+      ]
+    },
+    {
+      "id": "audio-bridge",
+      "name": "声音桥",
+      "aliases": [
+        "sound bridge",
+        "audio bridge"
+      ],
+      "category": "叙事与连续性",
+      "definition": "让声音跨越画面切换，连接场景或段落。",
+      "appliesWhen": [
+        "维持氛围、引导时间或空间过渡。"
+      ],
+      "avoidWhen": [
+        "声音来源不明造成错误因果。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "通过音轨跨镜安排；听感未听不能声称验收。"
+      },
+      "relatedCardIds": [
+        "jl-split-edits",
+        "sound-mix-and-joins"
+      ],
+      "sourceIds": [
+        "adobe-jl"
+      ]
+    },
+    {
+      "id": "cutaway",
+      "name": "切出镜头",
+      "aliases": [
+        "cutaway",
+        "B-roll",
+        "b roll",
+        "辅助画面"
+      ],
+      "category": "叙事与连续性",
+      "definition": "主画面之外用于补充信息或承接讲述的画面。",
+      "appliesWhen": [
+        "解释口播、展示细节或处理有依据的接缝。"
+      ],
+      "avoidWhen": [
+        "素材与说法不符或仅为掩盖误删。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可查找并加入真实素材；相关性需画面核验。"
+      },
+      "relatedCardIds": [
+        "broll-and-visual-explanation"
+      ],
+      "sourceIds": [
+        "adobe-jl",
+        "adobe-editing"
+      ]
+    },
+    {
+      "id": "timeline",
+      "name": "时间线",
+      "aliases": [
+        "timeline",
+        "序列"
+      ],
+      "category": "时间线与修剪",
+      "definition": "按播放顺序和轨道组织工程元素的时间结构。",
+      "appliesWhen": [
+        "查看当前成片、修改位置和同步关系。"
+      ],
+      "avoidWhen": [
+        "用原素材时长代替当前工程时长。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "hyperframes_context读取当前revision及片段，所有后续修改基于该状态。"
+      },
+      "relatedCardIds": [
+        "evidence-and-current-state"
+      ],
+      "sourceIds": [
+        "adobe-monitors"
+      ]
+    },
+    {
+      "id": "clip",
+      "name": "片段",
+      "aliases": [
+        "clip",
+        "剪辑片段"
+      ],
+      "category": "时间线与修剪",
+      "definition": "时间线中引用某段源素材的一个实例。",
+      "appliesWhen": [
+        "一份素材需多次使用或只保留其中一段。"
+      ],
+      "avoidWhen": [
+        "把文件、片段实例和导出成片混为一谈。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "当前context有片段ID、源路径、入点与时长；同源多实例须明确目标。"
+      },
+      "relatedCardIds": [
+        "evidence-and-current-state"
+      ],
+      "sourceIds": [
+        "adobe-edit-tools"
+      ]
+    },
+    {
+      "id": "in-point",
+      "name": "入点",
+      "aliases": [
+        "in point",
+        "源入点"
+      ],
+      "category": "时间线与修剪",
+      "definition": "选择片段开始使用源素材的位置。",
+      "appliesWhen": [
+        "保留源素材中的某段内容。"
+      ],
+      "avoidWhen": [
+        "把时间线开始位置直接当源入点。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "sourceStart对应data-media-start；非零playbackStart语义未覆盖时拒绝猜测。"
+      },
+      "relatedCardIds": [
+        "evidence-and-current-state"
+      ],
+      "sourceIds": [
+        "adobe-monitors"
+      ]
+    },
+    {
+      "id": "out-point",
+      "name": "出点",
+      "aliases": [
+        "out point",
+        "源出点"
+      ],
+      "category": "时间线与修剪",
+      "definition": "选择片段结束使用源素材的位置。",
+      "appliesWhen": [
+        "限定保留范围或修剪尾部。"
+      ],
+      "avoidWhen": [
+        "忽略变速就用开始加时间线时长计算。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "恒速时可由源入点及映射求出；自动化和歧义映射需停止。"
+      },
+      "relatedCardIds": [
+        "evidence-and-current-state"
+      ],
+      "sourceIds": [
+        "adobe-monitors"
+      ]
+    },
+    {
+      "id": "source-timecode",
+      "name": "源时码",
+      "aliases": [
+        "source timecode",
+        "源时间",
+        "原片时间"
+      ],
+      "category": "时间线与修剪",
+      "definition": "以源素材为参照的时间位置。",
+      "appliesWhen": [
+        "使用转写、静音检测或定位原始画面。"
+      ],
+      "avoidWhen": [
+        "原样用于已删过片段的时间线切点。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "ASR和静音区间需映射到当前保留实例；不能重复剪已删区间。"
+      },
+      "relatedCardIds": [
+        "evidence-and-current-state",
+        "speech-pause-evidence"
+      ],
+      "sourceIds": [
+        "adobe-timecode"
+      ]
+    },
+    {
+      "id": "timeline-timecode",
+      "name": "时间线时码",
+      "aliases": [
+        "sequence timecode",
+        "timeline timecode",
+        "序列时间"
+      ],
+      "category": "时间线与修剪",
+      "definition": "以当前序列起点为参照的播放位置。",
+      "appliesWhen": [
+        "在当前成片定位字幕、画面和修改。"
+      ],
+      "avoidWhen": [
+        "沿用上轮位置却未考虑波纹位移。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "当前revision和片段映射是真实依据；版本变化必须重读。"
+      },
+      "relatedCardIds": [
+        "evidence-and-current-state",
+        "iterative-edit-and-restore"
+      ],
+      "sourceIds": [
+        "adobe-timecode"
+      ]
+    },
+    {
+      "id": "ripple-edit",
+      "name": "波纹剪辑",
+      "aliases": [
+        "ripple edit",
+        "波纹删除"
+      ],
+      "category": "时间线与修剪",
+      "definition": "修剪后同步移动后续内容以闭合或扩展时间。",
+      "appliesWhen": [
+        "删除口播后需要连续播放并维持关联轨同步。"
+      ],
+      "avoidWhen": [
+        "只移动主视频而遗漏字幕、音效或已锁定轨。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可更新各元素时间；无可假定覆盖所有轨道的自动波纹保证。"
+      },
+      "relatedCardIds": [
+        "iterative-edit-and-restore"
+      ],
+      "sourceIds": [
+        "adobe-edit-tools"
+      ]
+    },
+    {
+      "id": "slip-edit",
+      "name": "滑移剪辑",
+      "aliases": [
+        "slip edit"
+      ],
+      "category": "时间线与修剪",
+      "definition": "保持片段在时间线的位置与时长，改变其源入出点。",
+      "appliesWhen": [
+        "替换同长度片段内选用的动作时机。"
+      ],
+      "avoidWhen": [
+        "源素材余量不足或改变了必要语义。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可改源入点；需验证有效源范围、关联声音及速度。"
+      },
+      "relatedCardIds": [
+        "iterative-edit-and-restore"
+      ],
+      "sourceIds": [
+        "adobe-edit-tools"
+      ]
+    },
+    {
+      "id": "razor-split",
+      "name": "剃刀切分",
+      "aliases": [
+        "razor",
+        "split clip",
+        "切分片段"
+      ],
+      "category": "时间线与修剪",
+      "definition": "在某一位置把时间线片段拆成两个实例。",
+      "appliesWhen": [
+        "准备独立删除或调整其中一段。"
+      ],
+      "avoidWhen": [
+        "切分后未删任何源区间却宣称已精剪。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "edit_split_element实际切分；精剪验收还要检查源区间删除。"
+      },
+      "relatedCardIds": [
+        "iterative-edit-and-restore",
+        "evidence-and-current-state"
+      ],
+      "sourceIds": [
+        "adobe-edit-tools"
+      ]
+    },
+    {
+      "id": "media-handles",
+      "name": "媒体余量",
+      "aliases": [
+        "media handles",
+        "片头片尾余量"
+      ],
+      "category": "时间线与修剪",
+      "definition": "选定入出点之外仍可使用的源素材范围。",
+      "appliesWhen": [
+        "交叉淡化、延长片段或恢复呼吸。"
+      ],
+      "avoidWhen": [
+        "没有余量却制造重复帧或伪造已恢复。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可核对源时长和入出点；恢复必须有原始媒体和历史依据。"
+      },
+      "relatedCardIds": [
+        "jl-split-edits",
+        "sound-mix-and-joins",
+        "iterative-edit-and-restore"
+      ],
+      "sourceIds": [
+        "apple-crossfade"
+      ]
+    },
+    {
+      "id": "asr",
+      "name": "自动语音识别",
+      "aliases": [
+        "ASR",
+        "automatic speech recognition",
+        "语音转写"
+      ],
+      "category": "口播分析",
+      "definition": "把语音识别成文本；结果可能错字或幻觉。",
+      "appliesWhen": [
+        "分析口播内容、生成字幕或定位候选重录。"
+      ],
+      "avoidWhen": [
+        "把转写空白当无声，把文本当准确听音证明。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "edit_transcribe和media_transcription提供真实任务与源时间；需完成状态及当前源绑定。"
+      },
+      "relatedCardIds": [
+        "speech-pause-evidence",
+        "repetition-retakes"
+      ],
+      "sourceIds": [
+        "whisper-limitations"
+      ]
+    },
+    {
+      "id": "vad",
+      "name": "语音活动检测",
+      "aliases": [
+        "VAD",
+        "voice activity detection"
+      ],
+      "category": "口播分析",
+      "definition": "检测音频中可能包含人声的时间区域。",
+      "appliesWhen": [
+        "区分语音活动与非语音时段并辅助候选定位。"
+      ],
+      "avoidWhen": [
+        "只凭VAD判定内容无用、咳嗽或完整词义。"
+      ],
+      "support": {
+        "status": "unsupported",
+        "boundary": "当前没有独立VAD工具；edit_silences仅测低电平，不能冒充VAD。"
+      },
+      "relatedCardIds": [
+        "speech-pause-evidence",
+        "non-speech-events"
+      ],
+      "sourceIds": [
+        "silero-vad"
+      ]
+    },
+    {
+      "id": "silence-threshold",
+      "name": "静音阈值",
+      "aliases": [
+        "silence threshold",
+        "thresholdDb",
+        "低电平阈值"
+      ],
+      "category": "口播分析",
+      "definition": "低于指定电平时被静音检测器计入候选的界限。",
+      "appliesWhen": [
+        "录音噪声底已了解，需要定位低电平区间。"
+      ],
+      "avoidWhen": [
+        "阈值过高吞掉轻声或把键盘声当语音。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "edit_silences支持-70至-15 dB；必须检查mappingWarnings及当前映射。"
+      },
+      "relatedCardIds": [
+        "speech-pause-evidence"
+      ],
+      "sourceIds": [
+        "ffmpeg-silence"
+      ]
+    },
+    {
+      "id": "minimum-silence",
+      "name": "最短静音时长",
+      "aliases": [
+        "minimum silence duration",
+        "minDuration"
+      ],
+      "category": "口播分析",
+      "definition": "低电平持续达到该时长才记作候选静音。",
+      "appliesWhen": [
+        "减少极短间隙误报并保留自然呼吸。"
+      ],
+      "avoidWhen": [
+        "以同一数值强行删除所有人的停顿。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "edit_silences支持0.15至5秒；这是检测参数而非删除决定。"
+      },
+      "relatedCardIds": [
+        "speech-pause-evidence"
+      ],
+      "sourceIds": [
+        "ffmpeg-silence",
+        "adobe-natural-breaks"
+      ]
+    },
+    {
+      "id": "filler-word",
+      "name": "填充词",
+      "aliases": [
+        "filler word",
+        "无效语气词"
+      ],
+      "category": "口播分析",
+      "definition": "口语中用于犹豫或组织表达的词语，例如某些语境里的嗯、呃。",
+      "appliesWhen": [
+        "词语确实多余且删除后句义和语气仍自然。"
+      ],
+      "avoidWhen": [
+        "把表示应答、强调或情绪的相同字一律删掉。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可结合真实转写提出候选；ASR与语境需复核，不能仅按字面批删。"
+      },
+      "relatedCardIds": [
+        "repetition-retakes"
+      ],
+      "sourceIds": [
+        "adobe-pauses"
+      ]
+    },
+    {
+      "id": "retake",
+      "name": "重录",
+      "aliases": [
+        "retake",
+        "说错重说",
+        "重复语句"
+      ],
+      "category": "口播分析",
+      "definition": "同一表达中止后重新录制或重新说出的版本。",
+      "appliesWhen": [
+        "多个版本有明确重复、纠正或未完成关系。"
+      ],
+      "avoidWhen": [
+        "重复是强调、教学复述或不同事实。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "转写提供候选依据；无独立重录分类器，保留完整且符合语义的版本。"
+      },
+      "relatedCardIds": [
+        "repetition-retakes"
+      ],
+      "sourceIds": [
+        "adobe-transcript-edit",
+        "adobe-editing"
+      ]
+    },
+    {
+      "id": "transcript-timestamp",
+      "name": "转写时间戳",
+      "aliases": [
+        "transcript timestamp",
+        "ASR时间戳"
+      ],
+      "category": "口播分析",
+      "definition": "把识别出的语句或词与源音频时间对应起来的定位信息。",
+      "appliesWhen": [
+        "字幕对齐或为剪切提供源区间候选。"
+      ],
+      "avoidWhen": [
+        "把近似边界当逐采样准确或直接当当前时间线。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "当前有转写段时间；须绑定真实源、映射当前片段并检查切词。"
+      },
+      "relatedCardIds": [
+        "speech-pause-evidence",
+        "captions-and-typography"
+      ],
+      "sourceIds": [
+        "adobe-transcript-edit",
+        "whisper-limitations"
+      ]
+    },
+    {
+      "id": "cough-detection",
+      "name": "咳嗽检测",
+      "aliases": [
+        "cough detection",
+        "咳嗽识别"
+      ],
+      "category": "口播分析",
+      "definition": "识别音频事件是否为咳嗽并定位其发生区间。",
+      "appliesWhen": [
+        "用户要求去咳嗽且存在真实声音分类或听音证据。"
+      ],
+      "avoidWhen": [
+        "ASR未出字或音量低就宣称发现咳嗽。"
+      ],
+      "support": {
+        "status": "unsupported",
+        "boundary": "当前无咳嗽分类器或自动听音验收；不可伪称已检测/删除全部咳嗽。"
+      },
+      "relatedCardIds": [
+        "non-speech-events"
+      ],
+      "sourceIds": [
+        "whisper-limitations",
+        "silero-vad"
+      ]
+    },
+    {
+      "id": "noise-classification",
+      "name": "非语音事件分类",
+      "aliases": [
+        "audio event classification",
+        "键盘声识别",
+        "鼠标声识别"
+      ],
+      "category": "口播分析",
+      "definition": "区分键盘、鼠标、环境声等声音事件及其时段。",
+      "appliesWhen": [
+        "需要删除具体噪声且能可靠区分语音与目标声。"
+      ],
+      "avoidWhen": [
+        "把有声当有人说话，或把所有非语音都判废。"
+      ],
+      "support": {
+        "status": "unsupported",
+        "boundary": "当前无音频事件分类器；静音和ASR不能替代该证据。"
+      },
+      "relatedCardIds": [
+        "non-speech-events"
+      ],
+      "sourceIds": [
+        "whisper-limitations",
+        "silero-vad"
+      ]
+    },
+    {
+      "id": "dialogue",
+      "name": "对白",
+      "aliases": [
+        "dialogue",
+        "口播声"
+      ],
+      "category": "声音与混音",
+      "definition": "承担人物语言信息的声音。",
+      "appliesWhen": [
+        "以语言传递内容，需要在混音中保持清晰。"
+      ],
+      "avoidWhen": [
+        "为追求响度让声音失真或压掉必要气口。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可放置和调整音轨；实际清晰度与断词需听音验证。"
+      },
+      "relatedCardIds": [
+        "sound-mix-and-joins"
+      ],
+      "sourceIds": [
+        "adobe-ducking"
+      ]
+    },
+    {
+      "id": "ambience",
+      "name": "环境声",
+      "aliases": [
+        "ambience",
+        "room tone",
+        "底噪环境"
+      ],
+      "category": "声音与混音",
+      "definition": "表现空间和现场连续感的背景声音。",
+      "appliesWhen": [
+        "切口处需维持场景连贯或建立环境。"
+      ],
+      "avoidWhen": [
+        "把环境声全部静音造成突然真空。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可使用真实音频素材；没有自动环境声重建保证。"
+      },
+      "relatedCardIds": [
+        "sound-mix-and-joins"
+      ],
+      "sourceIds": [
+        "adobe-ducking",
+        "apple-crossfade"
+      ]
+    },
+    {
+      "id": "music",
+      "name": "配乐",
+      "aliases": [
+        "background music",
+        "BGM",
+        "背景音乐"
+      ],
+      "category": "声音与混音",
+      "definition": "用于支撑情绪、节奏或段落结构的音乐。",
+      "appliesWhen": [
+        "内容有明确情绪方向且有适用音乐素材。"
+      ],
+      "avoidWhen": [
+        "音乐遮盖对白或未经授权使用素材。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可查找、加入和调音量；当前无通用拍点分析。"
+      },
+      "relatedCardIds": [
+        "sound-mix-and-joins",
+        "motivated-pacing"
+      ],
+      "sourceIds": [
+        "adobe-ducking"
+      ]
+    },
+    {
+      "id": "sound-effects",
+      "name": "音效",
+      "aliases": [
+        "sound effects",
+        "SFX",
+        "拟音"
+      ],
+      "category": "声音与混音",
+      "definition": "用于动作、转场或强调事件的声音素材。",
+      "appliesWhen": [
+        "声音与可见动作或信息节点有对应目的。"
+      ],
+      "avoidWhen": [
+        "每个切点都加爆音、遮住语言重点。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可检索并放置真实音效；不能把未试听的搭配宣称混音通过。"
+      },
+      "relatedCardIds": [
+        "sound-mix-and-joins",
+        "motion-and-transitions"
+      ],
+      "sourceIds": [
+        "adobe-ducking"
+      ]
+    },
+    {
+      "id": "ducking",
+      "name": "音量闪避",
+      "aliases": [
+        "audio ducking",
+        "ducking",
+        "压低配乐"
+      ],
+      "category": "声音与混音",
+      "definition": "主声音出现时降低背景声音，再平滑恢复。",
+      "appliesWhen": [
+        "对白需要从配乐或环境声中突出。"
+      ],
+      "avoidWhen": [
+        "固定压低比例用于所有音源或造成频繁抽动。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可编排音量变化；无内置完整自动闪避检测链，需实际语音时间依据。"
+      },
+      "relatedCardIds": [
+        "sound-mix-and-joins"
+      ],
+      "sourceIds": [
+        "adobe-ducking"
+      ]
+    },
+    {
+      "id": "crossfade",
+      "name": "音频交叉淡化",
+      "aliases": [
+        "audio crossfade",
+        "交叉淡化"
+      ],
+      "category": "声音与混音",
+      "definition": "两个声音在重叠区间一边减弱、一边增强。",
+      "appliesWhen": [
+        "平滑接缝且两端有可用声音余量。"
+      ],
+      "avoidWhen": [
+        "两句同时发声导致重音、叠词或相位问题。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可安排音轨淡变；需要真实余量与接缝听音。"
+      },
+      "relatedCardIds": [
+        "sound-mix-and-joins",
+        "jl-split-edits"
+      ],
+      "sourceIds": [
+        "apple-crossfade"
+      ]
+    },
+    {
+      "id": "loudness",
+      "name": "响度",
+      "aliases": [
+        "LUFS",
+        "loudness",
+        "综合响度"
+      ],
+      "category": "声音与混音",
+      "definition": "描述感知音量的测量维度，常以LUFS表示。",
+      "appliesWhen": [
+        "比较整段或短时声音并满足明确交付要求。"
+      ],
+      "avoidWhen": [
+        "所有平台无条件套同一目标或只看峰值。"
+      ],
+      "support": {
+        "status": "unsupported",
+        "boundary": "当前未提供LUFS测量工具；设置音量不等于已测得响度合格。"
+      },
+      "relatedCardIds": [
+        "sound-mix-and-joins",
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "adobe-loudness"
+      ]
+    },
+    {
+      "id": "true-peak",
+      "name": "真峰值",
+      "aliases": [
+        "dBTP",
+        "true peak",
+        "采样间峰值"
+      ],
+      "category": "声音与混音",
+      "definition": "考虑采样间重建峰值的最大电平指标。",
+      "appliesWhen": [
+        "检查编码、播放及交付所需的峰值余量。"
+      ],
+      "avoidWhen": [
+        "把普通音量数值当真峰值扫描结果。"
+      ],
+      "support": {
+        "status": "unsupported",
+        "boundary": "当前无真峰值测量回执；不得声称音频已满足具体dBTP限值。"
+      },
+      "relatedCardIds": [
+        "sound-mix-and-joins",
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "adobe-loudness"
+      ]
+    },
+    {
+      "id": "caption",
+      "name": "字幕",
+      "aliases": [
+        "captions",
+        "subtitles",
+        "逐字字幕"
+      ],
+      "category": "文字与动效",
+      "definition": "与语音或必要声音信息按时间同步显示的文字。",
+      "appliesWhen": [
+        "帮助理解口播、无声观看或提供可访问性。"
+      ],
+      "avoidWhen": [
+        "用户说字幕不动仍重写文字；把字幕修改当视频删除。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "真实转写加文字层可完成字幕；需验证时间、字形和不遮挡主体。"
+      },
+      "relatedCardIds": [
+        "captions-and-typography"
+      ],
+      "sourceIds": [
+        "adobe-captions",
+        "adobe-transcript-edit"
+      ]
+    },
+    {
+      "id": "emphasis-text",
+      "name": "强调文字",
+      "aliases": [
+        "花字",
+        "emphasis text",
+        "关键词大字"
+      ],
+      "category": "文字与动效",
+      "definition": "用不同视觉层级突出少量关键信息的文字。",
+      "appliesWhen": [
+        "口播出现明确关键词或章节重点。"
+      ],
+      "avoidWhen": [
+        "每个字都做同样强动效，妨碍正常阅读。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可用可编辑文字与动画层；没有生成即保证美观的检测器。"
+      },
+      "relatedCardIds": [
+        "captions-and-typography",
+        "motion-and-transitions"
+      ],
+      "sourceIds": [
+        "adobe-caption-style",
+        "adobe-animate-layers"
+      ]
+    },
+    {
+      "id": "title",
+      "name": "标题",
+      "aliases": [
+        "title",
+        "章节卡",
+        "标题卡"
+      ],
+      "category": "文字与动效",
+      "definition": "命名内容或标记章节层级的文字画面。",
+      "appliesWhen": [
+        "需要建立主题、章节或阶段。"
+      ],
+      "avoidWhen": [
+        "把尚未出现的信息提前剧透或频繁中断口播。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可生成可编辑文字场景；需结合内容结构选择插入点。"
+      },
+      "relatedCardIds": [
+        "captions-and-typography",
+        "story-assembly"
+      ],
+      "sourceIds": [
+        "adobe-animate-layers",
+        "adobe-editing"
+      ]
+    },
+    {
+      "id": "keyframe",
+      "name": "关键帧",
+      "aliases": [
+        "keyframe",
+        "key frame"
+      ],
+      "category": "文字与动效",
+      "definition": "定义某一时刻的动画属性值。",
+      "appliesWhen": [
+        "位置、缩放、透明度或音量需要随时间变化。"
+      ],
+      "avoidWhen": [
+        "把两个状态之间的任何变化都当已检查的动画。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可在原生动画场景中设置；需检查实际预览与导出。"
+      },
+      "relatedCardIds": [
+        "motion-and-transitions"
+      ],
+      "sourceIds": [
+        "adobe-keyframes"
+      ]
+    },
+    {
+      "id": "interpolation",
+      "name": "插值",
+      "aliases": [
+        "interpolation"
+      ],
+      "category": "文字与动效",
+      "definition": "计算关键帧之间属性值的方法。",
+      "appliesWhen": [
+        "需要控制连续运动或离散变化。"
+      ],
+      "avoidWhen": [
+        "未核对插值就假定速度恒定或不会越界。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "动画场景支持插值逻辑；具体属性与引擎结果需预览。"
+      },
+      "relatedCardIds": [
+        "motion-and-transitions"
+      ],
+      "sourceIds": [
+        "adobe-keyframes"
+      ]
+    },
+    {
+      "id": "easing",
+      "name": "缓入缓出",
+      "aliases": [
+        "easing",
+        "ease in",
+        "ease out"
+      ],
+      "category": "文字与动效",
+      "definition": "通过加减速改变动画起止的运动节奏。",
+      "appliesWhen": [
+        "元素进入、停留、离开需要更清晰的视觉节奏。"
+      ],
+      "avoidWhen": [
+        "所有属性套强回弹导致眩晕或可读性下降。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可在动画场景设曲线；需核对持续时间和阅读窗口。"
+      },
+      "relatedCardIds": [
+        "motion-and-transitions"
+      ],
+      "sourceIds": [
+        "adobe-animate-layers"
+      ]
+    },
+    {
+      "id": "opacity",
+      "name": "不透明度",
+      "aliases": [
+        "opacity",
+        "透明度"
+      ],
+      "category": "文字与动效",
+      "definition": "控制图层可见程度的属性。",
+      "appliesWhen": [
+        "叠加文字、淡变或控制视觉层级。"
+      ],
+      "avoidWhen": [
+        "文字透明后对比不足，或误认为它改变了源视频。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可编辑图层属性；需要确认最终合成可见性。"
+      },
+      "relatedCardIds": [
+        "motion-and-transitions",
+        "captions-and-typography"
+      ],
+      "sourceIds": [
+        "adobe-opacity"
+      ]
+    },
+    {
+      "id": "mask",
+      "name": "蒙版",
+      "aliases": [
+        "mask",
+        "masking"
+      ],
+      "category": "文字与动效",
+      "definition": "限制图层显示或效果作用区域的边界。",
+      "appliesWhen": [
+        "局部揭示、局部调整或组合画面。"
+      ],
+      "avoidWhen": [
+        "把普通形状蒙版冒充精确人像抠像和自动跟踪。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可制作图层遮罩；当前没有通用人像分割/运动跟踪保证。"
+      },
+      "relatedCardIds": [
+        "motion-and-transitions",
+        "color-and-image-consistency"
+      ],
+      "sourceIds": [
+        "adobe-masks"
+      ]
+    },
+    {
+      "id": "motion-graphics",
+      "name": "动态图形",
+      "aliases": [
+        "motion graphics",
+        "MG动画",
+        "运动图形"
+      ],
+      "category": "文字与动效",
+      "definition": "用随时间变化的文字、图形和图像传递信息。",
+      "appliesWhen": [
+        "解释概念、强调结构或制作信息动画。"
+      ],
+      "avoidWhen": [
+        "只堆装饰运动却不支持内容理解。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "原生可编辑动画场景可制作；不等于嵌入完整AE或Fusion。"
+      },
+      "relatedCardIds": [
+        "motion-and-transitions"
+      ],
+      "sourceIds": [
+        "adobe-animate-layers",
+        "blackmagic-training"
+      ]
+    },
+    {
+      "id": "white-balance",
+      "name": "白平衡",
+      "aliases": [
+        "white balance",
+        "色温校正"
+      ],
+      "category": "色彩与画面",
+      "definition": "调整画面中立色及整体冷暖偏向以适应光源。",
+      "appliesWhen": [
+        "相邻镜头有不希望保留的色偏。"
+      ],
+      "avoidWhen": [
+        "有意彩色灯光被无条件纠正为中性。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可规划画面调整；当前无自动准确白平衡测量保证。"
+      },
+      "relatedCardIds": [
+        "color-and-image-consistency"
+      ],
+      "sourceIds": [
+        "apple-color"
+      ]
+    },
+    {
+      "id": "exposure",
+      "name": "曝光",
+      "aliases": [
+        "exposure",
+        "亮度校正"
+      ],
+      "category": "色彩与画面",
+      "definition": "影响画面明暗及亮部、暗部信息表现。",
+      "appliesWhen": [
+        "主体过暗或镜头间明暗差影响连贯。"
+      ],
+      "avoidWhen": [
+        "靠提高亮度宣称能恢复已丢失细节。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可做画面调整；无全片专业曝光示波器验收。"
+      },
+      "relatedCardIds": [
+        "color-and-image-consistency"
+      ],
+      "sourceIds": [
+        "apple-color"
+      ]
+    },
+    {
+      "id": "saturation",
+      "name": "饱和度",
+      "aliases": [
+        "saturation",
+        "色彩浓度"
+      ],
+      "category": "色彩与画面",
+      "definition": "描述色彩相对中性色的鲜明程度。",
+      "appliesWhen": [
+        "调整画面色彩强弱以匹配镜头或风格。"
+      ],
+      "avoidWhen": [
+        "一味增加导致肤色和品牌色失真。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可调整视觉效果；需实际帧对比，不能仅用数值判好看。"
+      },
+      "relatedCardIds": [
+        "color-and-image-consistency"
+      ],
+      "sourceIds": [
+        "apple-color"
+      ]
+    },
+    {
+      "id": "shot-matching",
+      "name": "镜头匹配调色",
+      "aliases": [
+        "shot matching",
+        "色彩匹配"
+      ],
+      "category": "色彩与画面",
+      "definition": "使相邻镜头的亮度、色偏与整体色彩更一致。",
+      "appliesWhen": [
+        "同一场景或人物多镜头观感不连续。"
+      ],
+      "avoidWhen": [
+        "不同时间、空间有意色彩区别被强行统一。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可对照实际画面；当前无自动全片色彩匹配器。"
+      },
+      "relatedCardIds": [
+        "color-and-image-consistency"
+      ],
+      "sourceIds": [
+        "apple-color"
+      ]
+    },
+    {
+      "id": "color-grading",
+      "name": "调色",
+      "aliases": [
+        "color grading",
+        "色彩风格"
+      ],
+      "category": "色彩与画面",
+      "definition": "在基础校正后用色彩形成表达和统一观感。",
+      "appliesWhen": [
+        "已有正确曝光/白平衡且明确情绪目标。"
+      ],
+      "avoidWhen": [
+        "只套滤镜就宣称完成色彩管理与HDR交付。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可安排视觉风格；无完整专业色彩管理和HDR验收链。"
+      },
+      "relatedCardIds": [
+        "color-and-image-consistency"
+      ],
+      "sourceIds": [
+        "apple-color"
+      ]
+    },
+    {
+      "id": "waveform-scope",
+      "name": "波形示波器",
+      "aliases": [
+        "waveform monitor",
+        "视频波形图"
+      ],
+      "category": "色彩与画面",
+      "definition": "以图形方式显示画面亮度、色度或RGB等电平。",
+      "appliesWhen": [
+        "客观辅助曝光和色彩判断。"
+      ],
+      "avoidWhen": [
+        "与音频波形混淆，或没有测量却声称示波器通过。"
+      ],
+      "support": {
+        "status": "unsupported",
+        "boundary": "当前工作流没有专业视频示波器工具。"
+      },
+      "relatedCardIds": [
+        "color-and-image-consistency",
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "apple-waveform"
+      ]
+    },
+    {
+      "id": "color-space",
+      "name": "色彩空间",
+      "aliases": [
+        "color space",
+        "Rec.709",
+        "Rec.2020"
+      ],
+      "category": "色彩与画面",
+      "definition": "描述颜色表示范围和相应编码解释的约定。",
+      "appliesWhen": [
+        "素材与目标显示或交付环境需要一致解释。"
+      ],
+      "avoidWhen": [
+        "把普通滤镜等同正确的HDR与SDR变换。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可读取/约定交付条件；没有完整色彩管理验证，不承诺任意空间转换正确。"
+      },
+      "relatedCardIds": [
+        "color-and-image-consistency",
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "apple-project-settings"
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "分辨率",
+      "aliases": [
+        "resolution",
+        "像素尺寸"
+      ],
+      "category": "交付与质检",
+      "definition": "画面的像素宽度与高度。",
+      "appliesWhen": [
+        "按平台或交付要求设画布和检查成片。"
+      ],
+      "avoidWhen": [
+        "放大低清源就宣称增加了真实细节。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "原生工程有宽高设置与导出元数据；实际清晰度仍需看画面。"
+      },
+      "relatedCardIds": [
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "apple-project-settings"
+      ]
+    },
+    {
+      "id": "aspect-ratio",
+      "name": "画幅比",
+      "aliases": [
+        "aspect ratio",
+        "宽高比",
+        "横竖屏"
+      ],
+      "category": "交付与质检",
+      "definition": "画面宽度与高度的比例。",
+      "appliesWhen": [
+        "改为横屏、竖屏或方形交付。"
+      ],
+      "avoidWhen": [
+        "只拉伸画面，遗漏主体、文字和字幕的重排。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可改尺寸和元素位置；要逐镜检查裁切、安全边界。"
+      },
+      "relatedCardIds": [
+        "delivery-and-quality-gates",
+        "captions-and-typography"
+      ],
+      "sourceIds": [
+        "apple-project-settings"
+      ]
+    },
+    {
+      "id": "frame-rate",
+      "name": "帧率",
+      "aliases": [
+        "frame rate",
+        "fps"
+      ],
+      "category": "交付与质检",
+      "definition": "每秒显示的帧数。",
+      "appliesWhen": [
+        "设定项目时间基准、导出规格和运动表现。"
+      ],
+      "avoidWhen": [
+        "改变帧率就宣称源素材含更多真实运动细节。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "原生项目可记录帧率；实际输出需检查导出结果。"
+      },
+      "relatedCardIds": [
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "apple-project-settings"
+      ]
+    },
+    {
+      "id": "render",
+      "name": "渲染",
+      "aliases": [
+        "render",
+        "rendering"
+      ],
+      "category": "交付与质检",
+      "definition": "把工程中的素材、图层和效果计算成可播放画面。",
+      "appliesWhen": [
+        "需要生成预览或用户要求的导出产物。"
+      ],
+      "avoidWhen": [
+        "仅候选检查通过就宣称成片已导出。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "原生hyperframes_export及任务状态可验证产物；只在用户要求导出时启动。"
+      },
+      "relatedCardIds": [
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "adobe-export-encoding"
+      ]
+    },
+    {
+      "id": "codec",
+      "name": "编解码器",
+      "aliases": [
+        "codec",
+        "encoder",
+        "编码器"
+      ],
+      "category": "交付与质检",
+      "definition": "把媒体流编码为可存储传输的数据或解码播放的算法实现。",
+      "appliesWhen": [
+        "权衡质量、大小和播放兼容性。"
+      ],
+      "avoidWhen": [
+        "把MP4容器名称当具体视频编码器。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "导出使用实际引擎支持配置；不能保证任意编码器可选。"
+      },
+      "relatedCardIds": [
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "adobe-export-encoding"
+      ]
+    },
+    {
+      "id": "container",
+      "name": "封装格式",
+      "aliases": [
+        "container",
+        "muxer",
+        "媒体容器"
+      ],
+      "category": "交付与质检",
+      "definition": "把音视频及相关数据流组织到文件中的格式。",
+      "appliesWhen": [
+        "确认播放器、音轨和字幕的兼容要求。"
+      ],
+      "avoidWhen": [
+        "只改扩展名就当转码或兼容性修复。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可验证实际导出文件；不是任意格式转换工具。"
+      },
+      "relatedCardIds": [
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "ffmpeg-formats"
+      ]
+    },
+    {
+      "id": "quality-control",
+      "name": "成片质检",
+      "aliases": [
+        "quality control",
+        "QC",
+        "交稿检查"
+      ],
+      "category": "交付与质检",
+      "definition": "对照需求及实际输出检查内容、声画和交付规格。",
+      "appliesWhen": [
+        "完成剪辑后验证改动确实生效并记录未覆盖范围。"
+      ],
+      "avoidWhen": [
+        "只看几帧或任务成功就宣称全片无问题。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可核对revision、时长、实际帧与导出终态；无全片听音、黑冻帧及同步自动扫描。"
+      },
+      "relatedCardIds": [
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "blackmagic-training",
+        "apple-caption-validation"
+      ]
+    },
+    {
+      "id": "hard-cut",
+      "name": "硬切",
+      "aliases": [
+        "hard cut",
+        "直接切换"
+      ],
+      "category": "转场",
+      "definition": "前镜直接结束并进入后镜，不叠加过渡。",
+      "appliesWhen": [
+        "动作、语义或节奏本身已能连接镜头。"
+      ],
+      "avoidWhen": [
+        "为追求干净硬切而切断词语或重要动作。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "可用真实片段边界实现；自然程度需要上下文和接缝检查。"
+      },
+      "relatedCardIds": [
+        "continuity-and-attention",
+        "motion-and-transitions"
+      ],
+      "sourceIds": [
+        "adobe-editing"
+      ]
+    },
+    {
+      "id": "dissolve",
+      "name": "叠化",
+      "aliases": [
+        "cross dissolve",
+        "dissolve",
+        "叠画"
+      ],
+      "category": "转场",
+      "definition": "前镜逐渐变透明，后镜同时逐渐显现。",
+      "appliesWhen": [
+        "需要柔和转换或表达时间流逝且两镜可叠。"
+      ],
+      "avoidWhen": [
+        "两张脸或文字重叠难辨却无条件使用。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可安排图层透明度与重叠；需媒体余量和实际帧检查。"
+      },
+      "relatedCardIds": [
+        "motion-and-transitions"
+      ],
+      "sourceIds": [
+        "adobe-dissolve"
+      ]
+    },
+    {
+      "id": "fade",
+      "name": "淡入淡出",
+      "aliases": [
+        "fade in",
+        "fade out",
+        "fade"
+      ],
+      "category": "转场",
+      "definition": "画面或声音从无到有、或从有到无地渐变。",
+      "appliesWhen": [
+        "开头、结尾或段落边界需明确收放。"
+      ],
+      "avoidWhen": [
+        "每个短镜头都淡变，破坏节奏和信息密度。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可修改图层透明度或音量动画；音频曲线需听音。"
+      },
+      "relatedCardIds": [
+        "motion-and-transitions",
+        "sound-mix-and-joins"
+      ],
+      "sourceIds": [
+        "adobe-opacity",
+        "apple-crossfade"
+      ]
+    },
+    {
+      "id": "dip-black",
+      "name": "淡黑转场",
+      "aliases": [
+        "dip to black",
+        "过黑"
+      ],
+      "category": "转场",
+      "definition": "前镜先渐变为黑，再由黑渐变到后镜。",
+      "appliesWhen": [
+        "需要较明显的段落或时间间隔。"
+      ],
+      "avoidWhen": [
+        "把黑场误用为普通连贯动作衔接或遮盖素材缺失。"
+      ],
+      "support": {
+        "status": "partial",
+        "boundary": "可制作黑场及透明度变化；质检需区分有意黑场与缺帧。"
+      },
+      "relatedCardIds": [
+        "motion-and-transitions",
+        "delivery-and-quality-gates"
+      ],
+      "sourceIds": [
+        "adobe-dissolve"
+      ]
+    },
+    {
+      "id": "eva-morphing-window",
+      "name": "EVA 视窗变形",
+      "aliases": [
+        "eva-video-style",
+        "morphing presenter window",
+        "人物视窗变形"
+      ],
+      "category": "动态图形与合成",
+      "definition": "在全屏口播、圆角画中画卡片与角标圆环头像之间平滑插值过渡，并围绕主讲人面部安全区自动保持构图的包装手法。",
+      "appliesWhen": [
+        "口播视频需要同时展示主讲人表情与左侧大字卡、流程图或对比卡片。"
+      ],
+      "avoidWhen": [
+        "未确认主讲人头部位置就盲目缩放裁切，或每半秒频繁变形导致观众眩晕。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "通过 edit_view 校准面部位置后，用 hyperframes_candidate 与 edit_patch_element 实现平滑布局切换。"
+      },
+      "relatedCardIds": [
+        "eva-kinetic-packaging-fine-cut",
+        "eva-style-douyin-director"
+      ],
+      "sourceIds": [
+        "eva-video-style",
+        "adobe-animate-layers"
+      ]
+    },
+    {
+      "id": "douyin-three-second-hook",
+      "name": "黄金前3秒钩子",
+      "aliases": [
+        "黄金前3秒",
+        "抖音钩子",
+        "3-second hook"
+      ],
+      "category": "叙事与结构",
+      "definition": "在短视频开场前 3 秒内用核心结论、痛点反问、高对比动态字卡与卡点音效迅速抓住观众注意力的开场结构。",
+      "appliesWhen": [
+        "制作抖音、快手、视频号等竖屏或横屏知识口播与测评短视频。"
+      ],
+      "avoidWhen": [
+        "开场长达数秒寒暄、静音或无重点铺垫，或用与正文无关的虚假标题党。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "粗剪去除开场废话后，由剪辑导演与精剪师结合 T01/T08 模板与卡点音效落地。"
+      },
+      "relatedCardIds": [
+        "eva-style-douyin-director",
+        "story-assembly"
+      ],
+      "sourceIds": [
+        "eva-video-style",
+        "adobe-editing"
+      ]
+    },
+    {
+      "id": "eva-kinetic-typography",
+      "name": "EVA 动态字卡包装",
+      "aliases": [
+        "EVA动态字卡",
+        "酸柠黄字卡",
+        "T01-T24"
+      ],
+      "category": "字幕与版式",
+      "definition": "采用超粗中文黑体、酸柠黄/电光红/深墨高对比色块、弹簧缓动进场与真实论据可视化的 22 套场景模板体系。",
+      "appliesWhen": [
+        "口播进入关键结论、步骤拆解、对比论证或情绪高潮，需要视觉强化。"
+      ],
+      "avoidWhen": [
+        "主讲人没有说任何数据时伪造图表数字，或字卡遮挡人脸与底部字幕带。"
+      ],
+      "support": {
+        "status": "available",
+        "boundary": "在精剪阶段通过 read 读取 eva-video-style 技能并用 hyperframes_candidate 渲染验证后挂入时间线。"
+      },
+      "relatedCardIds": [
+        "eva-kinetic-packaging-fine-cut",
+        "eva-style-douyin-director"
+      ],
+      "sourceIds": [
+        "eva-video-style",
+        "adobe-caption-style"
+      ]
+    }
+  ]
+}
+

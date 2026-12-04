@@ -1,0 +1,68 @@
+.edit-workflow-library {
+  display: grid;
+  gap: 14px;
+  max-height: calc(100dvh - 180px);
+  overflow: auto;
+  padding: 2px;
+}
+
+.edit-workflow-library-nav { display: flex; gap: 6px; }
+.edit-workflow-library-nav button {
+  padding: 6px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.edit-workflow-library-nav button[aria-pressed="true"] {
+  border-color: var(--border);
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.edit-workflow-samples { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.edit-workflow-sample {
+  grid-column: span 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+.edit-workflow-sample video,
+.edit-workflow-sound { display: block; width: 100%; height: clamp(115px, 23vh, 185px); }
+.edit-workflow-sample video { object-fit: contain; background: #08090d; }
+.edit-workflow-sound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px;
+  background: var(--muted);
+  color: var(--primary);
+}
+.edit-workflow-sound audio { width: min(100%, 260px); }
+.edit-workflow-sample-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; }
+.edit-workflow-library h3 { margin: 0; color: var(--foreground); font-size: 13px; font-weight: 650; }
+.edit-workflow-library p { margin: 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.55; }
+.edit-workflow-sample-copy a,
+.edit-workflow-reference { display: inline-flex; align-items: center; gap: 4px; color: var(--muted-foreground); font-size: 12px; }
+.edit-workflow-sample-copy a:hover,
+.edit-workflow-reference:hover { color: var(--primary); }
+.edit-workflow-sample-copy button { margin-top: 5px; }
+
+.edit-workflow-prompts { display: grid; gap: 10px; }
+.edit-workflow-prompt { display: grid; align-items: start; grid-template-columns: auto 1fr auto; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.edit-workflow-prompt > svg { margin-top: 1px; color: var(--primary); }
+.edit-workflow-prompt details { margin-top: 5px; font-size: 12px; color: var(--muted-foreground); }
+.edit-workflow-prompt details summary { cursor: pointer; }
+.edit-workflow-prompt details p { padding: 6px 0 0; }
+.edit-workflow-library .edit-workflow-error { color: var(--destructive); }
+.edit-workflow-reference { width: max-content; max-width: 100%; }
+
+@media (max-width: 560px) {
+  .edit-workflow-sample { grid-column: span 6; }
+  .edit-workflow-prompt { grid-template-columns: auto 1fr; }
+  .edit-workflow-prompt > button { grid-column: 2; justify-self: start; }
+}

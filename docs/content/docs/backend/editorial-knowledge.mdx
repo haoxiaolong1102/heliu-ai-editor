@@ -1,0 +1,74 @@
+---
+title: 专业剪辑知识与五角色交接
+description: 以来源、内容条件和真实工具能力约束剪辑决策
+---
+
+知识库位于 `agent-host/editorial-knowledge/`，供素材分析、粗剪、导演选手法、精剪、交稿质检五个阶段按需读取。它提供专业判断依据，不执行剪辑，也不凭知识条目认定某个检测已经完成。五角色分工是本项目的产品设计，不是对某个剪辑软件工作流的逐字复制。
+
+## 运行时接口
+
+```js
+import {
+  getEditorialRoleGuidance,
+  selectEditorialCases,
+  selectEditorialKnowledge,
+} from './editorial-knowledge/index.mjs';
+
+const guidance = getEditorialRoleGuidance('fine_cut');
+const cards = selectEditorialKnowledge({
+  stage: 'fine_cut',
+  query: '继续剪掉重复，字幕先别动',
+  limit: 4,
+});
+const cases = selectEditorialCases({ stage: 'direct', query: '日常 Vlog，忙里偷闲' });
+```
+
+角色 ID 为 `analyze`、`rough_cut`、`direct`、`fine_cut`、`deliver`。`auto` 由工作流编排。未知角色抛错。检索做本地阶段过滤和中英文关键词排序，默认返回 4 条，上限 8 条。用户明确要求排在首位，其次参考前面阶段已验证交接中的观察。EVA 等有固定风格的资料仅在检索内容匹配其风格或技能时参与排序。没有匹配时返回该阶段的基础规则。
+
+`sources.json` 保存一手资料链接和短摘要，`cards.json` 保存条件式知识，包含 `editing-videos` 的题材方法。每条包含来源事实、所需证据、适用条件、反例、应用建议、工具映射和验收标准。`sourceFacts` 是来源事实，`recommendations` 是本项目应用建议。`evidenceStatus: required_not_verified` 表明证据需要另行获取。
+
+导演会按用户文案和已分析的素材离线读取最多三条 `cases.json` 案例。结构含来源、时间码、观察及适用条件，回传 `evidenceStatus: reference_only`。需要查同行作品时，Gemini 导演可调用只读网页工具。搜索优先用已配置服务，未配置时可查 PeerTube 的公开作品索引，展示标题、简介和来源链接。
+
+`toolMapping.status` 的含义：
+
+| 状态 | 含义 |
+| --- | --- |
+| `available` | 源码桥已提供该工具；运行时仍需确认本轮已启用且调用成功 |
+| `partial` | 有相关工具，但不足以独立完成本条能力或验收 |
+| `unsupported` | 当前原生桥没有专用能力；`tool` 为 `null`，不能伪造调用 |
+
+## 阶段交接
+
+| 阶段 | 交接内容 | 避免的错误 |
+| --- | --- | --- |
+| 素材分析 | 当前 revision、源与时间线坐标、关键镜头动作及叙事用途、抽样覆盖范围和未知项 | 三张抽帧当全片理解，ASR 当听音 |
+| 粗剪 | 完整内容结构、保留/删除理由、真实时间线变化 | 默认压成 30 秒、删掉必要前提 |
+| 导演选手法 | 当前合成画面的回执，每个决定在现有镜头或时间点上的内容目的、素材与工具条件 | 只列名称、每刀都加转场 |
+| 精剪 | 当前版本上的实际修改、接缝、关联轨道、恢复依据 | 重剪原片、只改字幕、删除后留下空隙 |
+| 交稿质检 | 前后状态、实际验证证据、未验证项、按授权导出的终态 | 提交任务就称成功、五张截图就称全片合格 |
+
+每阶段都需要重新读取共享工程。原片 60 秒、当前时间线 48 秒时，素材库仍可保留 60 秒原件；再次精剪必须依据当前 48 秒的保留区间。源 ASR 可以复用，但其时间戳需经过片段入点、播放速率和自动化映射。知识库不替代运行时的版本检查与状态交接。
+
+剪切证据的确定性检查由独立的 `agent-host/cut-evidence-validation.mjs` 提供。`validateCutEvidence` 的 `planOnly: true` 用于写入前核对当前镜头、源区间、时间线区间和实际证据；默认模式还比较剪前、剪后实际保留的源区间差，确认没有漏删、多删或错用原片时间。静音切点须引用剪前当前版本的映射检测；剪后的扫描不能替代剪前依据。只有字幕变化或空切分不能作为剪切通过。
+
+该校验只支持可唯一追踪的恒速片段；同源重复实例的源区间重叠、自动化曲线、非零 `playbackStart` 或其它时间映射歧义均拒绝推测。ASR/抽帧引用验证证明证据与区间对应，不证明语义取舍正确，也不代替接缝听音、关联轨道同步或全片质检。
+
+## 术语与条件
+
+组接先让素材形成逻辑顺序；粗剪提供完整但仍可调整的一版，精修逐渐提高表达与技术质量。粗剪不是固定时长的精彩片段摘录。参考 [Adobe 后期阶段说明](https://cdn.edex.adobe.com/v3/uploads/resourceFile/2017/82303c61-6102-11e2-9a53-12313b016471.e3c69a0c-8c16-4910-b7ed-d11e01923570.pdf)。
+
+连续性包括动作、方向、视线与注意点的关系；匹配剪辑利用具体相似元素连接场景。J-cut 是下一镜声音先进入，L-cut 是上一镜声音延续。蒙太奇的并置会让观众推断联系，不能用无关画面制造事实关系。这些术语用于解释选择，不要求每条视频全部用上。参考 [Adobe 连续性](https://www.adobe.com/creativecloud/video/hub/ideas/what-is-continuity-editing-in-film.html)、[J/L-cut](https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html)、[剪辑原则](https://www.adobe.com/creativecloud/video/discover/edit-a-video.html)。
+
+## 口播处理的真实边界
+
+静音检测、VAD、ASR 与语义判断各司其职：静音检测测电平与时长，VAD 寻找语音活动，ASR 给出候选文字，内容判断再决定是否删。`edit_silences` 已通过本机 FFmpeg 测量低电平区间，返回原片区间和映射到当前保留片段的 `timelineIntervals`；参数为 `thresholdDb`（-70 到 -15）和 `minDuration`（0.15 到 5 秒）。必须使用当前 revision 的映射，变速或自动化产生 `mappingWarnings` 时不能猜测切点。它不等于 VAD，也不判断静音是否该删除。参考 [FFmpeg 静音过滤器](https://ffmpeg.org/ffmpeg-filters.html#silencedetect)。
+
+`edit_music_beats` 可以测量配乐瞬态和估算节拍。专用 VAD、咳嗽/键盘分类、实际听音、完整响度与成片扫描仍标为未提供。参考 [Silero VAD](https://github.com/snakers4/silero-vad)、[Whisper 模型限制](https://github.com/openai/whisper/blob/main/model-card.md)。
+
+本项目规则是保留有作用的呼吸、情绪、演示动作和必要等待；重复要分清重录、强调与识别错误。没有文字不代表没有声音，也不代表没有价值。只有粗分段时间戳时，不宣称可无损逐字删除。字幕修改和真正删除视频帧要分别验收，见 [Adobe 文字剪辑说明](https://helpx.adobe.com/be_en/firefly/web/firefly-video-editor/work-with-transcript/edit-video-using-generated-transcript.html)。
+
+字幕验收需区分文字正确性、时间映射、字体字形、实际可读性和输出格式限制，见 [Apple 字幕验证](https://support.apple.com/en-la/101629)。声音设置不等于真实听感，声轨闪避与淡化仍需要内容条件，见 [Adobe 自动闪避](https://helpx.adobe.com/premiere/desktop/add-audio-effects/adjust-volume-and-levels/automatically-duck-audio.html)。色彩匹配、风格与色彩管理不可混为一谈，见 [Apple 色彩校正](https://support.apple.com/en-ca/guide/final-cut-pro/ver761ca98b/mac) 与 [Blackmagic 官方训练](https://www.blackmagicdesign.com/products/davinciresolve/training)。
+
+## 验证
+
+`node --test agent-host/editorial-knowledge/index.node.test.mjs` 检查角色范围、二次精剪规则选择、能力限制、真实工具名、来源引用和对象隔离。它只验证知识模块，不等价真实视频剪辑验收。运行时仍应验证读取最新状态、执行变更、回读比较和导出终态；声音或全片检测缺失时如实标注。

@@ -1,0 +1,245 @@
+{
+  "name": "70s",
+  "color": {
+    "basicEnabled": true,
+    "exposure": 0,
+    "contrast": 1,
+    "highlights": 0,
+    "fade": 0,
+    "fadeRolloff": 0.5,
+    "temperature": 6500,
+    "tint": 0,
+    "skinBias": 0,
+    "saturation": 0.53299,
+    "subtractiveSat": 1,
+    "richness": 0.62564,
+    "bleachBypass": 0,
+    "colorBlend": 1,
+    "splitEnabled": false,
+    "splitMode": "natural",
+    "splitAmount": 0,
+    "splitHue": 35,
+    "splitPivot": 0.5,
+    "hslEnabled": true,
+    "hslHueRed": 1.283,
+    "hslSaturationRed": -36.909,
+    "hslLuminanceRed": -2.052,
+    "hslHueOrange": 21.162,
+    "hslSaturationOrange": -32.101,
+    "hslLuminanceOrange": -0.915,
+    "hslHueYellow": 0.536,
+    "hslSaturationYellow": -9.036,
+    "hslLuminanceYellow": -1.861,
+    "hslHueGreen": -1.65,
+    "hslSaturationGreen": -14.46,
+    "hslLuminanceGreen": -1.914,
+    "hslHueAqua": -2.178,
+    "hslSaturationAqua": -29.257,
+    "hslLuminanceAqua": -1.606,
+    "hslHueBlue": -1.326,
+    "hslSaturationBlue": -32.508,
+    "hslLuminanceBlue": -2.098,
+    "hslHuePurple": -1.015,
+    "hslSaturationPurple": -35.921,
+    "hslLuminancePurple": -1.414,
+    "hslHueMagenta": -0.48,
+    "hslSaturationMagenta": -37.678,
+    "hslLuminanceMagenta": -0.76,
+    "wheelsEnabled": true,
+    "lift_r": 0,
+    "lift_g": 0,
+    "lift_b": 0,
+    "gamma_r": 1,
+    "gamma_g": 1,
+    "gamma_b": 1,
+    "gain_r": 1,
+    "gain_g": 1,
+    "gain_b": 1,
+    "curvesEnabled": true,
+    "rgbCurve": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "redCurve": [
+      {
+        "x": 0,
+        "y": 0.087426
+      },
+      {
+        "x": 0.06,
+        "y": 0.142714
+      },
+      {
+        "x": 0.14,
+        "y": 0.21643
+      },
+      {
+        "x": 0.25,
+        "y": 0.318286
+      },
+      {
+        "x": 0.4,
+        "y": 0.455555
+      },
+      {
+        "x": 0.6,
+        "y": 0.635477
+      },
+      {
+        "x": 0.8,
+        "y": 0.815721
+      },
+      {
+        "x": 1,
+        "y": 0.996587
+      }
+    ],
+    "greenCurve": [
+      {
+        "x": 0,
+        "y": 0.037791
+      },
+      {
+        "x": 0.06,
+        "y": 0.092136
+      },
+      {
+        "x": 0.14,
+        "y": 0.164482
+      },
+      {
+        "x": 0.25,
+        "y": 0.264268
+      },
+      {
+        "x": 0.4,
+        "y": 0.400841
+      },
+      {
+        "x": 0.6,
+        "y": 0.581285
+      },
+      {
+        "x": 0.8,
+        "y": 0.761589
+      },
+      {
+        "x": 1,
+        "y": 0.942184
+      }
+    ],
+    "blueCurve": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.06,
+        "y": 0.031326
+      },
+      {
+        "x": 0.14,
+        "y": 0.103554
+      },
+      {
+        "x": 0.25,
+        "y": 0.203182
+      },
+      {
+        "x": 0.4,
+        "y": 0.342121
+      },
+      {
+        "x": 0.6,
+        "y": 0.518801
+      },
+      {
+        "x": 0.8,
+        "y": 0.701399
+      },
+      {
+        "x": 1,
+        "y": 0.883193
+      }
+    ],
+    "luminanceCurve": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "hueVsHueCurve": [
+      {
+        "x": 0,
+        "y": 0.5
+      },
+      {
+        "x": 1,
+        "y": 0.5
+      }
+    ],
+    "hueVsSaturationCurve": [
+      {
+        "x": 0,
+        "y": 0.5
+      },
+      {
+        "x": 1,
+        "y": 0.5
+      }
+    ],
+    "hueVsLuminanceCurve": [
+      {
+        "x": 0,
+        "y": 0.5
+      },
+      {
+        "x": 1,
+        "y": 0.5
+      }
+    ],
+    "filmEffectsEnabled": true,
+    "effectsBlend": 1,
+    "vignetteEnabled": false,
+    "vignetteAmount": 0.3,
+    "vignetteSize": 0.5,
+    "vignetteSoftness": 0.6,
+    "grainEnabled": true,
+    "grainAmount": 0.75,
+    "grainSize": 6,
+    "grainSoftness": 0.45,
+    "grainSaturation": 0,
+    "grainImageDefocus": 0.3165,
+    "grainApplyToBlack": false,
+    "flickerEnabled": false,
+    "flickerUp": 20,
+    "flickerDown": 30,
+    "flickerFrames": 70,
+    "flickerSeed": 0,
+    "damageEnabled": false,
+    "damageDustDiameter": 2,
+    "damageDustCount": 10,
+    "damageScratchWidth": 2,
+    "damageScratchCount": 5,
+    "damageScratchDarkening": 40,
+    "damageScratchLightening": 40,
+    "damageSeed": 0,
+    "filmGateEnabled": false,
+    "filmGateRatio": 1.3333333333333333,
+    "filmGateCurvatureEnabled": true,
+    "filmGateCurvature": 0.08,
+    "filmGateSoftness": 0,
+    "filmGatePadding": 0,
+    "creativeEnabled": true
+  }
+}

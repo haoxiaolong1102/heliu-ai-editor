@@ -1,0 +1,8 @@
+{
+  "tikhub": {
+    "base_url": "https://api.tikhub.io"
+  },
+  "dashscope": {
+    "base_url": "https://dashscope.aliyuncs.com"
+  }
+}

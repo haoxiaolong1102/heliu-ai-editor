@@ -1,0 +1,21 @@
+{
+  "name": "jiamu-wechat-channels-downloader-skill",
+  "version": "2.10.1",
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup-decrypt": "node scripts/setup-decrypt-service.mjs",
+    "search": "node scripts/search-videos.mjs",
+    "download": "node scripts/download-video.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiamuAi/jiamu-wechat-channels-downloader-skill.git"
+  },
+  "homepage": "https://github.com/jiamuAi/jiamu-wechat-channels-downloader-skill"
+}

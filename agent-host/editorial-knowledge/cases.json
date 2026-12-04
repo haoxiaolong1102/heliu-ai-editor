@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "spring-quiet-reveal",
+      "title": "Spring：用冰霜的细节建立气氛",
+      "sourceId": "blender-spring-film",
+      "evidenceType": "reference_frame_samples",
+      "intents": ["安静独处", "独处", "慢生活", "slow living"],
+      "keywords": ["安静", "松弛", "留白", "氛围", "自然声", "环境声", "雨天", "vlog", "quiet"],
+      "observations": [
+        {"range":"00:03–00:06","fact":"抽帧均停留在同一树干与阶梯状层叠物，位置缓慢变化。"},
+        {"range":"00:08–00:15","fact":"先给挂满冰柱的较宽视野，再收至冰柱，15 秒画面可见枝端一滴发亮的水。"},
+        {"range":"00:02–00:06","fact":"下混单声道实测 RMS 约 −42.9 dBFS；15–16 秒约 −26.2 dBFS。两段的声能不同，测量未区分乐器、环境声和音效。"}
+      ],
+      "takeaway": "有微小动作的静画面可以做开头，也可以承担停留。先让观众看见细节，再给动作落点。遇到雨、蒸汽、手写等素材，先确认画面或可用音轨有变化，再决定留多长。",
+      "appliesWhen": ["目标是安静观察、独处或沉浸，素材有物理细节和可辨识的变化。"],
+      "avoidWhen": ["信息型视频要尽早给结果时，不照搬片头等待时长。没有可听素材时，不假定对应现场声存在。"]
+    },
+    {
+      "id": "coffee-run-pace-contrast",
+      "title": "Coffee Run：用连续运动铺节奏，让停下成为事件",
+      "sourceId": "blender-coffee-run-film",
+      "evidenceType": "reference_frame_samples",
+      "intents": ["忙里偷闲", "忙到静", "节奏反差", "pace contrast"],
+      "keywords": ["忙碌", "赶路", "快慢", "冷开场", "动作剪辑", "停下来", "vlog", "montage"],
+      "observations": [
+        {"range":"00:06–00:14","fact":"画面先给斜屋顶上的人物，数秒后见到深色室内，接着出现跨过缺口再到另一处室内的运动。"},
+        {"range":"00:20–00:30","fact":"画面从深蓝走廊到红色场所再切换到浅色室内，人物持续穿越不同空间。"},
+        {"range":"00:44–00:54","fact":"多个抽帧在同一固定咖啡馆横向构图里保留人物进来和柜台前的过程，该段空间变化较前面稀疏。"},
+        {"range":"00:44–00:56","fact":"下混单声道实测 RMS 约 −13.4 dBFS；20–30 秒约 −11.4 dBFS。场所停留有可见的节奏对照，此处并非静音。"}
+      ],
+      "takeaway": "开头选有动势的证据，前半靠动作和地点变化积累速度，到情绪拐点再减切和降低配乐密度。最后的停留才会被读成一次选择。",
+      "appliesWhen": ["用户要求先忙后静、出发到停靠、短时喘息等反差，素材能支撑至少两种动作密度。"],
+      "avoidWhen": ["没有忙碌证据时别拿无关片段假装赶路；也别用字幕、闪白或加速单独代替叙事反差。"]
+    },
+    {
+      "id": "nasa-interview-axes",
+      "title": "T-60 Seconds：短访谈如何用两个角度保持注意力",
+      "sourceId": "nasa-andrew-morgan-film",
+      "evidenceType": "reference_frame_samples",
+      "intents": ["口播", "访谈", "采访", "talking head", "interview"],
+      "keywords": ["双机位", "侧面镜头", "人物对谈"],
+      "observations": [
+        {"range":"00:06–00:15","fact":"人物一度正面居中，一度侧向坐在画面左侧，侧面画面右侧有蓝色空间站灯形，同一个角落计时跨镜延续。"},
+        {"range":"00:24–00:39","fact":"侧面、正面、侧面和正面等构图反复出现；人物与计时提示继续贯穿，机位变化没有更换主题。"},
+        {"range":"01:06–01:09","fact":"人物和进度画面让位给独立的关注引导图板。"}
+      ],
+      "takeaway": "多机位可在句子的观念变化或真实反应上换景别，保持视线、语气与空间连贯。贯穿式图形保留固定位置，行动引导留给收束。核对声音边界需查当前素材。",
+      "appliesWhen": ["有同步的多机位人物素材，或者有足够分辨率和构图空间在同机位做有限换景。"],
+      "avoidWhen": ["单机位低分辨率时不要强拉近，不能仅凭该样片的画面抽帧推断对话切点。"]
+    },
+    {
+      "id": "wikimedia-tutorial-visible-steps",
+      "title": "Wikimedia Commons 上传教程：用可见步骤组织说明",
+      "sourceId": "wikimedia-upload-wizard-film",
+      "evidenceType": "reference_frame_samples",
+      "intents": ["教程", "产品演示", "软件演示", "tutorial", "screencast"],
+      "keywords": ["录屏", "表单", "界面", "操作步骤", "用法"],
+      "observations": [
+        {"range":"00:45–01:05","fact":"画面从 Wikimedia Commons 首页进入上传向导，底部字幕提示登录后的上传操作，向导随后停留在选文件状态。"},
+        {"range":"01:10–01:30","fact":"向导画面到系统文件选择，再回到已选文件的预览，最后移到确认作品归属和许可的画面。"},
+        {"range":"02:30–02:55","fact":"向导进入填写信息的步骤，预览与输入框同时可见，后来打开日期选择器。"}
+      ],
+      "takeaway": "将旁白一条条绑定到可见的点击、状态变化和结果。可省略等待，但要保住动作因果；在结果画面等待解释讲完比循环播同一动作清楚。",
+      "appliesWhen": ["用户教人完成一件事，素材有步骤画面、实物变化或操作结果。"],
+      "avoidWhen": ["这条样片有较长的铺垫，不照搬短视频的开场长度。关键信息会被裁掉时，优先重构局部框景。"]
+    }
+  ]
+}
