@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { getLastEditingProjectId } from "@/components/layout/workspace-mode-switch";
 import { WorkspaceSidebarUpdate } from "@/components/layout/workspace-sidebar-update";
+import { DonateTrigger } from "@/components/layout/donate-modal";
 import { Kbd } from "@/components/ui/base/kbd";
 import { navigationTools, type NavigationToolSlug } from "@/constant/navigation-tools";
 import { aceternityMotion } from "@/lib/aceternity-motion";
@@ -306,6 +307,7 @@ export function WorkspaceSidebarNav({ collapsed, onNavigate, onOpenSearch, onExp
             </LayoutGroup>
 
             <div className="app-workspace-sidebar-footer shrink-0 px-3 py-3">
+                <DonateTrigger collapsed={collapsed} />
                 {!collapsed ? <p className="mengyang-developer">开发者 星爵</p> : null}
                 {footer.length ? (
                     <div className="flex flex-col gap-0.5">

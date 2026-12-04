@@ -13,6 +13,7 @@ import { useCanvasAssistant } from '@/pages/canvas/use-canvas-assistant';
 import { EditAssets, type EditAssetsHandle } from './edit-assets';
 import { EditCover } from './edit-cover';
 import { EditProductions } from './edit-productions';
+import { DonateTrigger } from '@/components/layout/donate-modal';
 import { EDIT_TIMELINE_PANEL_ID, EditTimelineTabs } from './edit-timeline-tabs';
 import { useUserStore } from '@/stores/use-user-store';
 import { useThemeStore } from '@/stores/use-theme-store';
@@ -875,6 +876,7 @@ export default function EditProjectPage() {
                 <Button size="small" type="text" icon={<SlidersHorizontal size={15} />} aria-pressed={inspectorReady && inspectorState?.open === true}
                     title="显示或收起右侧检查器（属性面板）" aria-label="片段属性" disabled={!inspectorReady || timelineBusy}
                     onClick={() => sendStudioCommand('beeftv:toggle-inspector')} />
+                <DonateTrigger compact />
                 <Button
                     type="primary"
                     size="small"
