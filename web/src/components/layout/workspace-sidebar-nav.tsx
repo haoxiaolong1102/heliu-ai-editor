@@ -90,9 +90,12 @@ function WorkspaceSwitcher({ collapsed, onNavigate, onExpand, onCollapse }: { co
                     <span className="mengyang-brand-subtitle">剪辑台</span>
                 </span>
             </Link>
-            <button type="button" className="app-workspace-sidebar-collapse-button" aria-label="收起侧栏" title="收起侧栏" onClick={onCollapse}>
-                <PanelLeftClose className="size-3.5" strokeWidth={1.7} />
-            </button>
+            <div className="flex items-center gap-1">
+                <DonateTrigger compact />
+                <button type="button" className="app-workspace-sidebar-collapse-button" aria-label="收起侧栏" title="收起侧栏" onClick={onCollapse}>
+                    <PanelLeftClose className="size-3.5" strokeWidth={1.7} />
+                </button>
+            </div>
         </div>
     );
 }

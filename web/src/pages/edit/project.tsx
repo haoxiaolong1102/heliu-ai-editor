@@ -13,7 +13,7 @@ import { useCanvasAssistant } from '@/pages/canvas/use-canvas-assistant';
 import { EditAssets, type EditAssetsHandle } from './edit-assets';
 import { EditCover } from './edit-cover';
 import { EditProductions } from './edit-productions';
-import { DonateTrigger } from '@/components/layout/donate-modal';
+import { DonateTrigger, PostEditDonateToast } from '@/components/layout/donate-modal';
 import { EDIT_TIMELINE_PANEL_ID, EditTimelineTabs } from './edit-timeline-tabs';
 import { useUserStore } from '@/stores/use-user-store';
 import { useThemeStore } from '@/stores/use-theme-store';
@@ -782,6 +782,17 @@ export default function EditProjectPage() {
     const assistantConfigured = assistant.status?.available === true;
     const nativeTimelineTabs = Boolean(studioReady && launch && timelineTabsEditId === launch.editId);
     const inspectorReady = Boolean(studioReady && launch && inspectorState?.editId === launch.editId);
+    const prevAssistantStreaming = useRef(false);
+    const donateToastShown = useRef(false);
+    const [donateToastVisible, setDonateToastVisible] = useState(false);
+
+    useEffect(() => {
+        if (prevAssistantStreaming.current && !assistant.streaming && !donateToastShown.current) {
+            donateToastShown.current = true;
+            setDonateToastVisible(true);
+        }
+        prevAssistantStreaming.current = Boolean(assistant.streaming);
+    }, [assistant.streaming]);
 
     return <section className="editing-project flex h-full min-h-0 flex-col" data-appearance={theme}
         onDragOver={event => {
@@ -805,6 +816,7 @@ export default function EditProjectPage() {
                 <Button type="text" size="small" className="editing-tool-chat" icon={<Sparkles size={14} />}
                     aria-expanded={assistant.open} aria-controls="editing-assistant" title="显示或收起左侧 AI 对话"
                     onClick={() => assistant.setOpen(!assistant.open)}>AI 对话</Button>
+                <DonateTrigger compact />
                 <div className="editing-project-specialists" role="group" aria-label="快捷剪辑功能">
                     {editingActions.map(({ key, label, icon: Icon, prompt }) => (
                         <Button key={key} data-tool={key} type="text" size="small" icon={<Icon size={14} />}
@@ -876,7 +888,6 @@ export default function EditProjectPage() {
                 <Button size="small" type="text" icon={<SlidersHorizontal size={15} />} aria-pressed={inspectorReady && inspectorState?.open === true}
                     title="显示或收起右侧检查器（属性面板）" aria-label="片段属性" disabled={!inspectorReady || timelineBusy}
                     onClick={() => sendStudioCommand('beeftv:toggle-inspector')} />
-                <DonateTrigger compact />
                 <Button
                     type="primary"
                     size="small"
@@ -1044,5 +1055,6 @@ export default function EditProjectPage() {
             {sizeError ? <p role="alert" className="mt-3 text-sm text-destructive">{sizeError}</p> : null}
         </AppModal>
         {sizeError && !customSizeOpen ? <span role="alert" className="absolute left-4 top-14 z-10 rounded bg-surface p-2 text-xs text-destructive">{sizeError}</span> : null}
+        <PostEditDonateToast visible={donateToastVisible} onDismiss={() => setDonateToastVisible(false)} />
     </section>;
 }
