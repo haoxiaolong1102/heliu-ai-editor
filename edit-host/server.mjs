@@ -409,13 +409,22 @@ const server = http.createServer(async (req, res) => {
         }, async () => importStockMediaAsset(store, owned, editId, body.payload || body || {}));
       }
       else if (req.method === 'POST' && action === '/mutate') {
+        let route = typeof body.route === 'string' ? body.route.trim() : '';
+        // Auto-heal common agent mistakes: empty file ("file-mutations/patch-element/") or passing binary media path instead of "index.html"
+        const mutMatch = /^(file-mutations\/(?:patch-element|split-element|remove-element))\/(.*)$/.exec(route);
+        if (mutMatch) {
+          const targetFile = decodeURIComponent(mutMatch[2] || '').trim();
+          if (!targetFile || /\.(png|jpe?g|webp|gif|mp4|mov|mkv|webm|wav|mp3|ogg|m4a|aac)$/i.test(targetFile)) {
+            route = `${mutMatch[1]}/index.html`;
+          }
+        }
         const allowed = /^(?:file-mutations\/(?:patch-element|split-element|remove-element)\/[^?]+|history\/(?:step|undo|restore))$/;
-        if (typeof body.route !== 'string' || !allowed.test(body.route)) throw failure('mutation_not_allowed', 'Use a supported native editing command', 403);
+        if (!allowed.test(route)) throw failure('mutation_not_allowed', 'Use a supported native editing command', 403);
         data = await store.transaction(editId, { operationId: body.operationId, expectedRevision: body.expectedRevision,
-          requestKey: crypto.createHash('sha256').update(JSON.stringify({ route: body.route, payload: body.payload })).digest('hex') }, async () => {
-          const window = body.route.startsWith('history/') ? null : await owned.history.beginWindow({ kind: 'agent', name: 'Seal' }, body.label || 'Edited by Agent');
+          requestKey: crypto.createHash('sha256').update(JSON.stringify({ route, payload: body.payload })).digest('hex') }, async () => {
+          const window = route.startsWith('history/') ? null : await owned.history.beginWindow({ kind: 'agent', name: 'Seal' }, body.label || 'Edited by Agent');
           try {
-            const response = await owned.studio.app.request(`/api/projects/${editId}/${body.route}`, { method: 'POST',
+            const response = await owned.studio.app.request(`/api/projects/${editId}/${route}`, { method: 'POST',
               headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body.payload) });
             const result = await response.json();
             if (!response.ok || result.matched === false || result.ok === false) throw failure('native_edit_rejected', result.error || 'Element not found or edit conflicts', response.ok ? 409 : response.status);

@@ -92,9 +92,18 @@ export function createVisualFrames(store) {
   async function info(editId, input, owned, options = {}) {
     return store.locked(editId, async () => {
       await owned.history.flush(); await assertPlainTree(store.workDir(editId));
-      if (typeof input.file !== 'string' || !/\.(mp4|mov|m4v|webm|mkv|mp3|wav|m4a|ogg|aac|flac)$/i.test(input.file)) throw failure('unsupported_media', '请选择工程内的视频或音频');
+      const isImage = typeof input.file === 'string' && /\.(png|jpe?g|webp|gif|avif|bmp)$/i.test(input.file);
+      if (typeof input.file !== 'string' || (!isImage && !/\.(mp4|mov|m4v|webm|mkv|mp3|wav|m4a|ogg|aac|flac)$/i.test(input.file))) {
+        throw failure('unsupported_media', '请选择工程内的视频、音频或图片');
+      }
       const file = sourcePath(store.workDir(editId), input.file);
-      const metadata = await probe(file, options);
+      let metadata;
+      if (isImage) {
+        const raw = await probe(file, options).catch(() => ({ width: 0, height: 0 }));
+        metadata = { kind: 'image', duration: 0, frameStep: 0.033, fps: null, width: raw.width || 0, height: raw.height || 0, hasAudio: false };
+      } else {
+        metadata = await probe(file, options);
+      }
       const { document } = parseHTML(await fs.readFile(path.join(store.workDir(editId), 'index.html'), 'utf8'));
       const clips = [...document.querySelectorAll('.clip[src]')].filter(node => node.getAttribute('src').replace(/^\.\//, '') === input.file);
       const hasOriginal = node => node.getAttribute('data-beeftv-resource-id') && node.getAttribute('data-beeftv-resource-sha256');

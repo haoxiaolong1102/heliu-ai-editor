@@ -8,13 +8,23 @@ import { parseHTML } from 'linkedom';
 
 const __productDir = path.dirname(fileURLToPath(import.meta.url));
 const REAL_CC0_SFX_DIR = path.join(__productDir, 'media', 'mengyang-assets', 'cc0-sfx');
-const REAL_CC0_BGM_FILE = path.join(__productDir, 'media', 'director-vlog', 'local-forecast-slower-46s.mp3');
+const REAL_CC0_BGM_DIR = path.join(__productDir, 'media', 'bgm');
+const REAL_CC0_BGM_FALLBACK = path.join(__productDir, 'media', 'director-vlog', 'local-forecast-slower-46s.mp3');
+
+const REAL_PRESET_BGM_MAP = {
+  'bgm-tech': 'bgm-tech.mp3',
+  'bgm-groove': 'bgm-groove.mp3',
+  'bgm-chill': 'bgm-chill.mp3',
+  'bgm-cinematic': 'bgm-cinematic.mp3',
+  'bgm-suspense-pulse': 'bgm-suspense-pulse.mp3',
+  'bgm-vlog-sunny': 'bgm-vlog-sunny.mp3',
+};
 
 const REAL_PRESET_AUDIO_MAP = {
   'sfx-pop': 'pop.ogg',
   'sfx-whoosh': 'whoosh.ogg',
   'sfx-swoosh-fast': 'whoosh.ogg',
-  'sfx-riser': 'whoosh.ogg',
+  'sfx-riser': 'riser.ogg',
   'sfx-tick-countdown': 'tick.ogg',
   'sfx-typing': 'tick.ogg',
   'sfx-shutter': 'tick.ogg',
@@ -25,13 +35,26 @@ const REAL_PRESET_AUDIO_MAP = {
   'sfx-sub-drop': 'impact.ogg',
   'sfx-alert-beep': 'click.ogg',
   'sfx-glitch-zap': 'whoosh.ogg',
+  'eva-sfx-pop': 'pop.ogg',
+  'eva-sfx-whoosh': 'whoosh.ogg',
+  'eva-sfx-ding': 'click.ogg',
+  'eva-sfx-impact': 'impact.ogg',
+  'eva-sfx-click': 'click.ogg',
+  'eva-sfx-riser': 'riser.ogg',
+  'eva-sfx-applause': 'impact.ogg',
 };
 
 async function materializeRealCc0Audio(workDir, presetKey) {
   const isBgm = presetKey.startsWith('bgm-');
-  const srcPath = isBgm
-    ? REAL_CC0_BGM_FILE
-    : (REAL_PRESET_AUDIO_MAP[presetKey] ? path.join(REAL_CC0_SFX_DIR, REAL_PRESET_AUDIO_MAP[presetKey]) : null);
+  let srcPath = null;
+  if (isBgm) {
+    const mapped = REAL_PRESET_BGM_MAP[presetKey] || 'bgm-tech.mp3';
+    const candidate = path.join(REAL_CC0_BGM_DIR, mapped);
+    const st = await fs.stat(candidate).catch(() => null);
+    srcPath = st?.isFile() ? candidate : REAL_CC0_BGM_FALLBACK;
+  } else if (REAL_PRESET_AUDIO_MAP[presetKey]) {
+    srcPath = path.join(REAL_CC0_SFX_DIR, REAL_PRESET_AUDIO_MAP[presetKey]);
+  }
   if (!srcPath) return null;
   const st = await fs.stat(srcPath).catch(() => null);
   if (!st?.isFile()) return null;
@@ -45,9 +68,13 @@ async function materializeRealCc0Audio(workDir, presetKey) {
 async function tryAutoMaterializeCc0Audio(workDir, rawRel) {
   const base = path.basename(String(rawRel || '').trim());
   if (!base || !/\.(ogg|mp3|wav|m4a)$/i.test(base)) return null;
+  const stem = base.replace(/\.[^.]+$/, '');
   const candidates = [
     path.join(REAL_CC0_SFX_DIR, base),
-    ...(base === 'local-forecast-slower-46s.mp3' || /^bgm-/i.test(base) ? [REAL_CC0_BGM_FILE] : []),
+    ...(REAL_PRESET_BGM_MAP[stem] ? [path.join(REAL_CC0_BGM_DIR, REAL_PRESET_BGM_MAP[stem])] : []),
+    ...(REAL_PRESET_AUDIO_MAP[stem] ? [path.join(REAL_CC0_SFX_DIR, REAL_PRESET_AUDIO_MAP[stem])] : []),
+    ...(base === 'local-forecast-slower-46s.mp3' ? [REAL_CC0_BGM_FALLBACK] : []),
+    ...(/^bgm-/i.test(base) ? [path.join(REAL_CC0_BGM_DIR, 'bgm-tech.mp3'), REAL_CC0_BGM_FALLBACK] : []),
   ];
   for (const src of candidates) {
     const st = await fs.stat(src).catch(() => null);
@@ -842,7 +869,7 @@ export async function assembleProductTimeline(store, owned, editId, rawInput = {
         }
         const id = spec.id || `shot_${i + 1}_${crypto.randomUUID().replaceAll('-', '').slice(0, 8)}`;
         const node = document.createElement(isImg ? 'img' : 'video');
-        const fit = spec.fit === 'contain' ? 'contain' : 'cover';
+        const fit = track > 0 ? 'contain' : (spec.fit === 'contain' ? 'contain' : 'cover');
         const customFrameStyle = spec.frameMode && SPEAKER_FRAME_STYLES[spec.frameMode]
           ? SPEAKER_FRAME_STYLES[spec.frameMode](track + 2)
           : (typeof spec.style === 'string' && spec.style.trim() ? spec.style.trim() : null);
@@ -854,7 +881,7 @@ export async function assembleProductTimeline(store, owned, editId, rawInput = {
           'data-duration': dur,
           'data-track-index': track,
           'data-label': String(spec.label || prov?.label || path.basename(rel)).slice(0, 120),
-          style: customFrameStyle || `position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};background:#090b10;z-index:${track + 1}`,
+          style: customFrameStyle || `position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};background:${track > 0 ? 'transparent' : '#090b10'};z-index:${track > 0 ? 20 + track : 1}`,
           ...timelineFadeAttributes(spec, dur, true),
         };
         if (!isImg) {
@@ -985,19 +1012,26 @@ export async function assembleProductTimeline(store, owned, editId, rawInput = {
       const id = replaced?.id || `${preset.kind}_${crypto.randomUUID().replaceAll('-', '').slice(0, 12)}`;
       if (preset.kind === 'audio') {
         let relPath;
-        if (isEva) {
+        const realRel = await materializeRealCc0Audio(workDir, item.preset);
+        if (realRel) {
+          relPath = realRel;
+        } else if (isEva) {
           relPath = await immutableEvaFile(workDir, 'assets/sfx/eva', item.preset, 'wav', synthesizeWavBuffer(preset.synth, dur));
         } else {
-          const realRel = await materializeRealCc0Audio(workDir, item.preset);
-          if (realRel) {
-            relPath = realRel;
-          } else {
-            const relDir = 'assets/sfx';
-            relPath = `${relDir}/${item.preset}.wav`;
-            await fs.mkdir(path.join(workDir, relDir), { recursive: true });
-            await fs.writeFile(path.join(workDir, relPath), synthesizeWavBuffer(preset.synth, dur));
-          }
+          const relDir = 'assets/sfx';
+          relPath = `${relDir}/${item.preset}.wav`;
+          await fs.mkdir(path.join(workDir, relDir), { recursive: true });
+          await fs.writeFile(path.join(workDir, relPath), synthesizeWavBuffer(preset.synth, dur));
         }
+        // Clamp preset audio duration to actual probed file duration so edit_delivery_check NEVER triggers source-duration mismatch!
+        let effectiveDur = dur;
+        try {
+          const probedDur = await probeMediaDurationSec(path.join(workDir, relPath));
+          if (Number.isFinite(probedDur) && probedDur > 0.01) {
+            effectiveDur = Math.round(Math.min(dur, probedDur) * 1000) / 1000;
+            if (!item.preset.startsWith('bgm-') && effectiveDur < 0.02) effectiveDur = Math.round(probedDur * 1000) / 1000;
+          }
+        } catch { /* keep dur */ }
         if (!document.querySelector(`meta[name="beeftv-asset-name"][content="${relPath}"]`)) {
           const meta = document.createElement('meta');
           meta.setAttribute('name', 'beeftv-asset-name');
@@ -1011,11 +1045,11 @@ export async function assembleProductTimeline(store, owned, editId, rawInput = {
           class: 'clip',
           src: relPath,
           'data-start': start,
-          'data-duration': dur,
+          'data-duration': effectiveDur,
           'data-track-index': item.preset.startsWith('bgm-') ? 52 : 50,
           'data-track-kind': 'audio',
-          'data-volume': isEva ? Math.max(0, Math.min(.35, Number.isFinite(item.volume) ? item.volume : .2))
-            : item.volume !== undefined ? Math.min(0.25, Math.max(0, Number(item.volume))) : (item.preset.startsWith('bgm-') ? 0.08 : 0.14),
+          'data-volume': isEva ? Math.max(0, Math.min(.28, Number.isFinite(item.volume) ? item.volume : .18))
+            : item.volume !== undefined ? Math.min(0.25, Math.max(0, Number(item.volume))) : (item.preset.startsWith('bgm-') ? 0.08 : 0.16),
           'data-label': String(item.label || preset.label).slice(0, 120),
         })) node.setAttribute(k, String(v));
         if (isEva) node.setAttribute('data-mengyang-eva-sound', item.preset);

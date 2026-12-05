@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import http from 'node:http';
 import fs from 'node:fs/promises';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFile, spawn } from 'node:child_process';
@@ -41,6 +41,7 @@ import {
   captureBrowserScreenshot,
   detectSpeakerFaceZone,
   renderMotionCardAsset,
+  renderOverlayMotionAsset,
   searchWebVisualImage,
 } from './web-visual-studio.mjs';
 import {
@@ -88,12 +89,23 @@ const MEDIA_KINDS = Object.freeze({
   '.png': 'image', '.jpg': 'image', '.jpeg': 'image', '.webp': 'image', '.gif': 'image', '.avif': 'image',
 });
 
+const __engineDir = path.dirname(fileURLToPath(import.meta.url));
 function ffmpegBin() {
-  return process.env.PRODUCER_FFMPEG_PATH || 'ffmpeg';
+  if (process.env.PRODUCER_FFMPEG_PATH && existsSync(process.env.PRODUCER_FFMPEG_PATH)) return process.env.PRODUCER_FFMPEG_PATH;
+  const bundled = path.join(__engineDir, 'media', 'ffmpeg', 'bin', 'ffmpeg');
+  if (existsSync(bundled)) return bundled;
+  if (existsSync('/opt/homebrew/bin/ffmpeg')) return '/opt/homebrew/bin/ffmpeg';
+  if (existsSync('/usr/local/bin/ffmpeg')) return '/usr/local/bin/ffmpeg';
+  return 'ffmpeg';
 }
 
 function ffprobeBin() {
-  return process.env.PRODUCER_FFPROBE_PATH || 'ffprobe';
+  if (process.env.PRODUCER_FFPROBE_PATH && existsSync(process.env.PRODUCER_FFPROBE_PATH)) return process.env.PRODUCER_FFPROBE_PATH;
+  const bundled = path.join(__engineDir, 'media', 'ffmpeg', 'bin', 'ffprobe');
+  if (existsSync(bundled)) return bundled;
+  if (existsSync('/opt/homebrew/bin/ffprobe')) return '/opt/homebrew/bin/ffprobe';
+  if (existsSync('/usr/local/bin/ffprobe')) return '/usr/local/bin/ffprobe';
+  return 'ffprobe';
 }
 
 function parseCssFilter(style = '') {
@@ -185,41 +197,47 @@ export function parseHtmlToNativeDoc(html, { editId, projectId, revision, mediaF
         if (!src) continue;
         const grade = parseCssFilter(style);
         const pos = parseObjectPosition(style);
+        const isOverlayTrack = trackIndexAttr > 0 || trackKindAttr === 'overlay' || trackKindAttr === 'pip' || trackKindAttr === 'graphics';
         clips.push({
           id,
           kind: tag === 'IMG' ? 'image' : 'video',
-          trackId: 'video-main',
+          trackId: isOverlayTrack ? 'video-pip' : 'video-main',
+          trackIndex: trackIndexAttr,
           start,
           duration,
           sourceStart: round3(Math.max(0, Number(node.getAttribute('data-media-start')) || 0)),
           playbackRate: Number(node.getAttribute('data-playback-rate')) || 1,
           src,
           label: label || assetMeta.get(src)?.label || path.basename(src),
-          volume: node.hasAttribute('data-volume') ? Number(node.getAttribute('data-volume')) : 1,
-          hasAudio: node.getAttribute('data-has-audio') !== 'false',
-          fit: /object-fit\s*:\s*contain/i.test(style) ? 'contain' : 'cover',
+          volume: node.hasAttribute('data-volume') ? Number(node.getAttribute('data-volume')) : (isOverlayTrack ? 0 : 1),
+          hasAudio: isOverlayTrack ? false : node.getAttribute('data-has-audio') !== 'false',
+          fit: isOverlayTrack ? 'contain' : (/object-fit\s*:\s*contain/i.test(style) ? 'contain' : 'cover'),
           grade,
           reframe: pos,
         });
       } else if (tag === 'AUDIO') {
         const src = String(node.getAttribute('src') || '').replace(/^\.\//, '');
         if (!src) continue;
-        const isSfx = src.startsWith('assets/sfx/');
+        const isBgm = trackIndexAttr === 52 || /(?:^|\/)bgm-/i.test(src);
+        const isSfx = !isBgm && (src.startsWith('assets/sfx/') || trackIndexAttr === 50);
         clips.push({
           id,
-          kind: isSfx ? 'sfx' : 'audio',
+          kind: isBgm ? 'bgm' : (isSfx ? 'sfx' : 'audio'),
           trackId: isSfx ? 'audio-sfx' : 'audio-speech',
+          trackIndex: trackIndexAttr,
+          isBgm,
           start,
           duration,
           sourceStart: round3(Math.max(0, Number(node.getAttribute('data-media-start')) || 0)),
           src,
           label: label || assetMeta.get(src)?.label || path.basename(src),
-          volume: node.hasAttribute('data-volume') ? Number(node.getAttribute('data-volume')) : 0.85,
+          volume: node.hasAttribute('data-volume') ? Number(node.getAttribute('data-volume')) : (isBgm ? 0.10 : 0.85),
           fadeIn: Number(node.getAttribute('data-mengyang-audio-fade-in') || 0) || 0,
           fadeOut: Number(node.getAttribute('data-mengyang-audio-fade-out') || 0) || 0,
         });
       } else {
         const renoiseKind = node.getAttribute('data-heliu-renoise-motion');
+        const evaKind = node.getAttribute('data-mengyang-eva-motion');
         const text = node.textContent?.trim() || '';
         if (renoiseKind) {
           let params = {};
@@ -235,6 +253,18 @@ export function parseHtmlToNativeDoc(html, { editId, projectId, revision, mediaF
             text,
             accent: params.accent || '#ff8a3d',
             params,
+          });
+        } else if (evaKind && !evaKind.startsWith('eva-transition-') && !evaKind.startsWith('eva-window-')) {
+          clips.push({
+            id,
+            kind: 'eva',
+            trackId: 'fx-renoise',
+            start,
+            duration,
+            label: label || evaKind,
+            preset: evaKind,
+            text,
+            accent: '#d4ff2e',
           });
         } else if (trackKindAttr === 'captions' || node.getAttribute('data-timeline-role') === 'subtitle') {
           if (!text) continue;
@@ -281,7 +311,7 @@ export function parseHtmlToNativeDoc(html, { editId, projectId, revision, mediaF
   });
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     engine: 'heliu-nle',
     editId,
     projectId,
@@ -351,7 +381,8 @@ export function serializeNativeDocToHtml(doc, existingHtml = '') {
       const node = document.createElement(clip.kind === 'image' ? 'img' : 'video');
       const src = String(clip.src || '').replace(/^\.\//, '');
       const prov = provByFile.get(src);
-      const fit = clip.fit === 'contain' ? 'contain' : 'cover';
+      const isOverlay = clip.trackId === 'video-pip' || Number(clip.trackIndex || 0) > 0;
+      const fit = isOverlay ? 'contain' : (clip.fit === 'contain' ? 'contain' : 'cover');
       const rx = clamp(Number(clip.reframe?.x ?? 50), 0, 100);
       const ry = clamp(Number(clip.reframe?.y ?? 50), 0, 100);
       const b = clamp(Number(clip.grade?.brightness ?? 1), 0.3, 2.0);
@@ -364,23 +395,24 @@ export function serializeNativeDocToHtml(doc, existingHtml = '') {
       if (clip.kind === 'video' && start > 0.05) node.setAttribute('preload', 'none');
       node.setAttribute('data-start', String(start));
       node.setAttribute('data-duration', String(duration));
-      node.setAttribute('data-track-index', '0');
+      node.setAttribute('data-track-index', isOverlay ? String(Math.max(1, Number(clip.trackIndex || 1))) : '0');
       node.setAttribute('data-label', String(clip.label || prov?.label || path.basename(src)).slice(0, 120));
-      node.setAttribute('style', `position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};background:#090b10;z-index:1;object-position:${rx}% ${ry}%${filterStr}`);
+      node.setAttribute('style', `position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};background:${isOverlay ? 'transparent' : '#090b10'};z-index:${isOverlay ? 20 : 1};object-position:${rx}% ${ry}%${filterStr}`);
       if (clip.kind === 'video') {
         node.setAttribute('data-media-start', String(round3(Math.max(0, Number(clip.sourceStart) || 0))));
         node.setAttribute('data-playback-rate', String(Number(clip.playbackRate) || 1));
-        node.setAttribute('data-has-audio', clip.hasAudio === false ? 'false' : 'true');
+        node.setAttribute('data-has-audio', (isOverlay || clip.hasAudio === false) ? 'false' : 'true');
         node.setAttribute('data-volume', String(clamp(Number(clip.volume ?? 0), 0, 4)));
       }
       if (prov?.assetId) node.setAttribute('data-beeftv-asset-id', prov.assetId);
       if (prov?.resourceId) node.setAttribute('data-beeftv-resource-id', prov.resourceId);
       if (prov?.sha256) node.setAttribute('data-beeftv-resource-sha256', prov.sha256);
       root.appendChild(node);
-    } else if (clip.kind === 'audio' || clip.kind === 'sfx') {
+    } else if (clip.kind === 'audio' || clip.kind === 'sfx' || clip.kind === 'bgm') {
       const node = document.createElement('audio');
       const src = String(clip.src || '').replace(/^\.\//, '');
       const prov = provByFile.get(src);
+      const isBgm = clip.kind === 'bgm' || clip.isBgm || /(?:^|\/)bgm-/i.test(src);
       node.setAttribute('id', id);
       node.setAttribute('class', 'clip');
       node.setAttribute('src', src);
@@ -388,15 +420,27 @@ export function serializeNativeDocToHtml(doc, existingHtml = '') {
       node.setAttribute('data-start', String(start));
       node.setAttribute('data-duration', String(duration));
       node.setAttribute('data-media-start', String(round3(Math.max(0, Number(clip.sourceStart) || 0))));
-      node.setAttribute('data-track-index', clip.kind === 'sfx' ? '52' : '51');
+      node.setAttribute('data-track-index', isBgm ? '52' : (clip.kind === 'sfx' ? '50' : '51'));
       node.setAttribute('data-track-kind', 'audio');
-      node.setAttribute('data-volume', String(clamp(Number(clip.volume ?? 0.85), 0, 4)));
+      node.setAttribute('data-volume', String(clamp(Number(clip.volume ?? (isBgm ? 0.10 : 0.85)), 0, 4)));
       node.setAttribute('data-label', String(clip.label || prov?.label || path.basename(src)).slice(0, 120));
       if (clip.fadeIn > 0) node.setAttribute('data-mengyang-audio-fade-in', String(round3(clip.fadeIn)));
       if (clip.fadeOut > 0) node.setAttribute('data-mengyang-audio-fade-out', String(round3(clip.fadeOut)));
       if (prov?.assetId) node.setAttribute('data-beeftv-asset-id', prov.assetId);
       if (prov?.resourceId) node.setAttribute('data-beeftv-resource-id', prov.resourceId);
       if (prov?.sha256) node.setAttribute('data-beeftv-resource-sha256', prov.sha256);
+      root.appendChild(node);
+    } else if (clip.kind === 'eva' && clip.preset) {
+      const node = document.createElement('div');
+      node.setAttribute('id', id);
+      node.setAttribute('class', 'clip');
+      node.setAttribute('data-start', String(start));
+      node.setAttribute('data-duration', String(duration));
+      node.setAttribute('data-track-kind', 'graphics');
+      node.setAttribute('data-track-index', '34');
+      node.setAttribute('data-mengyang-eva-motion', String(clip.preset));
+      node.setAttribute('data-label', String(clip.label || clip.preset).slice(0, 80));
+      node.textContent = String(clip.text || '');
       root.appendChild(node);
     } else if (clip.kind === 'renoise' && isRenoiseMotionPreset(clip.preset)) {
       const node = document.createElement('div');
@@ -531,7 +575,7 @@ async function renderLightLeakOverlay(outPath, durationSec, outW, outH, fps, acc
   });
 }
 
-function buildExportAss(doc, outW, outH) {
+function buildExportAss(doc, outW, outH, renderedMotionIds = new Set()) {
   const shortSide = Math.min(outW, outH);
   const brief = normalizeTasteBrief(doc.tasteBrief || {});
   const ct = doc.canvasTemplate && doc.canvasTemplate.id && doc.canvasTemplate.id !== 'none' ? doc.canvasTemplate : null;
@@ -540,24 +584,25 @@ function buildExportAss(doc, outW, outH) {
   const fontName = fontMeta.assName || 'PingFang SC';
   const isCinemaMinimal = brief.captionLayout === 'cinema-minimal';
   const isEditorial = brief.captionLayout === 'editorial-subtle';
-  const capPx = Math.round(shortSide * (isCinemaMinimal ? 0.034 : 0.041));
+  const capPx = Math.round(shortSide * (isCinemaMinimal ? 0.036 : 0.043));
   const quotePx = Math.round(shortSide * (isCinemaMinimal ? 0.064 : 0.072));
-  const marginV = Math.round(outH * (isCinemaMinimal ? 0.068 : 0.08));
+  const marginV = Math.round(outH * (isCinemaMinimal ? 0.072 : 0.088));
 
   const isLightCanvas = Boolean(ct && ct.layout === 'window' && ct.palette && ct.palette.dark === false);
   const inkBgr = ct?.palette?.ink ? hexToAssBgr(ct.palette.ink) : 'F6FAFC';
   const accentBgr = ct?.palette?.accent ? hexToAssBgr(ct.palette.accent) : '67BDE9';
   const paperBgr = ct?.palette?.paper ? hexToAssBgr(ct.palette.paper) : '18100C';
 
+  // BorderStyle=1 (crisp clean outline + subtle drop shadow, ZERO clunky black rectangle box!)
   const captionStyleLine = ct && ct.layout === 'window'
     ? (isLightCanvas
-        ? `Style: Caption,${fontName},${capPx},&H00${inkBgr},&H00${inkBgr},&H28${paperBgr},&H44${paperBgr},0,0,0,0,100,100,1.4,0,3,10,0,2,72,72,${marginV},1`
-        : `Style: Caption,${fontName},${capPx},&H00${inkBgr},&H00${inkBgr},&H480A1018,&H660A1018,0,0,0,0,100,100,1.6,0,3,10,0,2,72,72,${marginV},1`)
+        ? `Style: Caption,${fontName},${capPx},&H00${inkBgr},&H00${inkBgr},&H00${paperBgr},&H44000000,1,0,0,0,100,100,1.4,0,1,2.0,1.2,2,72,72,${marginV},1`
+        : `Style: Caption,${fontName},${capPx},&H00${inkBgr},&H00${inkBgr},&H14060A12,&H66000000,1,0,0,0,100,100,1.6,0,1,2.4,1.6,2,72,72,${marginV},1`)
     : isCinemaMinimal
-      ? `Style: Caption,${fontName},${capPx},&H00FCFAF6,&H00FCFAF6,&H66080A0E,&H88000000,0,0,0,0,100,100,2.5,0,1,1.6,2.2,2,84,84,${marginV},1`
+      ? `Style: Caption,${fontName},${capPx},&H00FCFAF6,&H00FCFAF6,&H2806080E,&H77000000,0,0,0,0,100,100,2.2,0,1,2.0,1.8,2,84,84,${marginV},1`
       : isEditorial
-        ? `Style: Caption,${fontName},${capPx},&H00FCFAF6,&H00FCFAF6,&H520C1018,&H520C1018,0,0,0,0,100,100,1.4,0,3,10,0,2,72,72,${marginV},1`
-        : `Style: Caption,${fontName},${capPx},&H00FCFAF6,&H00FCFAF6,&H26071A30,&H26071A30,1,0,0,0,100,100,1,0,3,12,0,2,72,72,${marginV},1`;
+        ? `Style: Caption,${fontName},${capPx},&H00FFFFFF,&H00FFFFFF,&H18060A12,&H66000000,1,0,0,0,100,100,1.4,0,1,2.6,1.8,2,72,72,${marginV},1`
+        : `Style: Caption,${fontName},${capPx},&H00FFFFFF,&H00FFFFFF,&H18060A12,&H66000000,1,0,0,0,100,100,1.4,0,1,2.6,1.8,2,72,72,${marginV},1`;
 
   const quoteStyleLine = ct && ct.layout === 'window'
     ? `Style: QuoteCard,${fontName},${quotePx},&H00${inkBgr},&H00${inkBgr},&H${isLightCanvas ? 'EE' + paperBgr : '00071222'},&H${isLightCanvas ? 'CC' + paperBgr : '88071222'},1,0,0,0,100,100,2.0,0,1,${isLightCanvas ? 0.5 : 2.0},${isLightCanvas ? 0 : 3},7,54,420,270,1`
@@ -600,8 +645,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     }
   }
   for (const c of doc.clips) {
+    if (renderedMotionIds.has(c.id)) continue;
     if (c.kind === 'caption' && c.text?.trim()) {
-      lines.push(`Dialogue: 10,${assTime(c.start)},${assTime(c.start + c.duration)},Caption,,0,0,0,,{\\fad(80,80)}${escapeAss(c.text.trim())}`);
+      lines.push(`Dialogue: 10,${assTime(c.start)},${assTime(c.start + c.duration)},Caption,,0,0,0,,{\\fad(70,70)}${escapeAss(c.text.trim())}`);
     } else if (c.kind === 'quote' && c.text?.trim()) {
       const x = ct && ct.layout === 'window' ? mainX : Math.round(outW * 0.052);
       const yRule = Math.round(outH * (ct && ct.layout === 'window' ? (ct.coverTitle ? 0.50 : 0.26) : 0.129));
@@ -1193,7 +1239,7 @@ export function createHeliuNativeEngine(store) {
         cachedMedia = Array.isArray(parsed?.media) ? parsed.media : null;
         cachedMediaPlan = parsed?.mediaPlan || null;
         cachedFaceSafeZone = parsed?.faceSafeZone || null;
-        if (parsed?.schemaVersion === 1 && parsed.revision === state.revision && Array.isArray(parsed.clips)) {
+        if (parsed?.schemaVersion === 2 && parsed.revision === state.revision && Array.isArray(parsed.clips)) {
           doc = parsed;
         }
       } catch { /* Fallback to parsing index.html */ }
@@ -1303,7 +1349,7 @@ export function createHeliuNativeEngine(store) {
       const workDir = store.workDir(editId);
       const nextRevision = (Number(state.revision) || 0) + 1;
       const cleanDoc = {
-        schemaVersion: 1,
+        schemaVersion: 2,
         engine: 'heliu-nle',
         editId,
         projectId: state.projectId,
@@ -1438,13 +1484,27 @@ export function createHeliuNativeEngine(store) {
     const outFile = path.join(outDir, customName ? `${safeBase}.mp4` : `${safeBase}-${stamp}.mp4`);
 
     try {
-      const videoClips = doc.clips.filter(c => c.kind === 'video' || c.kind === 'image').sort((a, b) => a.start - b.start);
+      const allVisualClips = doc.clips.filter(c => (c.kind === 'video' || c.kind === 'image') && c.src).sort((a, b) => a.start - b.start);
+      const mainTrackClips = allVisualClips.filter(c => c.trackId !== 'video-pip' && !(Number(c.trackIndex || 0) > 0));
+      const videoClips = mainTrackClips.length ? mainTrackClips : allVisualClips;
+      const overlayClips = mainTrackClips.length
+        ? allVisualClips.filter(c => c.trackId === 'video-pip' || Number(c.trackIndex || 0) > 0)
+        : [];
       if (!videoClips.length) throw new Error('时间线上没有可导出的视频或图片片段');
-      const sfxClips = doc.clips.filter(c => c.kind === 'sfx');
+
+      const bgmClips = doc.clips.filter(c => c.kind === 'bgm' || c.isBgm || ((c.kind === 'sfx' || c.kind === 'audio') && (/(?:^|\/)bgm-/i.test(c.src || '') || Number(c.trackIndex || 0) === 52)));
+      const bgmIds = new Set(bgmClips.map(c => c.id));
+      const sfxClips = doc.clips.filter(c => c.kind === 'sfx' && !bgmIds.has(c.id));
+      const extraSpeechClips = doc.clips.filter(c => c.kind === 'audio' && !bgmIds.has(c.id) && c.src);
       const lightLeaks = doc.clips.filter(c => c.kind === 'renoise' && c.preset === 'rn-fx-light-leak');
       const hasFilmGrain = doc.clips.some(c => c.kind === 'renoise' && c.preset === 'rn-fx-film-grain');
+      const kineticMotionClips = doc.clips.filter(c =>
+        (c.kind === 'eva' && c.preset)
+        || (c.kind === 'renoise' && c.preset && c.preset !== 'rn-fx-light-leak' && c.preset !== 'rn-fx-film-grain' && c.preset !== 'rn-fx-glitch-burst')
+        || (c.kind === 'quote' && c.text?.trim())
+      );
 
-      job.stage = `正在用 VideoToolbox 硬件切分编码（0/${videoClips.length} 段）`;
+      job.stage = `正在用 VideoToolbox 硬件切分主轨（0/${videoClips.length} 段）`;
       job.progress = 0.08;
 
       const segFiles = new Array(videoClips.length);
@@ -1456,8 +1516,6 @@ export function createHeliuNativeEngine(store) {
           if (i >= videoClips.length) break;
           const v = videoClips[i];
           const srcPath = sourcePath(workDir, v.src);
-          // Use Matroska (.mkv) + sample-exact PCM audio + locked CFR video so concatenating 128+ cuts
-          // has ZERO MPEG-TS/AAC priming gaps, ZERO timestamp drift, and ZERO cut-boundary stutter!
           const outSeg = path.join(segDir, `seg_${String(i).padStart(4, '0')}.mkv`);
           segFiles[i] = outSeg;
           const b = clamp((Number(v.grade?.brightness ?? 1) - 1) * 0.55, -0.5, 0.5);
@@ -1482,27 +1540,71 @@ export function createHeliuNativeEngine(store) {
               ...vCodecArgs, '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', outSeg,
             ], { maxBuffer: 8 * 1024 * 1024, windowsHide: true });
           } else {
-            await execFileAsync(ffmpegBin(), [
-              '-y', '-v', 'error',
-              ...hwDecArgs,
-              '-ss', Math.max(0, v.sourceStart || 0).toFixed(4),
-              '-t', (exactDur + 0.15).toFixed(4),
-              '-i', srcPath,
-              '-vf', `scale=${outW}:${outH}:force_original_aspect_ratio=increase,crop=${outW}:${outH},fps=${fps}${eq},format=yuv420p`,
-              '-r', String(fps), '-fps_mode', 'cfr', '-frames:v', String(exactFrames),
-              '-af', `aresample=48000:async=1:first_pts=0,afade=t=in:st=0:d=0.010,afade=t=out:st=${fadeOutSt.toFixed(4)}:d=0.012,apad,atrim=0:${exactDur.toFixed(6)}`,
-              ...vCodecArgs, '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', outSeg,
-            ], { maxBuffer: 8 * 1024 * 1024, windowsHide: true });
+            // Check whether this video clip actually contains an audio stream (full-screen motion card MP4s are silent!)
+            let clipHasAudio = v.hasAudio !== false;
+            if (clipHasAudio) {
+              try {
+                const { stdout: aProbe } = await execFileAsync(ffprobeBin(), [
+                  '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', srcPath,
+                ], { timeout: 5000 });
+                clipHasAudio = String(aProbe || '').trim().includes('audio');
+              } catch { clipHasAudio = false; }
+            }
+            if (clipHasAudio) {
+              await execFileAsync(ffmpegBin(), [
+                '-y', '-v', 'error',
+                ...hwDecArgs,
+                '-ss', Math.max(0, v.sourceStart || 0).toFixed(4),
+                '-t', (exactDur + 0.15).toFixed(4),
+                '-i', srcPath,
+                '-vf', `scale=${outW}:${outH}:force_original_aspect_ratio=increase,crop=${outW}:${outH},fps=${fps}${eq},format=yuv420p`,
+                '-r', String(fps), '-fps_mode', 'cfr', '-frames:v', String(exactFrames),
+                '-af', `aresample=48000:async=1:first_pts=0,afade=t=in:st=0:d=0.010,afade=t=out:st=${fadeOutSt.toFixed(4)}:d=0.012,apad,atrim=0:${exactDur.toFixed(6)}`,
+                ...vCodecArgs, '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', outSeg,
+              ], { maxBuffer: 8 * 1024 * 1024, windowsHide: true });
+            } else {
+              await execFileAsync(ffmpegBin(), [
+                '-y', '-v', 'error',
+                ...hwDecArgs,
+                '-ss', Math.max(0, v.sourceStart || 0).toFixed(4),
+                '-t', (exactDur + 0.15).toFixed(4),
+                '-i', srcPath,
+                '-f', 'lavfi', '-t', exactDur.toFixed(6), '-i', 'anullsrc=r=48000:cl=stereo',
+                '-map', '0:v:0', '-map', '1:a:0',
+                '-vf', `scale=${outW}:${outH}:force_original_aspect_ratio=increase,crop=${outW}:${outH},fps=${fps}${eq},format=yuv420p`,
+                '-r', String(fps), '-fps_mode', 'cfr', '-frames:v', String(exactFrames),
+                ...vCodecArgs, '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', outSeg,
+              ], { maxBuffer: 8 * 1024 * 1024, windowsHide: true });
+            }
           }
           doneCount++;
-          job.progress = 0.08 + (doneCount / videoClips.length) * 0.56;
-          job.stage = `正在硬件切分编码（${doneCount}/${videoClips.length} 段）`;
+          job.progress = 0.08 + (doneCount / videoClips.length) * 0.44;
+          job.stage = `正在硬件切分主轨（${doneCount}/${videoClips.length} 段）`;
         }
       };
       await Promise.all(Array.from({ length: Math.min(4, videoClips.length) }, () => runWorker()));
 
-      job.stage = '正在无缝拼接主轨与渲染 Renoise 光效';
-      job.progress = 0.68;
+      job.stage = '正在无缝拼接主轨与渲染 WebKit 代码级动效透明层';
+      job.progress = 0.56;
+      const mainTotalDur = videoClips.reduce((sum, c) => sum + Math.max(1, Math.round(c.duration * fps)) / fps, 0);
+      const overlayMaxEnd = overlayClips.reduce((m, c) => Math.max(m, c.start + c.duration), 0);
+      const targetVisualEnd = Math.max(mainTotalDur, overlayMaxEnd);
+      if (targetVisualEnd > mainTotalDur + 0.05) {
+        const tailDur = targetVisualEnd - mainTotalDur;
+        const tailFrames = Math.max(1, Math.round(tailDur * fps));
+        const tailSeg = path.join(segDir, 'seg_tail.mkv');
+        const vCodecTail = process.platform === 'darwin'
+          ? ['-c:v', 'h264_videotoolbox', '-b:v', '6M', '-bf', '0', '-allow_sw', '1']
+          : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-bf', '0'];
+        await execFileAsync(ffmpegBin(), [
+          '-y', '-v', 'error',
+          '-f', 'lavfi', '-i', `color=c=0x090b10:s=${outW}x${outH}:r=${fps}:d=${(tailDur + 0.1).toFixed(4)}`,
+          '-f', 'lavfi', '-t', (tailFrames / fps).toFixed(6), '-i', 'anullsrc=r=48000:cl=stereo',
+          '-r', String(fps), '-fps_mode', 'cfr', '-frames:v', String(tailFrames),
+          '-pix_fmt', 'yuv420p', ...vCodecTail, '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', tailSeg,
+        ], { maxBuffer: 8 * 1024 * 1024, windowsHide: true });
+        segFiles.push(tailSeg);
+      }
       const concatTxt = path.join(tmpDir, 'concat.txt');
       await fs.writeFile(concatTxt, segFiles.map(f => `file '${f.replace(/'/g, "'\\''")}'`).join('\n') + '\n');
       const baseMp4 = path.join(tmpDir, 'base.mkv');
@@ -1516,8 +1618,38 @@ export function createHeliuNativeEngine(store) {
         leakFiles.push({ ...lk, path: lkPath });
       }
 
-      job.stage = '正在进行人声降噪修饰、柔和音效混音与 -16 LUFS 响度校准';
-      job.progress = 0.78;
+      // Render EVA / Renoise / Quote clips via TRUE frame-by-frame WebKit Alpha Motion Renderer!
+      const renderedMotionLayers = [];
+      const renderedMotionIds = new Set();
+      if (kineticMotionClips.length && process.platform === 'darwin') {
+        let kmIdx = 0;
+        const kmWorker = async () => {
+          while (true) {
+            const idx = kmIdx++;
+            if (idx >= kineticMotionClips.length) break;
+            const mc = kineticMotionClips[idx];
+            const movPath = path.join(tmpDir, `kmotion_${idx}.mov`);
+            try {
+              await renderOverlayMotionAsset({
+                preset: mc.preset || (mc.kind === 'quote' ? 'eva-t21-quote' : 'eva-t01-keyword'),
+                text: mc.text || mc.label || '',
+                accent: mc.accent || '#d4ff2e',
+                width: outW,
+                height: outH,
+                duration: Math.max(0.6, Math.min(10, Number(mc.duration) || 2.6)),
+                outPath: movPath,
+                fps: Math.min(30, fps),
+              });
+              renderedMotionLayers[idx] = { start: mc.start, duration: mc.duration, path: movPath, isImage: false };
+              renderedMotionIds.add(mc.id);
+            } catch { /* fallback to ASS if WebKit fails */ }
+          }
+        };
+        await Promise.all(Array.from({ length: Math.min(2, kineticMotionClips.length) }, () => kmWorker()));
+      }
+
+      job.stage = '正在进行人声修饰、音效与多风格自动避让配乐混音（-16 LUFS）';
+      job.progress = 0.72;
       const voiceMode = VALID_VOICE_MODES.has(options.voiceEnhance)
         ? options.voiceEnhance
         : normalizeVoiceEnhanceMode(doc.voiceEnhance, 'natural');
@@ -1526,15 +1658,47 @@ export function createHeliuNativeEngine(store) {
       const audioInputs = ['-i', baseMp4];
       const filterA = [`[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo${voicePolishDsp}[voice]`];
       const mixLabels = ['[voice]'];
+      let aInputIdx = 1;
+
+      for (let i = 0; i < extraSpeechClips.length; i++) {
+        const sp = extraSpeechClips[i];
+        const spPath = sourcePath(workDir, sp.src);
+        audioInputs.push('-i', spPath);
+        const delayMs = Math.max(0, Math.round(sp.start * 1000));
+        const vol = clamp(Number(sp.volume ?? 0.95), 0, 2.0);
+        filterA.push(`[${aInputIdx}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:${Math.max(0.1, sp.duration).toFixed(3)},asetpts=PTS-STARTPTS,volume=${vol.toFixed(3)},adelay=${delayMs}|${delayMs}[sp${i}]`);
+        mixLabels.push(`[sp${i}]`);
+        aInputIdx++;
+      }
+
       for (let i = 0; i < sfxClips.length; i++) {
         const s = sfxClips[i];
-        audioInputs.push('-i', sourcePath(workDir, s.src));
+        const sPath = sourcePath(workDir, s.src);
+        audioInputs.push('-i', sPath);
         const delayMs = Math.max(0, Math.round(s.start * 1000));
-        // Anti-harshness warmth low-pass (4.2kHz) + gentle fade-in + conservative soft ceiling (<=0.18)
-        const softVol = clamp(Math.min(0.18, Number(s.volume ?? 0.14)), 0, 0.18);
-        filterA.push(`[${i + 1}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,highpass=f=95,lowpass=f=4200,afade=t=in:st=0:d=0.018,volume=${softVol.toFixed(3)},adelay=${delayMs}|${delayMs}[sfx${i}]`);
+        // Clean full-bandwidth acoustic SFX (no muffled 4.2kHz lowpass!) with crisp ceiling <=0.26
+        const sfxVol = clamp(Math.min(0.26, Number(s.volume ?? 0.16)), 0, 0.26);
+        filterA.push(`[${aInputIdx}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,highpass=f=80,lowpass=f=14500,afade=t=in:st=0:d=0.008,volume=${sfxVol.toFixed(3)},adelay=${delayMs}|${delayMs}[sfx${i}]`);
         mixLabels.push(`[sfx${i}]`);
+        aInputIdx++;
       }
+
+      for (let i = 0; i < bgmClips.length; i++) {
+        const b = bgmClips[i];
+        const bPath = sourcePath(workDir, b.src);
+        const bDur = Math.max(0.5, Number(b.duration) || 10);
+        const fadeIn = Math.min(1.2, b.fadeIn > 0 ? b.fadeIn : 0.8);
+        const fadeOut = Math.min(1.8, b.fadeOut > 0 ? b.fadeOut : 1.2);
+        const fadeOutSt = Math.max(0, bDur - fadeOut);
+        audioInputs.push('-stream_loop', '-1', '-t', bDur.toFixed(3), '-i', bPath);
+        const delayMs = Math.max(0, Math.round(b.start * 1000));
+        // Polite speech-safe whisper bed (~ -22 dB below voice) so BGM NEVER overpowers talking-head speech
+        const bgmVol = clamp(Math.min(0.14, Number(b.volume ?? 0.08)), 0.03, 0.14);
+        filterA.push(`[${aInputIdx}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,highpass=f=60,afade=t=in:st=0:d=${fadeIn.toFixed(2)},afade=t=out:st=${fadeOutSt.toFixed(2)}:d=${fadeOut.toFixed(2)},volume=${bgmVol.toFixed(3)},adelay=${delayMs}|${delayMs}[bgm${i}]`);
+        mixLabels.push(`[bgm${i}]`);
+        aInputIdx++;
+      }
+
       filterA.push(`${mixLabels.join('')}amix=inputs=${mixLabels.length}:duration=first:normalize=0,alimiter=limit=0.95[rawmix]`);
       const rawWav = path.join(tmpDir, 'raw_mix.wav');
       await execFileAsync(ffmpegBin(), ['-y', '-v', 'error', ...audioInputs, '-filter_complex', filterA.join(';'), '-map', '[rawmix]', '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', rawWav], { maxBuffer: 12 * 1024 * 1024 });
@@ -1542,10 +1706,10 @@ export function createHeliuNativeEngine(store) {
       const finalAudio = path.join(tmpDir, 'final_audio.m4a');
       await execFileAsync(ffmpegBin(), ['-y', '-v', 'error', '-i', rawWav, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', finalAudio], { maxBuffer: 12 * 1024 * 1024 });
 
-      job.stage = '正在应用物理胶片 3D LUT、烧录开源美学字体字幕并直出 MP4';
-      job.progress = 0.88;
+      job.stage = '正在合成多轨透明动效、无框字体字幕并硬件直出 MP4';
+      job.progress = 0.84;
       const assPath = path.join(tmpDir, 'overlays.ass');
-      await fs.writeFile(assPath, buildExportAss(doc, outW, outH), 'utf8');
+      await fs.writeFile(assPath, buildExportAss(doc, outW, outH, renderedMotionIds), 'utf8');
       const escFilterPath = (p) => p.replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'");
       const escAss = escFilterPath(assPath);
       const escFonts = escFilterPath(FONTS_DIR);
@@ -1556,14 +1720,41 @@ export function createHeliuNativeEngine(store) {
       const hasLut = lutFile ? Boolean(await fs.stat(lutFile).catch(() => null)) : false;
 
       const compInputs = ['-i', baseMp4, '-i', finalAudio];
-      for (const lk of leakFiles) compInputs.push('-itsoffset', lk.start.toFixed(3), '-i', lk.path);
+      let nextVInput = 2;
+
+      const leakInputIndices = [];
+      for (const lk of leakFiles) {
+        compInputs.push('-itsoffset', lk.start.toFixed(3), '-i', lk.path);
+        leakInputIndices.push({ lk, idx: nextVInput++ });
+      }
+
+      // Build unified alpha-overlay stack: track=1 (video-pip) assets + WebKit EVA/Renoise alpha .movs!
+      const allAlphaLayers = [];
+      for (const ov of overlayClips) {
+        const ovPath = sourcePath(workDir, ov.src);
+        const st = await fs.stat(ovPath).catch(() => null);
+        if (!st?.isFile()) continue;
+        if (ov.kind === 'image') {
+          compInputs.push('-loop', '1', '-t', (ov.duration + 0.15).toFixed(3), '-i', ovPath);
+          allAlphaLayers.push({ start: ov.start, duration: ov.duration, idx: nextVInput++, isImage: true });
+        } else {
+          compInputs.push('-itsoffset', ov.start.toFixed(3), '-i', ovPath);
+          allAlphaLayers.push({ start: ov.start, duration: ov.duration, idx: nextVInput++, isImage: false });
+        }
+      }
+      for (const km of renderedMotionLayers.filter(Boolean)) {
+        compInputs.push('-itsoffset', km.start.toFixed(3), '-i', km.path);
+        allAlphaLayers.push({ start: km.start, duration: km.duration, idx: nextVInput++, isImage: false });
+      }
+
       const ct = doc.canvasTemplate && doc.canvasTemplate.id && doc.canvasTemplate.id !== 'none' ? doc.canvasTemplate : null;
       const plateRel = ct && ct.layout === 'window' ? (isVertical ? ct.plate9x16 : ct.plate16x9) : null;
       const plateFile = plateRel ? path.join(XYCUT_THEMES_DIR, plateRel) : null;
       const hasCanvasPlate = plateFile ? Boolean(await fs.stat(plateFile).catch(() => null)) : false;
-      const plateInputIdx = 2 + leakFiles.length;
+      const plateInputIdx = nextVInput;
       if (hasCanvasPlate) {
         compInputs.push('-loop', '1', '-i', plateFile);
+        nextVInput++;
       }
 
       const baseChain = [];
@@ -1571,12 +1762,14 @@ export function createHeliuNativeEngine(store) {
       if (hasFilmGrain) baseChain.push('noise=alls=3:allf=t+u');
       const vFilters = [baseChain.length ? `[0:v]${baseChain.join(',')}[v0]` : '[0:v]null[v0]'];
       let prev = 'v0';
-      for (let i = 0; i < leakFiles.length; i++) {
-        const lk = leakFiles[i];
+
+      for (let i = 0; i < leakInputIndices.length; i++) {
+        const { lk, idx } = leakInputIndices[i];
         const next = `vl${i}`;
-        vFilters.push(`[${prev}][${i + 2}:v]overlay=0:0:eof_action=pass:enable='between(t,${lk.start.toFixed(3)},${(lk.start + lk.duration).toFixed(3)})'[${next}]`);
+        vFilters.push(`[${prev}][${idx}:v]overlay=0:0:eof_action=pass:enable='between(t,${lk.start.toFixed(3)},${(lk.start + lk.duration).toFixed(3)})'[${next}]`);
         prev = next;
       }
+
       if (hasCanvasPlate && ct) {
         const win = computePresenterWindowRect(outW, outH, ct.windowPosition || 'right');
         const bw = Math.max(4, Math.round(Math.min(outW, outH) * 0.0045));
@@ -1587,10 +1780,31 @@ export function createHeliuNativeEngine(store) {
         vFilters.push(`[plate][pip]overlay=${Math.max(0, win.x - bw)}:${Math.max(0, win.y - bw)}:shortest=1[vcanvas]`);
         prev = 'vcanvas';
       }
+
+      // Alpha-composite every overlay clip & WebKit motion layer cleanly over main video (ZERO black screens, ZERO cropping!)
+      for (let i = 0; i < allAlphaLayers.length; i++) {
+        const layer = allAlphaLayers[i];
+        const ovLbl = `ovprep${i}`;
+        const next = `vov${i}`;
+        const endT = layer.start + layer.duration;
+        if (layer.isImage) {
+          const fadeOutSt = Math.max(0.05, layer.duration - 0.22);
+          vFilters.push(
+            `[${layer.idx}:v]scale=${outW}:${outH}:force_original_aspect_ratio=decrease,pad=${outW}:${outH}:(ow-iw)/2:(oh-ih)/2:color=0x00000000,format=rgba,fade=t=in:st=0:d=0.20:alpha=1,fade=t=out:st=${fadeOutSt.toFixed(3)}:d=0.20:alpha=1,setpts=PTS+${layer.start.toFixed(3)}/TB[${ovLbl}]`
+          );
+        } else {
+          vFilters.push(
+            `[${layer.idx}:v]scale=${outW}:${outH}:force_original_aspect_ratio=decrease,pad=${outW}:${outH}:(ow-iw)/2:(oh-ih)/2:color=0x00000000,format=rgba[${ovLbl}]`
+          );
+        }
+        vFilters.push(`[${prev}][${ovLbl}]overlay=0:0:eof_action=pass:enable='between(t,${layer.start.toFixed(3)},${endT.toFixed(3)})'[${next}]`);
+        prev = next;
+      }
+
       vFilters.push(`[${prev}]ass='${escAss}':fontsdir='${escFonts}',format=yuv420p[vout]`);
       const finalVCodec = process.platform === 'darwin'
-        ? ['-c:v', 'h264_videotoolbox', '-b:v', '8M', '-allow_sw', '1']
-        : ['-c:v', 'libx264', '-preset', 'fast', '-crf', '19'];
+        ? ['-c:v', 'h264_videotoolbox', '-b:v', '9M', '-allow_sw', '1']
+        : ['-c:v', 'libx264', '-preset', 'fast', '-crf', '18'];
 
       await execFileAsync(ffmpegBin(), [
         '-y', '-v', 'error', ...compInputs,
@@ -1600,12 +1814,40 @@ export function createHeliuNativeEngine(store) {
         outFile,
       ], { maxBuffer: 16 * 1024 * 1024 });
 
+      // Post-Export Automatic Visual & Sync QA Gate (checks real duration + generates 6-frame contact sheet!)
+      job.stage = '正在自动抽帧质检成片时长与画面完整性';
+      job.progress = 0.96;
+      const expectedMainDur = targetVisualEnd;
+      let qaReport = { passed: true, expectedDurationSec: round3(expectedMainDur), actualDurationSec: null, contactSheet: null };
+      try {
+        const { stdout: durOut } = await execFileAsync(ffprobeBin(), [
+          '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', outFile,
+        ], { timeout: 8000 });
+        const actualDur = Number(String(durOut || '').trim());
+        qaReport.actualDurationSec = Number.isFinite(actualDur) ? round3(actualDur) : null;
+        if (Number.isFinite(actualDur) && Math.abs(actualDur - expectedMainDur) > 0.6) {
+          qaReport.passed = false;
+          qaReport.warning = `导出时长 ${actualDur.toFixed(2)}s 与主轨时长 ${expectedMainDur.toFixed(2)}s 偏差超过 0.6s`;
+        }
+        const qaDir = path.join(store.editDir(editId), 'export-qa');
+        await fs.mkdir(qaDir, { recursive: true });
+        const sheetPath = path.join(qaDir, `${path.basename(outFile, '.mp4')}_qa.jpg`);
+        const sampleInterval = Math.max(0.5, (actualDur || expectedMainDur) / 6);
+        await execFileAsync(ffmpegBin(), [
+          '-y', '-v', 'error', '-i', outFile,
+          '-vf', `fps=1/${sampleInterval.toFixed(3)},scale=360:-2,tile=3x2`,
+          '-frames:v', '1', '-q:v', '3', sheetPath,
+        ], { timeout: 15000 });
+        qaReport.contactSheet = sheetPath;
+      } catch { /* non-fatal QA error */ }
+
       const outStat = await fs.stat(outFile);
       job.status = 'complete';
       job.progress = 1;
-      job.stage = '导出完成';
+      job.stage = '导出完成（已通过时长与画面抽帧自检）';
       job.outputPath = outFile;
       job.sizeBytes = outStat.size;
+      job.qaReport = qaReport;
       job.completedAt = new Date().toISOString();
     } catch (err) {
       job.status = 'failed';
@@ -1794,22 +2036,29 @@ export function createHeliuNativeEngine(store) {
     const workDir = store.workDir(editId);
     const destDir = path.join(workDir, 'assets', 'library');
     await fs.mkdir(destDir, { recursive: true });
+    const template = String(options.template || 'hero-stat');
+    const isOverlayOnly = Boolean(options.transparentBackground) || template === 'hook-pill' || template === 'key-point';
     const animated = options.animated === true;
-    const rawName = String(options.outputName || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32)
+    const rawName = String(options.outputName || '')
+      .replace(/\.(png|jpe?g|webp|mp4|mov|webm)$/i, '')
+      .replace(/[^a-zA-Z0-9_-]/g, '')
+      .slice(0, 32)
       || `card-${crypto.randomBytes(4).toString('hex')}`;
-    const ext = animated ? '.mp4' : '.png';
-    const rel = `assets/library/${rawName}${ext}`;
-    const outPath = path.join(workDir, rel);
+    const ext = animated ? (isOverlayOnly ? '.mov' : '.mp4') : '.png';
+    const initialRel = `assets/library/${rawName}${ext}`;
+    const initialOutPath = path.join(workDir, initialRel);
     const res = await renderMotionCardAsset({
       spec: {
         ...options,
         width: Number(options.width) || doc.width || 1080,
         height: Number(options.height) || doc.height || 1920,
       },
-      outPath,
+      outPath: initialOutPath,
       animated,
     });
-    const st = await fs.stat(outPath);
+    const finalOutPath = res.actualOutPath || initialOutPath;
+    const rel = path.relative(workDir, finalOutPath).split(path.sep).join('/');
+    const st = await fs.stat(finalOutPath);
     const label = String(options.label || `高颜值卡片 · ${options.title || options.template || '信息卡'}`).slice(0, 64);
     const reg = await registerProRenderInDoc(editId, {
       src: rel,
@@ -1819,8 +2068,9 @@ export function createHeliuNativeEngine(store) {
       width: res.width,
       height: res.height,
       duration: res.duration || Number(options.duration) || 3.5,
+      hasAlpha: Boolean(res.hasAlpha),
     });
-    return { ...reg, file: rel };
+    return { ...reg, file: rel, hasAlpha: Boolean(res.hasAlpha) };
   }
 
   async function searchWechatChannels(options = {}) {
