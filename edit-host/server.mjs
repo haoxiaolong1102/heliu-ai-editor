@@ -141,7 +141,7 @@ const server = http.createServer(async (req, res) => {
         } else if (req.method === 'POST' && sub === 'taste-brief') {
           data = await nativeEngine.setTasteBrief(editId, body);
         } else if (req.method === 'POST' && sub === 'matched-sfx') {
-          data = await nativeEngine.findMatchedSfx(body);
+          data = await nativeEngine.findMatchedSfx(editId, body);
         } else if (req.method === 'POST' && sub === 'aesthetic-audit') {
           data = await nativeEngine.auditAesthetics(editId);
         } else if (req.method === 'POST' && sub === 'export') {
@@ -425,6 +425,9 @@ const server = http.createServer(async (req, res) => {
       }
       else if (req.method === 'POST' && action === '/read') {
         const file = String(body.file || 'index.html');
+        if (/\.(png|jpe?g|webp|gif|bmp|avif|mp4|mov|mkv|webm|wav|mp3|ogg|m4a|aac|otf|ttf|woff2?|wasm|zip|dmg)$/i.test(file)) {
+          throw failure('binary_file_not_readable', `禁止用 edit_read 读取二进制媒体文件（${file}）。查看图片/成片画面请用 edit_view，查看媒体参数请用 edit_media_info。`, 400);
+        }
         data = await store.locked(editId, async () => {
           const response = await owned.studio.app.request(`/api/projects/${editId}/files/${file.split('/').map(encodeURIComponent).join('/')}`);
           if (!response.ok) throw failure('file_not_found', 'Project file not found', response.status);

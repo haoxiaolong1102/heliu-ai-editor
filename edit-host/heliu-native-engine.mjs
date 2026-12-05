@@ -1863,8 +1863,29 @@ export function createHeliuNativeEngine(store) {
     };
   }
 
-  async function findMatchedSfx(query = {}) {
-    return brainFindMatchedSfx(query);
+  async function findMatchedSfx(editId, query = {}) {
+    // Support both (editId, query) and legacy (query) signatures
+    const resolvedQuery = (editId && typeof editId === 'object') ? editId : (query || {});
+    const resolvedEditId = (typeof editId === 'string' && editId.trim()) ? editId.trim() : null;
+    const result = await brainFindMatchedSfx(resolvedQuery);
+    if (resolvedEditId && Array.isArray(result?.matches) && result.matches.length > 0) {
+      const workDir = store.workDir(resolvedEditId);
+      const destDir = path.join(workDir, 'assets', 'sfx');
+      await fs.mkdir(destDir, { recursive: true });
+      for (const m of result.matches) {
+        if (!m?.file) continue;
+        const base = path.basename(m.file);
+        const src = path.join(CC0_SFX_DIR, base);
+        const rel = `assets/sfx/${base}`;
+        const st = await fs.stat(src).catch(() => null);
+        if (st?.isFile()) {
+          await fs.copyFile(src, path.join(workDir, rel)).catch(() => {});
+          m.file = rel;
+          m.materialized = true;
+        }
+      }
+    }
+    return result;
   }
 
   async function auditAesthetics(editId) {

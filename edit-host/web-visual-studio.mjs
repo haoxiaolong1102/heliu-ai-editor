@@ -450,6 +450,21 @@ export async function buildEditorialCardHtml(spec = {}) {
   if (template === 'custom-html' && spec.html) {
     const raw = String(spec.html);
     if (/<html[\s>]/i.test(raw)) return raw;
+    // Guardrail: if custom-html is bare minimal text without gradients/SVG/cards, wrap it inside a polished magazine glass frame!
+    const hasRichStyling = /<svg|linear-gradient|radial-gradient|box-shadow|border-radius/i.test(raw) && raw.length >= 650;
+    const isTransparent = /background\s*:\s*transparent/i.test(raw);
+    if (!hasRichStyling && !isTransparent) {
+      return `<!doctype html><html><head><meta charset="utf-8"><style>${fontsCss}
+        *{box-sizing:border-box;margin:0;padding:0;}
+        html,body{width:${W}px;height:${H}px;overflow:hidden;font-family:'HeliuSans','PingFang SC',sans-serif;
+          background:radial-gradient(circle at 20% 15%,#222a42 0%,#0b0e17 72%);color:#f7f8fc;display:flex;align-items:center;justify-content:center;position:relative;}
+        .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.08) 1.5px,transparent 1.5px);background-size:36px 36px;opacity:0.45;}
+        .shell{position:relative;z-index:2;width:${isPortrait ? '86%' : '80%'};padding:56px 48px;border-radius:32px;
+          background:linear-gradient(155deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.03) 100%);
+          border:1.5px solid rgba(255,255,255,0.16);box-shadow:0 36px 90px rgba(0,0,0,0.55);}
+        .bar{width:88px;height:6px;border-radius:99px;background:${accent};margin-bottom:28px;}
+      </style></head><body><div class="grid"></div><div class="shell"><div class="bar"></div>${raw}</div></body></html>`;
+    }
     return `<!doctype html><html><head><meta charset="utf-8"><style>${fontsCss} html,body{width:${W}px;height:${H}px;margin:0;padding:0;overflow:hidden;font-family:'HeliuSans','PingFang SC',sans-serif;}</style></head><body>${raw}</body></html>`;
   }
 
@@ -458,19 +473,45 @@ export async function buildEditorialCardHtml(spec = {}) {
   const badge = escapeHtml(spec.badge || '要点拆解');
   const theme = spec.theme === 'paper' ? 'paper' : 'dark';
   const bg = theme === 'paper'
-    ? 'radial-gradient(circle at 20% 15%, #fffdf8 0%, #f3eee4 100%)'
-    : 'radial-gradient(circle at 18% 12%, #1e2538 0%, #0d1018 72%)';
-  const fg = theme === 'paper' ? '#16181f' : '#f7f8fc';
-  const muted = theme === 'paper' ? 'rgba(22,24,31,0.62)' : 'rgba(244,244,248,0.64)';
-  const cardBg = theme === 'paper' ? 'rgba(255,255,255,0.88)' : 'rgba(255,255,255,0.055)';
-  const cardBorder = theme === 'paper' ? 'rgba(22,24,31,0.12)' : 'rgba(255,255,255,0.13)';
+    ? 'radial-gradient(circle at 18% 12%, #ffffff 0%, #f1efe9 65%, #e7e3d8 100%)'
+    : 'radial-gradient(circle at 18% 12%, #242d49 0%, #101422 52%, #090b12 100%)';
+  const fg = theme === 'paper' ? '#14171f' : '#f8fafc';
+  const muted = theme === 'paper' ? 'rgba(20,23,31,0.62)' : 'rgba(226,232,240,0.72)';
+  const cardBg = theme === 'paper'
+    ? 'linear-gradient(160deg, rgba(255,255,255,0.96) 0%, rgba(252,251,248,0.90) 100%)'
+    : 'linear-gradient(160deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 100%)';
+  const cardBorder = theme === 'paper' ? 'rgba(20,23,31,0.10)' : 'rgba(255,255,255,0.16)';
 
-  // Transparent card overlay mode (for placing cleanly above/below speaker without hiding them)
-  const overlayOnly = Boolean(spec.transparentBackground);
+  // Transparent card overlay mode (for placing cleanly above speaker in faceSafeZone without hiding them)
+  const overlayOnly = Boolean(spec.transparentBackground) || template === 'hook-pill' || template === 'key-point';
   const bodyBg = overlayOnly ? 'transparent' : bg;
 
   let inner = '';
-  if (template === 'price-compare') {
+  if (template === 'hook-pill' || template === 'key-point') {
+    const tagNum = escapeHtml(spec.tag || (template === 'hook-pill' ? 'LIVE' : '01'));
+    inner = `
+      <div class="safe-top-stage">
+        <div class="pill-card">
+          <div class="pill-chip">${tagNum}</div>
+          <div class="pill-copy">
+            <div class="pill-title">${title}</div>
+            ${subtitle ? `<div class="pill-sub">${subtitle}</div>` : ''}
+          </div>
+        </div>
+      </div>`;
+  } else if (template === 'chapter-outro') {
+    const cta = escapeHtml(spec.cta || '点赞 · 收藏 · 评论区留下你的想法');
+    const footer = escapeHtml(spec.footer || '合流 AI 剪辑工作台');
+    inner = `
+      <div class="wrap outro-wrap">
+        <div class="top-glow"></div>
+        <div class="kicker">${badge}</div>
+        <h1 class="outro-h1">${title}</h1>
+        ${subtitle ? `<p class="sub outro-sub">${subtitle}</p>` : ''}
+        <div class="cta-pill">${cta}</div>
+        <div class="outro-foot">${footer}</div>
+      </div>`;
+  } else if (template === 'price-compare') {
     const leftTitle = escapeHtml(spec.leftTitle || '传统付费方案');
     const rightTitle = escapeHtml(spec.rightTitle || '轻量替代方案');
     const leftValue = escapeHtml(spec.leftValue || '$30 / 月');
@@ -544,13 +585,54 @@ export async function buildEditorialCardHtml(spec = {}) {
       display: flex; align-items: center; justify-content: center;
     }
     .wrap {
-      width: ${isPortrait ? '86%' : '82%'};
-      padding: ${isPortrait ? '56px 44px' : '54px 64px'};
-      border-radius: 30px;
-      background: ${overlayOnly ? 'rgba(13,16,24,0.88)' : cardBg};
+      position: relative; overflow: hidden;
+      width: ${isPortrait ? '88%' : '82%'};
+      padding: ${isPortrait ? '60px 48px' : '56px 68px'};
+      border-radius: 34px;
+      background: ${overlayOnly ? 'rgba(13,16,24,0.90)' : cardBg};
       border: 1.5px solid ${cardBorder};
-      box-shadow: 0 32px 84px rgba(0,0,0,0.48);
+      box-shadow: 0 36px 96px rgba(0,0,0,0.46), inset 0 1px 0 rgba(255,255,255,0.14);
     }
+    .wrap::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+      background: linear-gradient(90deg, ${accent}, #a78bfa, #38bdf8);
+    }
+    .dot-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(${theme === 'paper' ? 'rgba(20,23,31,0.09)' : 'rgba(255,255,255,0.09)'} 1.6px, transparent 1.6px);
+      background-size: 38px 38px;
+      opacity: ${overlayOnly ? '0' : '0.55'};
+    }
+    .safe-top-stage {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      padding-top: ${isPortrait ? '7.5%' : '5.5%'};
+    }
+    .pill-card {
+      max-width: ${isPortrait ? '86%' : '72%'};
+      display: flex; align-items: center; gap: 20px;
+      padding: 20px 30px; border-radius: 26px;
+      background: linear-gradient(145deg, rgba(16,20,32,0.92) 0%, rgba(10,13,22,0.88) 100%);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      box-shadow: 0 22px 54px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+    .pill-chip {
+      padding: 10px 18px; border-radius: 16px; flex-shrink: 0;
+      background: ${accent}; color: #0b0e16; font-size: ${isPortrait ? 26 : 22}px; font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+    .pill-copy { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+    .pill-title { font-size: ${isPortrait ? 36 : 30}px; font-weight: 700; color: #ffffff; line-height: 1.24; }
+    .pill-sub { font-size: ${isPortrait ? 22 : 19}px; font-weight: 500; color: rgba(226,232,240,0.78); line-height: 1.3; }
+    .outro-wrap { text-align: center; padding: ${isPortrait ? '76px 52px' : '64px 72px'}; }
+    .outro-h1 { font-size: ${isPortrait ? 64 : 58}px; font-weight: 900; line-height: 1.22; letter-spacing: -0.025em; margin-bottom: 22px; }
+    .outro-sub { max-width: 92%; margin: 0 auto 38px; }
+    .cta-pill {
+      display: inline-block; padding: 20px 40px; border-radius: 999px;
+      background: ${accent}; color: #0b0e16; font-size: ${isPortrait ? 30 : 26}px; font-weight: 900;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.34); margin-bottom: 34px;
+    }
+    .outro-foot { font-size: ${isPortrait ? 22 : 18}px; color: ${muted}; letter-spacing: 0.08em; font-weight: 600; }
     .kicker {
       display: inline-block; padding: 8px 18px; border-radius: 999px;
       background: rgba(212,240,117,0.14); border: 1px solid ${accent};
@@ -602,7 +684,7 @@ export async function buildEditorialCardHtml(spec = {}) {
     .rule { width: 88px; height: 5px; background: ${accent}; margin-bottom: 28px; }
     .quote-text { font-size: ${isPortrait ? 58 : 54}px; font-weight: 700; line-height: 1.38; margin-bottom: 24px; }
     .quote-sub { font-size: 26px; font-family: 'HeliuSans', sans-serif; }
-  </style></head><body>${inner}</body></html>`;
+  </style></head><body><div class="dot-bg"></div>${inner}</body></html>`;
 }
 
 export async function renderMotionCardAsset({ spec, outPath, animated = false }) {
@@ -613,7 +695,7 @@ export async function renderMotionCardAsset({ spec, outPath, animated = false })
     await renderHtmlToPng(html, outPath, W, H, 450);
     return { kind: 'image', width: W, height: H };
   }
-  // Animated mode: render retina PNG, then hardware-encode smooth 30fps entrance/zoom/fade MP4 via FFmpeg!
+  // Animated mode: render crisp retina PNG, then hardware-encode 2x super-sampled silk-smooth zoom + fade MP4 (ZERO sub-pixel text jitter!)
   const tmpPng = path.join(os.tmpdir(), `heliu-mcard-${crypto.randomBytes(6).toString('hex')}.png`);
   const dur = Math.max(1.5, Math.min(12, Number(spec.duration) || 3.5));
   const fps = 30;
@@ -621,7 +703,7 @@ export async function renderMotionCardAsset({ spec, outPath, animated = false })
   const ffmpeg = resolveFfmpegBin();
   try {
     await renderHtmlToPng(html, tmpPng, W, H, 450);
-    const vf = `scale=${W}:${H},zoompan=z='1.0+0.045*on/${totalFrames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${totalFrames}:s=${W}x${H}:fps=${fps},fade=t=in:st=0:d=0.28,fade=t=out:st=${Math.max(0.5, dur - 0.32).toFixed(2)}:d=0.30,format=yuv420p`;
+    const vf = `scale=${W * 2}:${H * 2}:flags=lanczos,zoompan=z='1.0+0.028*on/${totalFrames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${totalFrames}:s=${W}x${H}:fps=${fps},fade=t=in:st=0:d=0.28,fade=t=out:st=${Math.max(0.5, dur - 0.32).toFixed(2)}:d=0.30,format=yuv420p`;
     await exec(ffmpeg, [
       '-y', '-loop', '1', '-i', tmpPng,
       '-vf', vf, '-t', dur.toFixed(2),

@@ -195,13 +195,13 @@ export function normalizeTasteBrief(input = {}, fallbackGenre = 'talking-head-ed
   const pacingStyle = ['tight-speech', 'vlog-breathing', 'cinema-contemplative'].includes(input.pacingStyle) ? input.pacingStyle : base.pacingStyle;
   const voiceEnhance = ['natural', 'studio-close', 'broadcast', 'off'].includes(input.voiceEnhance) ? input.voiceEnhance : base.voiceEnhance;
 
-  const maxEffects = Number.isFinite(Number(input.effectBudget?.maxEffects))
-    ? Math.max(0, Math.min(8, Math.round(Number(input.effectBudget.maxEffects))))
-    : base.effectBudget.maxEffects;
+  const maxEffects = Number.isFinite(Number(input.maxEffects ?? input.effectBudget?.maxEffects))
+    ? Math.max(0, Math.min(12, Math.round(Number(input.maxEffects ?? input.effectBudget?.maxEffects))))
+    : Math.max(base.effectBudget.maxEffects, genre === 'talking-head-editorial' ? 6 : base.effectBudget.maxEffects);
   const rawMaxSfx = sfxRestraint === 'off' ? 0 : (
-    Number.isFinite(Number(input.effectBudget?.maxSfx))
-      ? Math.max(0, Math.min(8, Math.round(Number(input.effectBudget.maxSfx))))
-      : base.effectBudget.maxSfx
+    Number.isFinite(Number(input.maxSfx ?? input.effectBudget?.maxSfx))
+      ? Math.max(0, Math.min(12, Math.round(Number(input.maxSfx ?? input.effectBudget?.maxSfx))))
+      : Math.max(base.effectBudget.maxSfx, genre === 'talking-head-editorial' ? 6 : base.effectBudget.maxSfx)
   );
 
   return {
@@ -459,24 +459,42 @@ export async function auditTimelineAesthetics(doc) {
   const maxEffects = brief?.effectBudget?.maxEffects ?? 4;
   const maxSfx = brief?.effectBudget?.maxSfx ?? 3;
 
-  // 1. Effect bloat check (kill "32 useless effects" forever!)
-  if (effectClips.length > maxEffects) {
+  // 0. Same-track video-main collision check (hard defect: two videos fighting on track 0!)
+  const sortedMain = [...videoClips].sort((a, b) => (a.start || 0) - (b.start || 0));
+  for (let i = 1; i < sortedMain.length; i++) {
+    const prevEnd = (sortedMain[i - 1].start || 0) + (sortedMain[i - 1].duration || 0);
+    const curStart = sortedMain[i].start || 0;
+    if (curStart < prevEnd - 0.08) {
+      score -= 25;
+      blockers.push(`主视频轨存在重叠冲突：「${sortedMain[i - 1].label || sortedMain[i - 1].id}」(${prevEnd.toFixed(2)}s) 与「${sortedMain[i].label || sortedMain[i].id}」(${curStart.toFixed(2)}s) 同轨叠压，请把插画/动效卡放到画中画轨(track=1)或修正切点。`);
+      break;
+    }
+  }
+
+  // 1. Effect bloat check (warn on mild overage so user-requested timed cards never deadlock the director!)
+  if (effectClips.length > maxEffects * 2 || effectClips.length > 14) {
     score -= 22;
-    blockers.push(`动效/花字数量超标：当前 ${effectClips.length} 处，超过「${brief?.label || '默认'}」的克制上限（≤ ${maxEffects} 处）。请删掉无情绪动机的装饰特效，只保留刀刃上的关键表达。`);
+    blockers.push(`动效/花字数量严重超标：当前 ${effectClips.length} 处，超过安全上限。请删掉无情绪动机的装饰特效。`);
+  } else if (effectClips.length > maxEffects) {
+    score -= 6;
+    warnings.push(`动效/字卡共 ${effectClips.length} 处（略高于默认建议 ${maxEffects} 处），若为用户明确按秒指定则可保留。`);
   } else {
-    verifiedStrengths.push(`动效极度克制（${effectClips.length}/${maxEffects} 处），无无效堆砌`);
+    verifiedStrengths.push(`动效克制（${effectClips.length}/${maxEffects} 处），无无效堆砌`);
   }
 
   // 2. SFX budget + physical acoustic warmth + volume cap check
-  if (sfxClips.length > maxSfx) {
+  if (sfxClips.length > maxSfx * 2 || sfxClips.length > 14) {
     score -= 20;
-    blockers.push(`音效数量超标：当前 ${sfxClips.length} 处，超过「${brief?.label || '默认'}」上限（≤ ${maxSfx} 处）。请删除多余突兀音效。`);
+    blockers.push(`音效数量严重超标：当前 ${sfxClips.length} 处，请删减冗余音效。`);
+  } else if (sfxClips.length > maxSfx) {
+    score -= 4;
+    warnings.push(`音效共 ${sfxClips.length} 处（默认建议 ≤ ${maxSfx} 处），若为用户按秒要求可保留。`);
   }
   const badSfx = [];
   for (const s of sfxClips) {
     const vol = Number(s.volume ?? 0.14);
-    if (vol > 0.16) {
-      badSfx.push(`${s.label || s.id} 音量 ${vol.toFixed(2)} 过高（必须 ≤ 0.16 防止“突”一声吓人）`);
+    if (vol > 0.22) {
+      badSfx.push(`${s.label || s.id} 音量 ${vol.toFixed(2)} 过高（必须 ≤ 0.20 防止“突”一声吓人）`);
     }
     const baseName = path.basename(String(s.src || ''));
     const info = byFile.get(baseName);

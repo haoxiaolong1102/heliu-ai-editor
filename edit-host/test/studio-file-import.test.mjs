@@ -321,12 +321,10 @@ test('all 40 built-in manual editing presets (plates, transitions, filters, stic
     assert.equal(res.clipIds.length, 1, `preset ${preset} should create a clip on timeline`);
     start += 0.25;
   }
-  const wavFiles = fs.readdirSync(path.join(dir, 'assets', 'sfx')).filter(f => f.endsWith('.wav'));
-  assert.equal(wavFiles.length, 12, '12 synthesized WAV files written for SFX and BGM presets');
-  for (const wav of wavFiles) {
-    const buf = fs.readFileSync(path.join(dir, 'assets', 'sfx', wav));
-    assert.equal(buf.toString('ascii', 0, 4), 'RIFF');
-    assert.equal(buf.toString('ascii', 8, 12), 'WAVE');
-    assert.ok(buf.length > 10000);
+  const audioFiles = fs.readdirSync(path.join(dir, 'assets', 'sfx')).filter(f => /\.(ogg|mp3|wav)$/i.test(f));
+  assert.equal(audioFiles.length, 12, '12 real CC0 audio files written for SFX and BGM presets');
+  for (const af of audioFiles) {
+    const buf = fs.readFileSync(path.join(dir, 'assets', 'sfx', af));
+    assert.ok(buf.length > 3000, `${af} should be non-empty real audio`);
   }
 });

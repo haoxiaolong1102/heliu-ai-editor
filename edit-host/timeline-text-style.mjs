@@ -5,18 +5,18 @@ const serif = '"Songti SC","Noto Serif CJK SC","SimSun",serif';
 const font = { sans, serif };
 
 const treatments = {
-  'documentary-caption': { lane: 40, face: 'sans', fraction: .045, weight: 600,
-    layout: 'bottom:8%;left:50%;translate:-50% 0;width:max-content;max-width:84%;text-align:center;background:#071a30dc;padding:.16em .36em;border-radius:.11em;line-height:1.18' },
-  'documentary-title': { lane: 33, face: 'sans', fraction: .086, weight: 750,
-    layout: 'left:5%;top:25%;max-width:54%;border-top:.05em solid #e9bd67;padding-top:.15em;line-height:1.04;text-shadow:0 .06em .28em #071222' },
-  'documentary-chapter': { lane: 34, face: 'serif', fraction: .066, weight: 700,
-    layout: 'left:5%;top:12%;max-width:40%;border-left:.065em solid #e9bd67;padding-left:.29em;line-height:1.12;text-shadow:0 .04em .24em #071222' },
-  'documentary-lower-third': { lane: 35, face: 'sans', fraction: .039, weight: 650,
-    layout: 'left:5%;bottom:27%;max-width:54%;border-left:.08em solid #e9bd67;padding-left:.33em;line-height:1.2;text-shadow:0 .06em .24em #071222' },
-  'documentary-emphasis': { lane: 36, face: 'sans', fraction: .061, weight: 750,
-    layout: 'left:5%;top:24%;max-width:42%;border-bottom:.055em solid #e9bd67;padding-bottom:.16em;line-height:1.16;text-shadow:0 .05em .2em #071222' },
-  'documentary-source-label': { lane: 37, face: 'sans', fraction: .025, weight: 600,
-    layout: 'right:5%;top:7%;max-width:35%;background:#071a30dc;padding:.22em .48em;border-radius:.08em;line-height:1.18' },
+  'documentary-caption': { lane: 40, face: 'sans', fraction: .044, weight: 650,
+    layout: 'bottom:8%;left:50%;translate:-50% 0;width:max-content;max-width:86%;text-align:center;background:transparent;padding:.06em .16em;line-height:1.28;letter-spacing:.02em;-webkit-text-stroke:1.4px rgba(10,12,18,0.85);paint-order:stroke fill;text-shadow:0 3px 14px rgba(0,0,0,0.88),0 1px 3px rgba(0,0,0,0.95)' },
+  'documentary-title': { lane: 33, face: 'sans', fraction: .046, weight: 750,
+    layout: 'left:50%;translate:-50% 0;top:7%;max-width:84%;text-align:center;background:rgba(13,16,24,0.82);border:1.5px solid rgba(255,255,255,0.16);padding:.28em .72em;border-radius:999px;line-height:1.22;box-shadow:0 12px 32px rgba(0,0,0,0.38)' },
+  'documentary-chapter': { lane: 34, face: 'serif', fraction: .042, weight: 700,
+    layout: 'left:50%;translate:-50% 0;top:7.5%;max-width:80%;text-align:center;background:rgba(13,16,24,0.80);border:1.5px solid rgba(167,139,250,0.35);padding:.24em .66em;border-radius:999px;line-height:1.2;box-shadow:0 10px 28px rgba(0,0,0,0.35)' },
+  'documentary-lower-third': { lane: 35, face: 'sans', fraction: .036, weight: 650,
+    layout: 'left:5%;bottom:24%;max-width:62%;background:rgba(13,16,24,0.78);border-left:.1em solid #a78bfa;padding:.24em .52em;border-radius:0 .22em .22em 0;line-height:1.25;box-shadow:0 8px 24px rgba(0,0,0,0.34)' },
+  'documentary-emphasis': { lane: 36, face: 'sans', fraction: .044, weight: 750,
+    layout: 'left:50%;translate:-50% 0;top:8%;max-width:82%;text-align:center;background:rgba(13,16,24,0.84);border:1.5px solid rgba(212,240,117,0.42);padding:.26em .68em;border-radius:999px;line-height:1.22;box-shadow:0 12px 30px rgba(0,0,0,0.38)' },
+  'documentary-source-label': { lane: 37, face: 'sans', fraction: .024, weight: 600,
+    layout: 'right:5%;top:5.5%;max-width:38%;background:rgba(13,16,24,0.76);border:1px solid rgba(255,255,255,0.14);padding:.2em .48em;border-radius:999px;line-height:1.18' },
 };
 
 const textMotion = ['fade', 'rise', 'soft-pop'];
