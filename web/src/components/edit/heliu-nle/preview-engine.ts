@@ -746,9 +746,18 @@ export class HeliuPreviewEngine {
     }
 
     // 1. Multi-track Video / PiP layers with Transform + Crop + Color Grade + Transitions
+    const seamlessActiveWithPip = Boolean(
+      this.isSeamlessActive()
+      && this.seamlessVideoEl
+      && this.seamlessVideoEl.readyState >= 2
+      && this.seamlessVideoEl.videoWidth > 0
+      && this.doc?.seamlessPreview?.includesPip,
+    );
     const layers = this.activeVideoLayersAt(t);
     for (const clip of layers) {
       if (!clip.src) continue;
+      // V2 video-pip layers are already hardware-composited with true VP9 alpha inside the seamless preview stream!
+      if (seamlessActiveWithPip && clip.trackId === 'video-pip') continue;
       const localT = t - clip.start;
       const tr = evaluateTransformAt(clip, localT);
       const trans = clip.transitionIn;
@@ -810,8 +819,8 @@ export class HeliuPreviewEngine {
           const desiredSourceSec = Math.max(0, (clip.sourceStart || 0) + localT * (clip.playbackRate || 1));
           if (v.readyState >= 2 && v.videoWidth > 0 && v.videoHeight > 0) {
             this.drawMediaCover(ctx, v, v.videoWidth, v.videoHeight, vW, vH, clip.fit === 'contain', clip.reframe);
-          } else {
-            // Instant cached JPEG poster fallback so preview monitor is NEVER black during initial seek!
+          } else if (clip.trackId !== 'video-pip' && !/\.webm$/i.test(clip.src)) {
+            // Instant cached JPEG poster fallback for opaque main clips only (NEVER draw opaque black JPEG over transparent .webm overlays!)
             const fallback = this.getThumbFallback(clip.src, desiredSourceSec);
             if (fallback && fallback.naturalWidth > 0 && fallback.naturalHeight > 0) {
               this.drawMediaCover(ctx, fallback, fallback.naturalWidth, fallback.naturalHeight, vW, vH, clip.fit === 'contain', clip.reframe);

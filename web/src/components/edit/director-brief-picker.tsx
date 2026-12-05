@@ -77,9 +77,10 @@ const ASPECT_OPTIONS = [
 ] as const;
 
 const MOTION_OPTIONS = [
-    { value: 'EVA 克制杂志风（推荐：顶部避脸透明悬浮重点胶囊 + EVA 章节条 + 无框清晰字幕，不遮挡人物）', short: 'EVA 杂志精装', hint: '推荐' },
+    { value: 'FredTalk 2.5 极简大片（推荐：纯白浮卡 + 深墨黑胶囊 + 高光紫 #8554E8，调用已安装的 fred-remotion-output 技能包与 Remotion 4 原生 ft-* 场景完整制作）', short: 'FredTalk 2.5 大片', hint: '推荐' },
+    { value: 'EVA 克制杂志风（顶部避脸透明悬浮重点胶囊 + EVA 章节条 + 无框清晰字幕，不遮挡人物）', short: 'EVA 杂志精装', hint: '清爽' },
     { value: '高能全套代码动效（开场钩子胶囊 + 要点卡 + 观点全屏卡 + 三步总结卡 + 结尾 CTA，全程 30fps 弹簧动效）', short: '高能全套动效', hint: '信息流' },
-    { value: '极简纯净精剪（只删除停顿/重说口误 + 无框清晰字幕，不叠加多余花字卡片）', short: '极简纯净精剪', hint: '最清爽' },
+    { value: '极简纯净精剪（只删除停顿/重说口误 + 无框清晰字幕，不叠加多余花字卡片）', short: '极简纯净精剪', hint: '纯净' },
 ] as const;
 
 const AUDIO_OPTIONS = [

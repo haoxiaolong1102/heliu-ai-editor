@@ -180,6 +180,8 @@ const server = http.createServer(async (req, res) => {
           data = await nativeEngine.renderMotionCard(editId, body);
         } else if (req.method === 'POST' && sub === 'export-remotion') {
           data = await nativeEngine.exportRemotionProject(editId, body);
+        } else if (req.method === 'POST' && sub === 'fredtalk-catalog') {
+          data = await nativeEngine.searchFredTalkCatalog(body || {});
         } else if (req.method === 'GET' && sub === 'wechat-channels/status') {
           data = await nativeEngine.getWechatChannelsStatus();
         } else if (req.method === 'POST' && sub === 'wechat-channels/credentials') {

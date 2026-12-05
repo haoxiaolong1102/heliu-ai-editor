@@ -438,6 +438,7 @@ export async function auditTimelineAesthetics(doc) {
   const clips = Array.isArray(doc.clips) ? doc.clips : [];
 
   const videoClips = clips.filter(c => c.kind === 'video');
+  const mainVideoClips = videoClips.filter(c => c.trackId !== 'video-pip' && !(Number(c.trackIndex || 0) > 0));
   const captionClips = clips.filter(c => c.kind === 'caption');
   const isMusicLike = (c) => /bgm|music|配乐|伴奏|soundtrack|score/i.test(`${c.label || ''} ${c.src || ''}`);
   const sfxClips = clips.filter(c => c.kind === 'sfx' && !isMusicLike(c));
@@ -459,8 +460,8 @@ export async function auditTimelineAesthetics(doc) {
   const maxEffects = brief?.effectBudget?.maxEffects ?? 4;
   const maxSfx = brief?.effectBudget?.maxSfx ?? 3;
 
-  // 0. Same-track video-main collision check (hard defect: two videos fighting on track 0!)
-  const sortedMain = [...videoClips].sort((a, b) => (a.start || 0) - (b.start || 0));
+  // 0. Same-track video-main collision check (hard defect: two videos fighting on track 0; exclude V2 video-pip overlays!)
+  const sortedMain = [...mainVideoClips].sort((a, b) => (a.start || 0) - (b.start || 0));
   for (let i = 1; i < sortedMain.length; i++) {
     const prevEnd = (sortedMain[i - 1].start || 0) + (sortedMain[i - 1].duration || 0);
     const curStart = sortedMain[i].start || 0;

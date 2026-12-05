@@ -153,6 +153,7 @@ export interface HeliuSeamlessPreviewInfo {
   status: 'ready' | 'building' | 'none';
   key?: string;
   voiceMode?: HeliuVoiceEnhanceMode;
+  includesPip?: boolean;
 }
 
 export type HeliuTasteGenre =

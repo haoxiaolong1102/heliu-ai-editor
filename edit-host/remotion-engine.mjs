@@ -110,6 +110,7 @@ export function detectRemotionEngine() {
       'remotion-react-cards',
       'remotion-vp9-alpha-overlays',
       'remotion-eva-renoise',
+      'remotion-fredtalk-2.5',
       'remotion-custom-tsx',
       'remotion-project-export',
     ],
@@ -126,6 +127,7 @@ async function computeStudioSourceHash() {
     path.join(STUDIO_DIR, 'src', 'Root.tsx'),
     path.join(STUDIO_DIR, 'src', 'compositions', 'MotionCard.tsx'),
     path.join(STUDIO_DIR, 'src', 'compositions', 'EvaRenoiseOverlay.tsx'),
+    path.join(STUDIO_DIR, 'src', 'compositions', 'FredTalkScene.tsx'),
   ];
   const h = crypto.createHash('sha1');
   for (const f of files) {
@@ -133,6 +135,99 @@ async function computeStudioSourceHash() {
     h.update(f).update('\0').update(content).update('\0');
   }
   return h.digest('hex').slice(0, 12);
+}
+
+export function warmRemotionBundle() {
+  ensureRemotionBundle().catch(() => {});
+}
+
+const FREDTALK_TEMPLATES = new Set([
+  'ft-op05-flip',
+  'ft-109-02-split',
+  'ft-102-03-gather',
+  'ft-hd02-handoff',
+  'ft-ex08-conclusion',
+  'ft-109-05-focus',
+  'ft-capsule-overlay',
+  'ft-108-callout',
+]);
+
+export const FREDTALK_BUILTIN_PRESETS = [
+  { id: 'ft-op05-flip', label: 'OP05 · 痛点白卡 3D 翻面揭示结果', transparent: false, use: '痛点开场/反转揭示' },
+  { id: 'ft-109-02-split', label: '109-02 · 暗色窗口侧移 + 右侧逐条紫高光清单', transparent: false, use: '要点列举/能力拆解' },
+  { id: 'ft-102-03-gather', label: '102-03 · 三卡归入中心黑徽章展开全貌', transparent: false, use: '多素材汇总/系统整合' },
+  { id: 'ft-hd02-handoff', label: 'HD02 · 旧卡缩小留位 + 新卡滑入接管', transparent: false, use: '对比切换/前后迭代' },
+  { id: 'ft-ex08-conclusion', label: 'EX08 · 双组要素收束合一大黑卡结论', transparent: false, use: '深度总结/高冲击结论' },
+  { id: 'ft-109-05-focus', label: '109-05 · 三行白卡 + 紫色左向箭头逐行聚焦', transparent: false, use: '片尾三要点/步骤预告' },
+  { id: 'ft-capsule-overlay', label: 'FredTalk 黑胶囊透明叠层（#19191c + #D6BEFF）', transparent: true, use: '口播上方关键词/钩子' },
+  { id: 'ft-108-callout', label: 'FredTalk 白底浮卡透明叠层（无描边软投影）', transparent: true, use: '口播角标/补充说明' },
+];
+
+let fredTalkCatalogCache = null;
+
+function findFredTalkCatalogPath() {
+  const candidates = [
+    process.env.HELIU_FREDTALK_CATALOG,
+    '/Volumes/拓展1t/FredTalk/library/catalog.json',
+    path.join(os.homedir(), 'FredTalk', 'library', 'catalog.json'),
+  ].filter(Boolean);
+  for (const p of candidates) {
+    if (existsSync(p)) return p;
+  }
+  return null;
+}
+
+export async function searchFredTalkCatalog({ query = '', use = '', limit = 6 } = {}) {
+  const catalogPath = findFredTalkCatalogPath();
+  if (!fredTalkCatalogCache && catalogPath) {
+    try {
+      const raw = JSON.parse(await fs.readFile(catalogPath, 'utf8'));
+      const items = Array.isArray(raw?.items) ? raw.items : [];
+      fredTalkCatalogCache = items
+        .filter(it => it && typeof it === 'object')
+        .map(it => ({
+          id: String(it.id || ''),
+          name: String(it.name || it.title || ''),
+          sceneType: String(it.sceneType || it.category || ''),
+          summary: String(it.summary || it.description || it.motionSummary || '').slice(0, 180),
+          uses: Array.isArray(it.uses) ? it.uses : [],
+          source: String(it.source || ''),
+        }));
+    } catch {
+      fredTalkCatalogCache = [];
+    }
+  }
+  const all = Array.isArray(fredTalkCatalogCache) ? fredTalkCatalogCache : [];
+  const terms = String(query || '').trim().toLowerCase().split(/[\s,，、/+]+/).filter(Boolean);
+  const useFilter = String(use || '').trim().toLowerCase();
+  const scored = all.map(item => {
+    const hay = `${item.id} ${item.name} ${item.sceneType} ${item.summary} ${item.uses.join(' ')}`.toLowerCase();
+    let score = 0;
+    for (const t of terms) {
+      if (hay.includes(t)) score += 3;
+    }
+    if (useFilter && hay.includes(useFilter)) score += 4;
+    if (!terms.length && !useFilter) score = 1;
+    return { item, score };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+  return {
+    catalogAvailable: Boolean(catalogPath),
+    catalogPath: catalogPath || null,
+    totalComponents: all.length,
+    matches: scored.slice(0, Math.max(1, Math.min(12, Number(limit) || 6))).map(x => x.item),
+    instantRemotionPresets: FREDTALK_BUILTIN_PRESETS,
+    designRules: {
+      canvas: '#ffffff',
+      darkSurface: '#19191c',
+      purpleLight: '#8554E8',
+      purpleDark: '#D6BEFF',
+      cardRadius: 24,
+      cardShadow: '0 16px 25px 0 rgba(0,0,0,0.1333)',
+      noStrokeBorders: true,
+      motionCurve: 'settle() bezier(.22,1,.36,1) — 无抖动过冲回弹',
+    },
+  };
 }
 
 async function ensureRemotionBundle() {
@@ -188,41 +283,60 @@ export async function renderRemotionCard({ spec = {}, outPath, animated = true }
   const { api, serveUrl } = await ensureRemotionBundle();
   const { W, H } = normalizeRemotionDimensions(spec.width, spec.height);
   const template = String(spec.template || 'hero-stat');
-  const isTransparent = Boolean(spec.transparentBackground) || template === 'hook-pill' || template === 'key-point';
+  const isFredTalk = FREDTALK_TEMPLATES.has(template);
+  const isTransparent = Boolean(spec.transparentBackground)
+    || template === 'hook-pill'
+    || template === 'key-point'
+    || template === 'ft-capsule-overlay'
+    || template === 'ft-108-callout';
   const fps = 30;
   const dur = Math.max(1.0, Math.min(12, Number(spec.duration) || 3.5));
   const durationInFrames = Math.max(15, Math.round(dur * fps));
 
-  const inputProps = {
-    template,
-    title: spec.title || '核心结论',
-    subtitle: spec.subtitle || '',
-    badge: spec.badge || '要点拆解',
-    tag: spec.tag || (template === 'hook-pill' ? 'LIVE' : '01'),
-    accent: spec.accent || '#d4f075',
-    theme: spec.theme === 'paper' ? 'paper' : 'dark',
-    transparentBackground: isTransparent,
-    cta: spec.cta,
-    footer: spec.footer,
-    items: Array.isArray(spec.items) ? spec.items : undefined,
-    leftTitle: spec.leftTitle,
-    rightTitle: spec.rightTitle,
-    leftValue: spec.leftValue,
-    rightValue: spec.rightValue,
-    leftItems: Array.isArray(spec.leftItems) ? spec.leftItems : undefined,
-    rightItems: Array.isArray(spec.rightItems) ? spec.rightItems : undefined,
-    statValue: spec.statValue,
-    statLabel: spec.statLabel,
-    note: spec.note,
-    width: W,
-    height: H,
-    fps,
-    durationInFrames,
-  };
+  const compositionId = isFredTalk ? 'HeliuFredTalk' : 'HeliuMotionCard';
+  const inputProps = isFredTalk
+    ? {
+        template,
+        title: spec.title || '核心结论',
+        subtitle: spec.subtitle || '',
+        highlight: spec.highlight || spec.tag || spec.badge || '',
+        items: Array.isArray(spec.items) ? spec.items : undefined,
+        transparent: isTransparent,
+        width: W,
+        height: H,
+        fps,
+        durationInFrames,
+      }
+    : {
+        template,
+        title: spec.title || '核心结论',
+        subtitle: spec.subtitle || '',
+        badge: spec.badge || '要点拆解',
+        tag: spec.tag || (template === 'hook-pill' ? 'LIVE' : '01'),
+        accent: spec.accent || '#d4f075',
+        theme: spec.theme === 'paper' ? 'paper' : 'dark',
+        transparentBackground: isTransparent,
+        cta: spec.cta,
+        footer: spec.footer,
+        items: Array.isArray(spec.items) ? spec.items : undefined,
+        leftTitle: spec.leftTitle,
+        rightTitle: spec.rightTitle,
+        leftValue: spec.leftValue,
+        rightValue: spec.rightValue,
+        leftItems: Array.isArray(spec.leftItems) ? spec.leftItems : undefined,
+        rightItems: Array.isArray(spec.rightItems) ? spec.rightItems : undefined,
+        statValue: spec.statValue,
+        statLabel: spec.statLabel,
+        note: spec.note,
+        width: W,
+        height: H,
+        fps,
+        durationInFrames,
+      };
 
   const composition = await api.selectComposition({
     serveUrl,
-    id: 'HeliuMotionCard',
+    id: compositionId,
     inputProps,
     ...(api.browserExecutable ? { browserExecutable: api.browserExecutable } : {}),
   });

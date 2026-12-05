@@ -10,7 +10,9 @@ import {
   exportRemotionProject,
   normalizeRemotionDimensions,
   renderRemotionCard,
+  searchFredTalkCatalog,
 } from '../remotion-engine.mjs';
+import { auditTimelineAesthetics } from '../aesthetic-brain.mjs';
 import { detectProVideoTools } from '../pro-tool-bridge.mjs';
 
 const exec = promisify(execFile);
@@ -80,7 +82,66 @@ test('Remotion renders true VP9 alpha .webm overlay and exports standalone edita
     const tlCode = await fs.readFile(path.join(exportDir, 'src', 'HeliuTimeline.tsx'), 'utf8');
     assert.match(tlCode, /OffthreadVideo/);
     assert.match(tlCode, /HeliuEvaRenoiseOverlay/);
+
+    // Verify FredTalk 2.5 native Remotion templates (OP05 flip MP4 + transparent capsule VP9 alpha .webm)
+    const ftCatalog = await searchFredTalkCatalog({ query: '对比 结论', limit: 4 });
+    assert.equal(ftCatalog.instantRemotionPresets.length, 8);
+    assert.equal(ftCatalog.designRules.purpleLight, '#8554E8');
+
+    const ftFlipPath = path.join(tmpDir, 'ft_op05.mp4');
+    const ftFlip = await renderRemotionCard({
+      spec: {
+        template: 'ft-op05-flip',
+        title: '合流工作台一键成片',
+        subtitle: 'Remotion 4 × FredTalk 2.5',
+        highlight: '一键成片',
+        items: ['素材太乱、反复返工', '自动排序 + FredTalk 精剪直出'],
+        width: 1920,
+        height: 1080,
+        duration: 2.2,
+      },
+      outPath: ftFlipPath,
+      animated: true,
+    });
+    assert.equal(ftFlip.engine, 'remotion');
+    assert.equal(ftFlip.hasAlpha, false);
+    const ftFlipStat = await fs.stat(ftFlip.actualOutPath);
+    assert.ok(ftFlipStat.size > 40_000);
+
+    const ftCapPath = path.join(tmpDir, 'ft_cap.webm');
+    const ftCap = await renderRemotionCard({
+      spec: {
+        template: 'ft-capsule-overlay',
+        title: 'FredTalk 2.5 原生接入',
+        highlight: 'FredTalk 2.5',
+        width: 1920,
+        height: 1080,
+        duration: 1.5,
+      },
+      outPath: ftCapPath,
+      animated: true,
+    });
+    assert.equal(ftCap.hasAlpha, true);
+    assert.ok(ftCap.actualOutPath.endsWith('.webm'));
+    const ftCapStat = await fs.stat(ftCap.actualOutPath);
+    assert.ok(ftCapStat.size > 10_000);
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
   }
+});
+
+test('auditTimelineAesthetics allows V2 video-pip overlays without false main-track collision', async () => {
+  const res = await auditTimelineAesthetics({
+    duration: 20,
+    voiceEnhance: 'natural',
+    tasteBrief: { genre: 'talking-head-editorial', musicPolicy: 'none', sfxRestraint: 'minimal-warm' },
+    clips: [
+      { id: 'v1', kind: 'video', trackId: 'video-main', start: 0, duration: 10, src: 'assets/library/a.mp4' },
+      { id: 'v2', kind: 'video', trackId: 'video-main', start: 10, duration: 10, src: 'assets/library/b.mp4' },
+      { id: 'pip1', kind: 'video', trackId: 'video-pip', start: 0.5, duration: 3.5, src: 'assets/library/ft_cap.webm' },
+      { id: 'pip2', kind: 'video', trackId: 'video-pip', start: 11, duration: 3.5, src: 'assets/library/ft_op05.mp4' },
+    ],
+  });
+  assert.equal(res.pass, true, `Expected audit pass, got blockers: ${JSON.stringify(res.blockers)}`);
+  assert.equal(res.blockers.length, 0);
 });

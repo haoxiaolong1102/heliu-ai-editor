@@ -1,35 +1,38 @@
 ---
 name: fredtalk-style
-displayName: FredTalk 达人风格
-description: 包装自本机 FredTalk 2.5 视频视觉体系的知识口播与软件讲解动效风格：纯净白底 (#ffffff)、深墨黑胶囊 (#19191c) 与高光紫 (#8554E8 / #D6BEFF)、无描边软投影、3D 翻面揭示 (OP05)、主画面侧移清单 (109-02)、三卡归入 Logo 展开 (102-03)、旧窗留位新窗接管 (HD02)、两组任务收束结论 (EX08) 与三行箭头逐行聚焦 (109-05)。
+displayName: FredTalk 2.5 达人风格
+description: 已完整接入本机 FredTalk 2.5（fred-remotion-output）与 Remotion 4 渲染引擎的知识口播/产品讲解全片制作风格：纯净白底 (#ffffff)、深墨黑胶囊 (#19191c) 与高光紫 (#8554E8 / #D6BEFF)、无描边软投影、settle() 平滑无抖动落定，内置 432 条组件库检索与 8 套原生 Remotion 4 FredTalk 场景模板（ft-op05-flip / ft-109-02-split / ft-102-03-gather / ft-hd02-handoff / ft-ex08-conclusion / ft-109-05-focus / ft-capsule-overlay / ft-108-callout）。
 metadata:
-  author: FredTalk 2.5 (adapted for HeliuStudio)
-  version: 1.0.0
+  author: FredTalk 2.5 (native Remotion 4 in HeliuStudio)
+  version: 2.5.0
   category: creator-style
-  tags: [fredtalk, knowledge, talking-head, motion-graphics, clean-ui]
+  tags: [fredtalk, remotion, knowledge, talking-head, motion-graphics, clean-ui]
 ---
 
-# FredTalk 达人风格（合流达人 Bot 专属规范）
+# FredTalk 2.5（合流剪辑工作台 · 原生 Remotion 4 完整版）
 
-当用户启用 **FredTalk 达人 Bot**（单独使用或作为多 Bot 接力流水线的视觉包装棒）时，按以下极简高质感知识口播语言编排画面与动效：
+本工作台已内置完整的 **`fred-remotion-output`（FredTalk 2.5）** 技能包、**`body-text-motion-effects`** 动效库以及 **Remotion 4 原生渲染引擎**。当用户点名使用 **FredTalk** 制作完整视频时，严格按以下步骤执行：
 
-## 1. 视觉与表面规范
-- **主舞台**：纯净白底 `#ffffff`（仅在高速转场或深色 Mac 窗口内部使用深墨 `#19191c` / `#212123`）。
-- **核心承载面**：
-  - 白色浮起卡片：圆角 `24px`，柔和投影 `0 16px 25px rgba(0,0,0,0.13)`，**禁止紫色或黑色描边框**。
-  - 深墨黑胶囊：`#19191c` 背景、白色粗体字、右下柔投影 `30px 22px 25px #0005`。
-  - 唯一点缀色：浅底用 `#8554E8`（高光紫），深底/黑胶囊内用 `#D6BEFF`。
-- **真实界面强调**：展示软件录屏或截图时，用**压暗蒙版聚焦（Spotlight，0.6 压暗圆角抠洞）+ 柔和镜头推近**，禁用刺眼红框/紫框或白色模糊蒙版。
+## 1. 先整理粗剪，再进 FredTalk 视觉编排
+1. 看片、转写、自动重排有效镜头顺序（剔除 NG / 晃动 / 超过 0.55s 死气口与重说），先落盘干净连贯的 V1 口播主轨。
+2. 调用 **`edit_search_fredtalk_catalog`** 检索 FredTalk 2.5 组件库（432 条组件 + 8 套即渲 Remotion 模板），根据口播每段语义选出最匹配的视觉动作。
+3. 需要参考更细设计规则时，可用 `read` 直接查阅已安装的 `fred-remotion-output/SKILL.md` 与 `fred-remotion-output/DESIGN.md`。
 
-## 2. 六大经典叙事动效结构
-按口播段落语义自动选型，每段只承载一个清晰动作：
-1. **痛点开场 → 结果揭示（OP05）**：先呈现问题白卡 + 痛点黑胶囊，再沿 Y 轴 3D 翻面直接亮出真实界面答案。
-2. **主画面侧移 + 右侧逐项清单（109-02）**：真实录屏先居中展示关键操作，随后平滑侧移到左侧，右侧逐条显现并高亮 3–4 条要点。
-3. **多卡归入 Logo → 展开全貌（102-03）**：3 张分散工具/素材卡缩小聚拢进中心 Logo，Logo 放大展开为完整主界面。
-4. **旧窗留位 → 新窗接管（HD02）**：原界面缩小保留在左侧交代出处，新界面从右侧滑入接管主视角。
-5. **两组任务展开 → 收束合一大结论（EX08）**：上下/左右拆解要素后，收拢合成为一块高冲击力深色大结论卡。
-6. **三行重点 + 左向紫色箭头逐行聚焦（109-05）**：片尾总结或预告用三行清晰重点卡，右侧紫色左向箭头随口播逐行切换聚焦。
+## 2. 强制视觉与动效铁律（DESIGN.md 第 2 节）
+- **画布底**：纯净白 `#ffffff`（仅黑胶囊、MacWindow `#212123` 与 EX08 大结论卡用深墨 `#19191c`）。
+- **白色浮卡**：圆角 `24px`，柔投影 `0 16px 25px rgba(0,0,0,0.1333)`，**禁止紫色或黑色描边框**。
+- **深墨黑胶囊**：`#19191c` 底、白粗字、右下投影 `30px 22px 25px #0005`。
+- **高光紫**：浅底 `#8554E8`、深底 `#D6BEFF`，每句只点亮 1 个核心关键词。
+- **无抖动落定**：使用 `settle()` 平滑 ease-out 曲线，禁用花哨过冲抖动；严禁 PPT 页眉/页码/装饰编号/二维码。
 
-## 3. 接力流水线交接要求
-- 接棒前：先读取上一棒（如「净口 Bot」或「高光 Bot」）留下的干净时间线切点与逐字稿，严格踩在语义转折点上挂载动效。
-- 交棒后：保留所有字幕安全区（底部预留 `130px` 不被卡片遮挡），将已添加的动效段位清单写进交接摘要交给下一棒（如「字幕 Bot」或「配乐 Bot」）。
+## 3. 原生 Remotion 4 FredTalk 场景一键渲染（`edit_render_motion_card`）
+直接调用 `edit_render_motion_card(animated: true)` 并选用对应 `ft-*` 模板，自动按当前工程画幅（16:9 或 9:16）渲染并入池，随后落轨到 V2（`track: 1`）：
+- `ft-capsule-overlay`：**透明叠层**黑胶囊（`#19191c` + `#D6BEFF`），叠在口播顶部安全区绝不黑屏、不挡脸。
+- `ft-108-callout`：**透明叠层**白底无描边浮卡角标/要点说明。
+- `ft-op05-flip`（OP05）：痛点白卡 → 3D Y 轴翻面揭示高光结果卡（全屏）。
+- `ft-109-02-split`（109-02）：暗色 Mac 窗口侧移 + 右侧逐条紫高光要点清单（全屏）。
+- `ft-102-03-gather`（102-03）：三张分散能力/素材卡归入中心 → 展开统一结论（全屏）。
+- `ft-hd02-handoff`（HD02）：旧卡缩小留位左侧交代上下文 → 新窗口滑入接管主焦点（全屏）。
+- `ft-ex08-conclusion`（EX08）：双组要点展开 → 收束合一大黑卡结论（全屏）。
+- `ft-109-05-focus`（109-05）：三行白卡 + 右侧紫色左向箭头随节奏逐行聚焦（全屏片尾/总结）。
+- 若需场景级深度定制，还可调用 `edit_run_code_motion(mode="remotion-tsx", code=...)` 编写自定义 FredTalk React TSX 组件直接由 Remotion 4 渲染！

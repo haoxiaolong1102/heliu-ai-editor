@@ -2,6 +2,14 @@ import React from 'react';
 import { Composition } from 'remotion';
 import { HeliuMotionCard, type MotionCardProps } from './compositions/MotionCard';
 import { HeliuEvaRenoiseOverlay, type OverlayMotionProps } from './compositions/EvaRenoiseOverlay';
+import { FredTalkScene, type FredTalkSceneProps } from './compositions/FredTalkScene';
+
+interface FredTalkRootProps extends FredTalkSceneProps {
+  width?: number;
+  height?: number;
+  fps?: number;
+  durationInFrames?: number;
+}
 
 const defaultCardProps: MotionCardProps = {
   template: 'feature-list',
@@ -60,6 +68,32 @@ export const HeliuRemotionRoot: React.FC = () => {
           height: Math.max(480, Math.min(1920, Math.round((Number(props.height) || 1920) / 2) * 2)),
           fps: Math.max(15, Math.min(60, Math.round(Number(props.fps) || 30))),
           durationInFrames: Math.max(15, Math.min(900, Math.round(Number(props.durationInFrames) || 78))),
+        })}
+      />
+      <Composition
+        id="HeliuFredTalk"
+        component={FredTalkScene}
+        durationInFrames={120}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          template: 'ft-op05-flip',
+          title: '合流剪辑工作台',
+          subtitle: 'Remotion 4 × FredTalk 2.5',
+          highlight: 'FredTalk',
+          items: ['传统流程太碎、返工多', '一句话自动排序 + Remotion 精剪直出'],
+          transparent: false,
+          width: 1920,
+          height: 1080,
+          fps: 30,
+          durationInFrames: 120,
+        } as FredTalkRootProps}
+        calculateMetadata={({ props }) => ({
+          width: Math.max(480, Math.min(1920, Math.round((Number((props as FredTalkRootProps).width) || 1920) / 2) * 2)),
+          height: Math.max(480, Math.min(1920, Math.round((Number((props as FredTalkRootProps).height) || 1080) / 2) * 2)),
+          fps: Math.max(15, Math.min(60, Math.round(Number((props as FredTalkRootProps).fps) || 30))),
+          durationInFrames: Math.max(15, Math.min(900, Math.round(Number((props as FredTalkRootProps).durationInFrames) || 120))),
         })}
       />
     </>

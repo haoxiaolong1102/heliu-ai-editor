@@ -15,10 +15,24 @@ const BUNDLED_RENOISE_SKILLS = [
     root: path.join(path.dirname(fileURLToPath(import.meta.url)), 'skills', 'editorial-director'),
   },
   {
+    name: 'fred-remotion-output',
+    displayName: 'FredTalk 2.5 · Remotion 完整视频制作',
+    description: 'FredTalk 2.5 完整 Remotion 视频制作技能包：内置 DESIGN.md 固定视觉规则（#ffffff 纯白画布、#19191c 深墨黑胶囊、#8554E8/#D6BEFF 高光紫、无描边软投影、settle 平滑无抖动落定）、432 条组件库检索（edit_search_fredtalk_catalog）与 8 套原生 Remotion 4 场景模板（OP05/109-02/102-03/HD02/EX08/109-05/黑胶囊/白浮卡）。',
+    version: '2.5.0',
+    root: path.join(path.dirname(fileURLToPath(import.meta.url)), 'skills', 'fred-remotion-output'),
+  },
+  {
+    name: 'body-text-motion-effects',
+    displayName: 'FredTalk 正文文字动效库',
+    description: 'FredTalk 正文文字滚动、刷出、逐字输出、淡入淡出、换词与数值变化 Remotion 动效参考库。',
+    version: '2.5.0',
+    root: path.join(path.dirname(fileURLToPath(import.meta.url)), 'skills', 'body-text-motion-effects'),
+  },
+  {
     name: 'fredtalk-style',
     displayName: 'FredTalk 达人风格',
     description: 'FredTalk 2.5 知识口播极简视觉体系：白底黑胶囊高光紫、3D 翻面揭示 (OP05)、主画面侧移清单 (109-02)、三卡归入 Logo (102-03)、旧窗留位新窗接管 (HD02)、收束大结论 (EX08) 与三行聚焦箭头 (109-05)。',
-    version: '1.0.0',
+    version: '2.5.0',
     root: path.join(path.dirname(fileURLToPath(import.meta.url)), 'skills', 'fredtalk-style'),
   },
   {

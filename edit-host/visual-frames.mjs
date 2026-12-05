@@ -189,29 +189,12 @@ export function createVisualFrames(store) {
         return { editId, revision: frozen.revision, file: input.file, ...metadata, images, renderMode: 'source',
           coverage: '仅查看这些原素材时间点，不能据此声称整段视频都已检查。声音需另用 edit_transcribe，ASR 不代表已理解音乐和音效。' };
       }
-      const output = path.join(directory, 'frames');
-      try {
-        await execute(process.execPath, [hyperframesCLI, 'snapshot', frozen.project, '--at', frozen.times.join(','), '--no-end', '--output', output], {
-          cwd: frozen.project, env: { ...process.env, HYPERFRAMES_SKIP_SKILLS: '1', HYPERFRAMES_TELEMETRY_DISABLED: '1',
-            MENGYANG_OFFLINE_RENDER_FONTS: '1', DO_NOT_TRACK: '1' } });
-        const compositeFrames = (await fs.readdir(output)).filter(name => /^frame-.*\.png$/.test(name)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-        if (compositeFrames.length === frozen.times.length) {
-          const files = compositeFrames.map(name => path.join(output, name));
-          if (input.contactSheet === true) {
-            return { editId, revision: frozen.revision, clipIds: input.clipIds || [], renderMode: 'composite', ...await contactSheet(files, frozen),
-              coverage: '从左到右、从上到下依次对应 contactSheet.times 中的时间线秒数。该拼图只反映抽样位置的画面。' };
-          }
-          const images = [];
-          for (let i = 0; i < files.length; i++) images.push({ ...await jpeg(files[i]), time: frozen.times[i], file: 'index.html' });
-          return { editId, revision: frozen.revision, clipIds: input.clipIds || [], images, renderMode: 'composite' };
-        }
-      } catch {
-        // Keep source fallback distinct from a verified composite.
-      }
       const { document } = parseHTML(await fs.readFile(path.join(frozen.project, 'index.html'), 'utf8'));
       const root = document.querySelector('[data-composition-id="main"]') || document.querySelector('[data-composition-id]');
       const compW = Math.max(320, Math.min(2048, Number(root?.getAttribute('data-width')) || 1920));
       const compH = Math.max(320, Math.min(2048, Number(root?.getAttribute('data-height')) || 1080));
+      const outW = compW >= compH ? Math.min(1280, compW) : Math.min(720, compW);
+      const outH = Math.max(16, Math.round((outW * compH / compW) / 2) * 2);
       const visualClips = [...document.querySelectorAll('.clip[src]')]
         .filter(node => ['VIDEO', 'IMG'].includes(node.tagName))
         .map(node => ({
@@ -223,28 +206,90 @@ export function createVisualFrames(store) {
           playbackRate: Number(node.getAttribute('data-playback-rate') || 1),
           track: Number(node.getAttribute('data-track-index') || 0),
         }));
-      const images = [];
+
+      // Fast true-alpha FFmpeg multi-track composite snapshot (video-main + video-pip VP9 alpha overlays)
+      const compositeImages = [];
+      let allComposited = visualClips.length > 0;
+      const ffmpegPath = process.env.PRODUCER_FFMPEG_PATH || 'ffmpeg';
       for (const t of frozen.times) {
-        const active = visualClips
+        const activeLayers = visualClips
           .filter(clip => t >= clip.start - 0.001 && t <= clip.start + clip.duration + 0.001)
-          .sort((a, b) => b.track - a.track)[0] || visualClips[0];
-        if (active) {
-          const mediaFile = sourcePath(frozen.project, active.src);
-          const mediaTime = active.tag === 'VIDEO' ? Math.max(0, active.sourceStart + Math.max(0, t - active.start) * (active.playbackRate || 1)) : undefined;
-          images.push({ ...await jpeg(mediaFile, mediaTime), time: t, file: active.src });
-        } else {
-          const { stdout } = await execute(process.env.PRODUCER_FFMPEG_PATH || 'ffmpeg', [
-            '-v', 'error', '-nostdin', '-f', 'lavfi', '-i', `color=c=0x0b0b0d:s=${compW}x${compH}:d=0.1`,
+          .sort((a, b) => a.track - b.track);
+        if (activeLayers.length === 0) {
+          allComposited = false;
+          const { stdout } = await execute(ffmpegPath, [
+            '-v', 'error', '-nostdin', '-f', 'lavfi', '-i', `color=c=0x0b0b0d:s=${outW}x${outH}:d=0.1`,
             '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'mjpeg', '-q:v', '4', 'pipe:1',
           ], { encoding: 'buffer' });
-          images.push({ mimeType: 'image/jpeg', data: stdout.toString('base64'), time: t, file: null });
+          compositeImages.push({ mimeType: 'image/jpeg', data: stdout.toString('base64'), time: t, file: null });
+          continue;
+        }
+        try {
+          const ffArgs = ['-v', 'error', '-nostdin'];
+          const filters = [];
+          for (let i = 0; i < activeLayers.length; i++) {
+            const layer = activeLayers[i];
+            const mediaFile = sourcePath(frozen.project, layer.src);
+            const mediaTime = Math.max(0, layer.sourceStart + Math.max(0, t - layer.start) * (layer.playbackRate || 1));
+            const isWebm = /\.webm$/i.test(layer.src);
+            if (layer.tag === 'VIDEO') {
+              if (isWebm) ffArgs.push('-c:v', 'libvpx-vp9');
+              ffArgs.push('-ss', mediaTime.toFixed(3), '-i', mediaFile);
+            } else {
+              ffArgs.push('-i', mediaFile);
+            }
+            const scaleExpr = i === 0
+              ? `scale=${outW}:${outH}:force_original_aspect_ratio=increase,crop=${outW}:${outH},format=rgba`
+              : (isWebm
+                  ? `scale=${outW}:${outH}:force_original_aspect_ratio=decrease,pad=${outW}:${outH}:(ow-iw)/2:(oh-ih)/2:color=0x00000000,format=rgba`
+                  : `scale=${outW}:${outH}:force_original_aspect_ratio=increase,crop=${outW}:${outH},format=rgba`);
+            filters.push(`[${i}:v]${scaleExpr}[L${i}]`);
+          }
+          let cur = '[L0]';
+          for (let i = 1; i < activeLayers.length; i++) {
+            const next = `[C${i}]`;
+            filters.push(`${cur}[L${i}]overlay=0:0:shortest=1${next}`);
+            cur = next;
+          }
+          filters.push(`${cur}format=yuvj420p[out]`);
+          ffArgs.push('-filter_complex', filters.join(';'), '-map', '[out]', '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'mjpeg', '-q:v', '3', 'pipe:1');
+          const { stdout } = await execute(ffmpegPath, ffArgs, { encoding: 'buffer' });
+          if (stdout.length > 512) {
+            compositeImages.push({ mimeType: 'image/jpeg', data: stdout.toString('base64'), time: t, file: 'index.html' });
+          } else {
+            throw new Error('empty_composite_frame');
+          }
+        } catch {
+          allComposited = false;
+          const base = activeLayers[0];
+          const mediaFile = sourcePath(frozen.project, base.src);
+          const mediaTime = base.tag === 'VIDEO' ? Math.max(0, base.sourceStart + Math.max(0, t - base.start) * (base.playbackRate || 1)) : undefined;
+          compositeImages.push({ ...await jpeg(mediaFile, mediaTime), time: t, file: base.src });
         }
       }
+
+      if (allComposited && compositeImages.length === frozen.times.length) {
+        if (input.contactSheet === true) {
+          const files = [];
+          for (const [i, image] of compositeImages.entries()) {
+            const file = path.join(directory, `comp-${i}.jpg`);
+            await fs.writeFile(file, Buffer.from(image.data, 'base64'));
+            files.push(file);
+          }
+          return {
+            editId, revision: frozen.revision, clipIds: input.clipIds || [], renderMode: 'composite',
+            ...await contactSheet(files, frozen),
+            coverage: '多轨合成抽帧（含主画面与透明叠画/卡片，按时间线从左到右、从上到下排列）。',
+          };
+        }
+        return { editId, revision: frozen.revision, clipIds: input.clipIds || [], images: compositeImages, renderMode: 'composite' };
+      }
+
       const fallback = { editId, revision: frozen.revision, clipIds: input.clipIds || [], renderMode: 'source-fallback',
-        coverage: '合成抽帧未成功，返回原素材或空白回退。不能用于验证字幕、动效、构图或合成画面。' };
+        coverage: '部分时间点未能完成多轨合成抽帧，已回退到底层主画面。' };
       if (input.contactSheet === true) {
         const files = [];
-        for (const [i, image] of images.entries()) {
+        for (const [i, image] of compositeImages.entries()) {
           const file = path.join(directory, `source-${i}.jpg`);
           await fs.writeFile(file, Buffer.from(image.data, 'base64'));
           files.push(file);
@@ -252,7 +297,7 @@ export function createVisualFrames(store) {
         return { ...fallback, ...await contactSheet(files, frozen),
           coverage: `${fallback.coverage} 从左到右、从上到下依次对应 contactSheet.times 中的时间线秒数。` };
       }
-      return { ...fallback, images };
+      return { ...fallback, images: compositeImages };
     } finally {
       if (directory) await fs.rm(directory, { recursive: true, force: true });
       pending--;

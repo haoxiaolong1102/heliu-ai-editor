@@ -46,6 +46,8 @@ import {
   exportRemotionProject as buildRemotionProjectExport,
   renderRemotionCard,
   renderRemotionOverlay,
+  searchFredTalkCatalog,
+  warmRemotionBundle,
 } from './remotion-engine.mjs';
 import {
   downloadWechatChannelVideo,
@@ -703,9 +705,13 @@ export function createHeliuNativeEngine(store) {
   const peaksInFlight = new Map();
   const seamlessBuilds = new Map(); // `${editId}:${key}` -> Promise
   const seamlessFailed = new Map(); // `${editId}:${key}` -> timestamp
+  const webmAlphaInFlight = new Map(); // cachePath -> Promise
   let sfxCatalogCache = null;
   let mediaServer = null;
   let mediaOrigin = '';
+
+  // Pre-warm Remotion 4 webpack bundle asynchronously at boot so first motion card renders in ~8s instead of 45s!
+  warmRemotionBundle();
 
   function previewCacheDir(editId) {
     return path.join(store.editDir(editId), 'preview-cache');
@@ -715,15 +721,18 @@ export function createHeliuNativeEngine(store) {
     const v1 = (doc.clips || [])
       .filter(c => (c.kind === 'video' || c.kind === 'image') && c.trackId === 'video-main' && c.src)
       .sort((a, b) => a.start - b.start);
+    const v2 = (doc.clips || [])
+      .filter(c => (c.kind === 'video' || c.kind === 'image') && (c.trackId === 'video-pip' || Number(c.trackIndex || 0) > 0) && c.src)
+      .sort((a, b) => a.start - b.start);
     const voiceMode = normalizeVoiceEnhanceMode(doc.voiceEnhance || doc.tasteBrief?.voiceEnhance, 'natural');
-    if (v1.length === 0) return { eligible: false, key: '', voiceMode, v1 };
-    // Activate Seamless Hardware Stream whenever there are 2+ cuts OR voice polish is enabled on a video!
+    if (v1.length === 0) return { eligible: false, key: '', voiceMode, v1, v2 };
+    // Activate Seamless Hardware Stream whenever there are 2+ cuts, ANY video-pip overlays (eliminating WKWebView VP9 alpha black screens!), OR voice polish is enabled!
     const hasVideo = v1.some(c => c.kind === 'video');
-    if (!hasVideo) return { eligible: false, key: '', voiceMode, v1 };
-    if (v1.length < 2 && voiceMode === 'off') return { eligible: false, key: '', voiceMode, v1 };
+    if (!hasVideo) return { eligible: false, key: '', voiceMode, v1, v2 };
+    if (v1.length < 2 && v2.length === 0 && voiceMode === 'off') return { eligible: false, key: '', voiceMode, v1, v2 };
 
     const sig = {
-      v: 2,
+      v: 3,
       w: Math.max(16, Math.round(Number(doc.width) || 1080)),
       h: Math.max(16, Math.round(Number(doc.height) || 1920)),
       fps: Math.max(15, Math.min(60, Math.round(Number(doc.fps) || 30))),
@@ -740,9 +749,18 @@ export function createHeliuNativeEngine(store) {
         round3(c.volume ?? 1),
         c.hasAudio === false ? 0 : 1,
       ]),
+      overlays: v2.map(c => [
+        c.kind,
+        c.src,
+        round3(c.start),
+        round3(c.duration),
+        round3(c.sourceStart || 0),
+        c.fit || 'contain',
+        round3(c.transform?.opacity ?? 1),
+      ]),
     };
     const key = crypto.createHash('sha1').update(JSON.stringify(sig)).digest('hex').slice(0, 20);
-    return { eligible: true, key, voiceMode, v1, sig };
+    return { eligible: true, key, voiceMode, v1, v2, sig };
   }
 
   async function buildSeamlessPreviewStream(editId, doc, spec) {
@@ -892,18 +910,70 @@ export function createHeliuNativeEngine(store) {
       const rawMkv = path.join(tmpDir, 'joined.mkv');
       await runFf(['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', concatTxt, '-c', 'copy', rawMkv]);
 
-      // Apply LIVE Voice Enhance DSP (including studio-close far-mic de-reverb!) + -16 LUFS loudnorm, copy video stream!
+      // Apply LIVE Voice Enhance DSP + composite V2 video-pip overlays (true VP9 alpha!) for 100% WYSIWYG zero-black-screen preview!
       const voiceDsp = buildVoicePolishFilter(spec.voiceMode);
       const audioChain = `aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo${voiceDsp},loudnorm=I=-16:TP=-1.5:LRA=9`;
       const tmpOut = path.join(cacheDir, `${spec.key}.${crypto.randomBytes(4).toString('hex')}.tmp.mp4`);
-      await runFf([
-        '-y', '-v', 'error', '-i', rawMkv,
-        '-c:v', 'copy',
-        '-af', audioChain,
-        '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2',
-        '-movflags', '+faststart',
-        tmpOut,
-      ], 180_000);
+
+      const activeV2 = [];
+      for (const ov of (spec.v2 || [])) {
+        try {
+          const absOv = sourcePath(workDir, ov.src);
+          const stOv = await fs.stat(absOv).catch(() => null);
+          if (stOv?.isFile() && stOv.size > 0) activeV2.push({ clip: ov, absPath: absOv });
+        } catch { /* skip missing overlay */ }
+      }
+
+      if (activeV2.length > 0) {
+        const compArgs = ['-y', '-v', 'error', '-i', rawMkv];
+        const filterParts = [];
+        let curLabel = '[0:v]';
+        let inIdx = 1;
+        for (const item of activeV2) {
+          const { clip, absPath } = item;
+          const ovStart = Math.max(0, Number(clip.start || 0));
+          const ovEnd = ovStart + Math.max(0.1, Number(clip.duration || 2));
+          if (clip.kind === 'image') {
+            compArgs.push('-loop', '1', '-t', Math.max(0.1, Number(clip.duration || 2)).toFixed(4), '-i', absPath);
+          } else {
+            if (/\.webm$/i.test(absPath)) compArgs.push('-c:v', 'libvpx-vp9');
+            const ss = Math.max(0, Number(clip.sourceStart || 0));
+            if (ss > 0.01) compArgs.push('-ss', ss.toFixed(4));
+            compArgs.push('-i', absPath);
+          }
+          const prepLabel = `[ovp${inIdx}]`;
+          const outLabel = `[ovc${inIdx}]`;
+          const isWebm = /\.webm$/i.test(absPath);
+          const fitScale = (clip.fit === 'cover' && !isWebm)
+            ? `scale=${outW}:${outH}:force_original_aspect_ratio=increase,crop=${outW}:${outH}`
+            : `scale=${outW}:${outH}:force_original_aspect_ratio=decrease,pad=${outW}:${outH}:(ow-iw)/2:(oh-ih)/2:color=0x00000000`;
+          filterParts.push(`[${inIdx}:v]${fitScale},format=rgba,setpts=PTS-STARTPTS+${ovStart.toFixed(4)}/TB${prepLabel}`);
+          filterParts.push(`${curLabel}${prepLabel}overlay=0:0:enable='between(t,${ovStart.toFixed(4)},${ovEnd.toFixed(4)})':eof_action=pass${outLabel}`);
+          curLabel = outLabel;
+          inIdx++;
+        }
+        filterParts.push(`${curLabel}format=yuv420p[vout]`);
+        compArgs.push(
+          '-filter_complex', filterParts.join(';'),
+          '-map', '[vout]',
+          '-map', '0:a:0',
+          ...vCodecArgs,
+          '-af', audioChain,
+          '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2',
+          '-movflags', '+faststart',
+          tmpOut,
+        );
+        await runFf(compArgs, 180_000);
+      } else {
+        await runFf([
+          '-y', '-v', 'error', '-i', rawMkv,
+          '-c:v', 'copy',
+          '-af', audioChain,
+          '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2',
+          '-movflags', '+faststart',
+          tmpOut,
+        ], 180_000);
+      }
       await fs.rename(tmpOut, outFile);
 
       // Prune older preview cache files (keep newest 2 per edit project)
@@ -930,18 +1000,19 @@ export function createHeliuNativeEngine(store) {
 
   async function resolveOrQueueSeamlessPreview(editId, doc) {
     const spec = computeSeamlessPreviewSpec(doc);
+    const includesPip = Boolean(spec.v2 && spec.v2.length > 0);
     if (!spec.eligible) {
-      return { status: 'none', key: '', voiceMode: spec.voiceMode };
+      return { status: 'none', key: '', voiceMode: spec.voiceMode, includesPip: false };
     }
     const outFile = path.join(previewCacheDir(editId), `${spec.key}.mp4`);
     const st = await fs.stat(outFile).catch(() => null);
     if (st?.isFile() && st.size > 16_384) {
-      return { status: 'ready', key: spec.key, voiceMode: spec.voiceMode };
+      return { status: 'ready', key: spec.key, voiceMode: spec.voiceMode, includesPip };
     }
     const buildId = `${editId}:${spec.key}`;
     const lastFail = seamlessFailed.get(buildId);
     if (lastFail && Date.now() - lastFail < 25_000) {
-      return { status: 'none', key: '', voiceMode: spec.voiceMode };
+      return { status: 'none', key: '', voiceMode: spec.voiceMode, includesPip: false };
     }
     if (!seamlessBuilds.has(buildId)) {
       const p = buildSeamlessPreviewStream(editId, doc, spec)
@@ -954,7 +1025,7 @@ export function createHeliuNativeEngine(store) {
         });
       seamlessBuilds.set(buildId, p);
     }
-    return { status: 'building', key: spec.key, voiceMode: spec.voiceMode };
+    return { status: 'building', key: spec.key, voiceMode: spec.voiceMode, includesPip };
   }
 
   async function streamSeamlessPreview(req, res, editId, key) {
@@ -1395,6 +1466,37 @@ export function createHeliuNativeEngine(store) {
     });
   }
 
+  async function resolveDarwinWebmAlphaPreview(workDir, resolvedFile, origStat) {
+    if (process.platform !== 'darwin' || !/\.webm$/i.test(resolvedFile)) return null;
+    const cacheDir = path.join(workDir, '.transcode-cache', 'heliu-alpha');
+    const digest = crypto.createHash('sha1').update(`${resolvedFile}\0${origStat.size}\0${Math.trunc(origStat.mtimeMs)}`).digest('hex').slice(0, 16);
+    const movOut = path.join(cacheDir, `${digest}.mov`);
+    const existing = await fs.stat(movOut).catch(() => null);
+    if (existing?.isFile() && existing.size > 1024) return movOut;
+    let pending = webmAlphaInFlight.get(movOut);
+    if (!pending) {
+      pending = (async () => {
+        await fs.mkdir(cacheDir, { recursive: true });
+        const tmpMov = `${movOut}.${crypto.randomBytes(3).toString('hex')}.tmp.mov`;
+        try {
+          await execFileAsync(ffmpegBin(), [
+            '-y', '-v', 'error',
+            '-c:v', 'libvpx-vp9', '-i', resolvedFile,
+            '-c:v', 'hevc_videotoolbox', '-alpha_quality', '0.85', '-pix_fmt', 'bgra', '-tag:v', 'hvc1',
+            '-movflags', '+faststart', '-an', tmpMov,
+          ], { maxBuffer: 4 * 1024 * 1024, timeout: 45_000, windowsHide: true });
+          await fs.rename(tmpMov, movOut);
+          return movOut;
+        } catch {
+          await fs.rm(tmpMov, { force: true }).catch(() => {});
+          return null;
+        }
+      })().finally(() => webmAlphaInFlight.delete(movOut));
+      webmAlphaInFlight.set(movOut, pending);
+    }
+    return pending;
+  }
+
   async function streamMedia(req, res, editId, relPath, { original = false } = {}) {
     const workDir = store.workDir(editId);
     const filePath = sourcePath(workDir, relPath);
@@ -1408,10 +1510,18 @@ export function createHeliuNativeEngine(store) {
     let serveFile = resolvedFile;
     let stat = origStat;
     if (!original) {
-      const proxyPath = await mediaProxy.resolveOrQueue(editId, relPath, resolvedFile, origStat).catch(() => null);
-      if (proxyPath) {
-        const pStat = await fs.stat(proxyPath).catch(() => null);
-        if (pStat?.isFile() && pStat.size > 0) { serveFile = proxyPath; stat = pStat; }
+      if (process.platform === 'darwin' && /\.webm$/i.test(resolvedFile)) {
+        const hevcAlpha = await resolveDarwinWebmAlphaPreview(workDir, resolvedFile, origStat).catch(() => null);
+        if (hevcAlpha) {
+          const aStat = await fs.stat(hevcAlpha).catch(() => null);
+          if (aStat?.isFile() && aStat.size > 0) { serveFile = hevcAlpha; stat = aStat; }
+        }
+      } else {
+        const proxyPath = await mediaProxy.resolveOrQueue(editId, relPath, resolvedFile, origStat).catch(() => null);
+        if (proxyPath) {
+          const pStat = await fs.stat(proxyPath).catch(() => null);
+          if (pStat?.isFile() && pStat.size > 0) { serveFile = proxyPath; stat = pStat; }
+        }
       }
     }
     const ext = path.extname(serveFile).toLowerCase();
@@ -2399,6 +2509,7 @@ export function createHeliuNativeEngine(store) {
     startExport,
     exportSync,
     exportRemotionProject,
+    searchFredTalkCatalog,
     getExportJob,
     revealOutput,
     close,
