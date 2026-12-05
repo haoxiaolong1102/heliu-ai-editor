@@ -32,7 +32,7 @@ export function CanvasAssistantModelPicker({ busy, codex }: { busy: boolean; cod
             size="small"
             variant="borderless"
             value={codex?.active ? CODEX_CHOICE : selected || undefined}
-            placeholder={options.length ? "选择助手模型" : "暂无可用模型"}
+            placeholder={options.length ? "选择助手模型" : (codex?.state === 'checking' ? "正在检测本机 Codex…" : "暂无可用模型")}
             options={options}
             disabled={busy || options.length === 0}
             placement="topLeft"

@@ -269,7 +269,14 @@ export function CanvasAssistantSidebar(props: Props) {
         if (node && followLatestRef.current) node.scrollTop = node.scrollHeight;
     }, [turnCount, visibleRole, assistant.streamed, assistant.pendingUserText, assistant.lifecycleNotice, assistant.toolActivity, assistant.execution, assistant.editorialStages, liveSkill, proposalFeedback]);
 
-    const notice = assistant.status && !assistant.status.available && assistant.status.reason !== "host_starting" ? assistantStatusNotice(assistant.status.reason) : null;
+    const suppressNoModelForCodex = Boolean(
+        isEditing
+        && assistant.status?.reason === "model_not_configured"
+        && (assistant.localCodexState === "ready" || assistant.localCodexState === "checking"),
+    );
+    const notice = assistant.status && !assistant.status.available && assistant.status.reason !== "host_starting" && !suppressNoModelForCodex
+        ? assistantStatusNotice(assistant.status.reason)
+        : null;
     const composerReadOnly = readOnly && !(props.creativePlanning && props.creativePlanningReady);
     const composerDisabled = composerReadOnly || fastFineCut || skillWorking;
     const composerReason = composerReadOnly ? (isEditing ? '剪辑工程尚未就绪。' : '这个画布是只读的，不能让助手改动。')

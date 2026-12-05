@@ -37,8 +37,39 @@ func (r *Repository) RenameEditingProject(userID, id, title string) (*model.Edit
 }
 
 func (r *Repository) DeleteEditingProject(userID, id string) error {
-	return r.db.Transaction(func(tx *gorm.DB) error {
-		_ = tx.Where("user_id = ? AND canvas_id = ?", userID, id).Delete(&model.EditingAssetReference{}).Error
+	_, _, err := r.DeleteEditingProjectWithArtifacts(userID, id)
+	return err
+}
+
+// DeleteEditingProjectWithArtifacts atomically removes the editing project DB row, its asset links,
+// assistant turns, and any uploaded resource rows that are no longer referenced by any other project,
+// returning the associated edit IDs and orphaned local resource object keys for immediate disk cleanup.
+func (r *Repository) DeleteEditingProjectWithArtifacts(userID, id string) ([]string, []string, error) {
+	editIDSet := map[string]struct{}{}
+	resourceIDSet := map[string]struct{}{}
+	var orphanKeys []string
+
+	err := r.db.Transaction(func(tx *gorm.DB) error {
+		var refs []model.EditingAssetReference
+		if tx.Migrator().HasTable(&model.EditingAssetReference{}) {
+			_ = tx.Where("user_id = ? AND canvas_id = ?", userID, id).Find(&refs).Error
+			for _, ref := range refs {
+				if ref.EditID != "" {
+					editIDSet[ref.EditID] = struct{}{}
+				}
+				if ref.ResourceID != "" {
+					resourceIDSet[ref.ResourceID] = struct{}{}
+				}
+			}
+			_ = tx.Where("user_id = ? AND canvas_id = ?", userID, id).Delete(&model.EditingAssetReference{}).Error
+		}
+		if tx.Migrator().HasTable("assistant_turns") {
+			_ = tx.Table("assistant_turns").Where("canvas_id = ?", id).Delete(nil).Error
+		}
+		if tx.Migrator().HasTable("assistant_media_proposals") {
+			_ = tx.Table("assistant_media_proposals").Where("canvas_id = ?", id).Delete(nil).Error
+		}
+
 		result := tx.Where("user_id = ? AND id = ?", userID, id).Delete(&model.EditingProject{})
 		if result.Error != nil {
 			return result.Error
@@ -46,8 +77,46 @@ func (r *Repository) DeleteEditingProject(userID, id string) error {
 		if result.RowsAffected == 0 {
 			return gorm.ErrRecordNotFound
 		}
+
+		// Delete unreferenced resource rows and collect their physical storage keys for disk cleanup.
+		for resID := range resourceIDSet {
+			var otherRefs int64
+			if tx.Migrator().HasTable(&model.EditingAssetReference{}) {
+				_ = tx.Model(&model.EditingAssetReference{}).Where("resource_id = ?", resID).Count(&otherRefs).Error
+			}
+			if otherRefs == 0 && tx.Migrator().HasTable("asset_representations") {
+				_ = tx.Table("asset_representations").Where("resource_id = ?", resID).Count(&otherRefs).Error
+			}
+			if otherRefs == 0 && tx.Migrator().HasTable("canvas_snapshot_resources") {
+				_ = tx.Table("canvas_snapshot_resources").Where("resource_id = ?", resID).Count(&otherRefs).Error
+			}
+			if otherRefs > 0 {
+				continue
+			}
+			var row struct {
+				ObjectKey         string `gorm:"column:object_key"`
+				PlaybackObjectKey string `gorm:"column:playback_object_key"`
+			}
+			if err := tx.Table("resources").Select("object_key, playback_object_key").Where("id = ? AND user_id = ?", resID, userID).Take(&row).Error; err == nil {
+				if row.ObjectKey != "" {
+					orphanKeys = append(orphanKeys, row.ObjectKey)
+				}
+				if row.PlaybackObjectKey != "" {
+					orphanKeys = append(orphanKeys, row.PlaybackObjectKey)
+				}
+				_ = tx.Table("resources").Where("id = ? AND user_id = ?", resID, userID).Delete(nil).Error
+			}
+		}
 		return nil
 	})
+	if err != nil {
+		return nil, nil, err
+	}
+	editIDs := make([]string, 0, len(editIDSet))
+	for eid := range editIDSet {
+		editIDs = append(editIDs, eid)
+	}
+	return editIDs, orphanKeys, nil
 }
 
 func (r *Repository) UnpinEditingAssetReferencesForAsset(userID, assetID string) error {

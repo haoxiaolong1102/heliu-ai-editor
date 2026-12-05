@@ -92,8 +92,14 @@ func RegisterAgentProxyRoutes(r gin.IRouter, svc *app.Service, clients *agentops
 		}
 		provider, reason := host.ResolveProvider()
 		if reason != "" {
-			unavailable(c, reason)
-			return
+			// If no third-party API model is configured, seamlessly use ready Local Codex instead of falsely claiming "no available model"!
+			if host.LocalCodexStatus(c.Request.Context()) == "ready" {
+				provider = assistant.Provider{Protocol: "codex-only", Model: "local-codex", ChannelName: "本机 Codex"}
+				reason = ""
+			} else {
+				unavailable(c, reason)
+				return
+			}
 		}
 		modelInfo := gin.H{"id": provider.Model, "channelId": provider.ChannelID, "channelName": provider.ChannelName, "maxImages": provider.MaxImages, "maxImageBytes": provider.MaxImageBytes}
 		modelInfo["maxOutputTokens"], modelInfo["contextWindow"] = provider.MaxOutputTokens, provider.ContextWindow

@@ -101,7 +101,11 @@ func (s *Service) UpdateProject(userID string, id string, req UpdateProjectReque
 }
 
 func (s *Service) DeleteProject(userID string, id string) error {
-	return s.projectDomain().DeleteProject(userID, id)
+	if err := s.projectDomain().DeleteProject(userID, id); err != nil {
+		return err
+	}
+	s.purgeProjectDiskArtifacts(id, nil, nil)
+	return nil
 }
 
 func (s *Service) activeProjectForUser(userID string, projectID string) (*model.Project, error) {
