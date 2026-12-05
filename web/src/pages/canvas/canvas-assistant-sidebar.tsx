@@ -30,6 +30,7 @@ import { EditorialPreviews } from './editorial-previews';
 import { latestEditorialWorkflows, resolveWorkflowDisplay } from './creator-workflow';
 import { requestsEditorialExport, requestsEditSpecialist, standaloneFineCutRequest, standaloneVlogRequest } from './editing-message-intent';
 import { AssistantSkillProgressCard, EVA_FULL_WORKFLOW_REQUEST, isEvaVideoSkill, latestSkillRun, skillContinueText, wantsSkillContinuation } from './assistant-skill-progress';
+import { DirectorDynamicChoicesCard, DirectorQuickSetupCard, parseDirectorChoicesFromReply } from '@/components/edit/director-brief-picker';
 
 type Props = {
     captureVisual?: (target: 'preview' | 'selection') => Promise<AssistantImage[]>;
@@ -583,13 +584,22 @@ export function CanvasAssistantSidebar(props: Props) {
                 {assistant.historyLoaded && turnCount === 0 && !assistant.pendingUserText && !props.creativePlanning ? (
                     <div className="canvas-assistant-empty">
                         {!isEditing ? <Clapperboard className="canvas-assistant-empty-icon" aria-hidden="true" /> : null}
-                        <h3>{isEditing ? "这段视频怎么剪？" : "让想法成为画面"}</h3>
-                        {!isEditing ? <p>从一句灵感开始，一起完善这张画布。</p> : null}
-                        {starterPrompts.map((prompt) => (
-                            <button key={prompt} type="button" className="canvas-assistant-starter" onClick={() => setDraft(prompt)}>
-                                <span>{prompt}</span><ArrowUpRight size={14} aria-hidden="true" />
-                            </button>
-                        ))}
+                        {isEditing ? (
+                            <DirectorQuickSetupCard
+                                disabled={composerDisabled}
+                                onSubmit={(prompt) => void dispatchMessage(prompt, selectedNodeIds)}
+                            />
+                        ) : (
+                            <>
+                                <h3>让想法成为画面</h3>
+                                <p>从一句灵感开始，一起完善这张画布。</p>
+                                {starterPrompts.map((prompt) => (
+                                    <button key={prompt} type="button" className="canvas-assistant-starter" onClick={() => setDraft(prompt)}>
+                                        <span>{prompt}</span><ArrowUpRight size={14} aria-hidden="true" />
+                                    </button>
+                                ))}
+                            </>
+                        )}
                     </div>
                 ) : null}
 
@@ -643,6 +653,20 @@ export function CanvasAssistantSidebar(props: Props) {
                     onDiscuss={() => discussEditorial('direct')}
                 /> : null}
                 {isEditing ? reviewActions() : null}
+
+                {isEditing && !assistant.streaming && !assistant.pendingUserText && visibleTurns.length > 0 ? (() => {
+                    const lastTurn = visibleTurns[visibleTurns.length - 1];
+                    const parsedChoices = lastTurn && !lastTurn.cancelled ? parseDirectorChoicesFromReply(lastTurn.reply) : null;
+                    if (!parsedChoices) return null;
+                    return (
+                        <DirectorDynamicChoicesCard
+                            key={lastTurn.turnId}
+                            spec={parsedChoices}
+                            disabled={composerDisabled}
+                            onConfirm={(replyText) => void dispatchMessage(replyText, selectedNodeIds)}
+                        />
+                    );
+                })() : null}
 
                 {props.creativeBriefPanel?.({ onDiscuss: discussCreativeBrief, onHandoff: handoffCreativeBrief,
                     busy: planningActionsDisabled, handoffDisabled: actionsDisabled || assistant.streaming || decisionBlocked })}
