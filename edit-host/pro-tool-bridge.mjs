@@ -4,6 +4,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { failure } from './project-store.mjs';
 import { FONTS_DIR } from './aesthetic-brain.mjs';
+import { detectRemotionEngine, renderRemotionCard, renderRemotionCustomScene } from './remotion-engine.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -143,18 +144,27 @@ export async function detectProVideoTools() {
     findManim(),
     findDaVinciResolve(),
   ]);
+  const remotion = detectRemotionEngine();
   return {
     blender,
     afterEffects,
     manim,
     davinciResolve: resolve,
-    codeMotionEngine: {
-      installed: true,
-      version: `Node ${process.versions.node} + VideoToolbox FFmpeg`,
-      capabilities: ['ffmpeg-filter', 'node-frames', 'open-source-cjk-fonts'],
-    },
+    remotionEngine: remotion,
+    codeMotionEngine: remotion.installed
+      ? {
+          installed: true,
+          version: remotion.version,
+          capabilities: remotion.capabilities,
+        }
+      : {
+          installed: false,
+          version: null,
+          capabilities: [],
+          installHint: remotion.installHint,
+        },
     summary: [
-      `内置代码动效引擎：就绪（无需外装，立即可写代码生成 1080p/4K 动效）`,
+      `Remotion 4 代码动效引擎：${remotion.installed ? `已就绪（${remotion.version}，统一驱动全部卡片、透明叠层与自定义 React TSX 动效）` : '未安装'}`,
       `Blender 3D：${blender.installed ? `已连通（${blender.version}）` : '未安装'}`,
       `After Effects：${afterEffects.installed ? `已连通（${afterEffects.version}）` : '未安装'}`,
       `Manim：${manim.installed ? `已连通（${manim.version}）` : '未安装'}`,
@@ -423,22 +433,21 @@ export async function runAfterEffectsRender(workDir, options = {}) {
  * - 'manim': runs Manim Python scene if installed.
  */
 export async function runCodeMotionRender(workDir, options = {}) {
-  const mode = ['ffmpeg-filter', 'node-frames', 'manim'].includes(options.mode) ? options.mode : 'ffmpeg-filter';
-  const width = Math.max(320, Math.min(3840, Math.round(Number(options.width) || 1920)));
-  const height = Math.max(320, Math.min(3840, Math.round(Number(options.height) || 1080)));
+  const requestedMode = String(options.mode || 'remotion').toLowerCase();
+  const mode = ['remotion', 'remotion-tsx', 'remotion-card', 'manim'].includes(requestedMode) ? requestedMode : 'remotion';
+  const width = Math.max(480, Math.min(3840, Math.round(Number(options.width) || 1080)));
+  const height = Math.max(480, Math.min(3840, Math.round(Number(options.height) || 1920)));
   const fps = Math.max(15, Math.min(60, Math.round(Number(options.fps) || 30)));
-  const duration = Math.max(0.5, Math.min(20, Number(options.duration) || 3));
-  const frames = Math.max(1, Math.round(duration * fps));
+  const duration = Math.max(0.6, Math.min(20, Number(options.duration) || 3.5));
+  const transparent = Boolean(options.transparent || options.transparentBackground);
 
   const outDir = path.join(workDir, 'assets', 'pro-renders');
   await fs.mkdir(outDir, { recursive: true });
   const stamp = Date.now().toString(36);
-  const base = sanitizeBaseName(options.outputName || `code_${mode}`, 'code_motion');
-  const relMp4 = `assets/pro-renders/${base}_${stamp}.mp4`;
-  const absMp4 = path.join(workDir, relMp4);
-  const vCodec = process.platform === 'darwin'
-    ? ['-c:v', 'h264_videotoolbox', '-b:v', '9M', '-allow_sw', '1']
-    : ['-c:v', 'libx264', '-crf', '19'];
+  const base = sanitizeBaseName(options.outputName || `remotion_${mode}`, 'remotion_motion');
+  const ext = transparent ? '.webm' : '.mp4';
+  const relOut = `assets/pro-renders/${base}_${stamp}${ext}`;
+  const absOut = path.join(workDir, relOut);
 
   if (mode === 'manim') {
     const manim = await findManim();
@@ -451,11 +460,10 @@ export async function runCodeMotionRender(workDir, options = {}) {
       throw failure('code_missing', 'manim 模式需要提供 Python 场景代码（code）。', 400);
     }
     await fs.writeFile(pyPath, options.code, 'utf8');
-    await execFileAsync(manim.path, ['-qh', '--media_dir', outDir, '-o', path.basename(absMp4), pyPath, sceneName], {
+    await execFileAsync(manim.path, ['-qh', '--media_dir', outDir, '-o', path.basename(absOut), pyPath, sceneName], {
       timeout: 240_000,
       maxBuffer: 16 * 1024 * 1024,
     });
-    // Locate rendered mp4 inside manim media tree and move to absMp4
     async function findMp4(dir) {
       const ents = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
       for (const e of ents) {
@@ -463,77 +471,50 @@ export async function runCodeMotionRender(workDir, options = {}) {
         if (e.isDirectory()) {
           const hit = await findMp4(full);
           if (hit) return hit;
-        } else if (e.name === path.basename(absMp4)) return full;
+        } else if (e.name === path.basename(absOut)) return full;
       }
       return null;
     }
     const produced = await findMp4(path.join(outDir, 'videos'));
     if (!produced) throw failure('manim_output_missing', 'Manim 未生成目标视频文件。', 500);
-    await fs.rename(produced, absMp4);
-  } else if (mode === 'node-frames') {
-    if (!options.code || typeof options.code !== 'string') {
-      throw failure('code_missing', 'node-frames 模式需要提供 Node 渲染脚本（code）。', 400);
-    }
-    const scriptPath = path.join(outDir, `${base}_${stamp}.mjs`);
-    await fs.writeFile(scriptPath, options.code, 'utf8');
-    await new Promise((resolve, reject) => {
-      const child = spawn(process.execPath, [scriptPath], {
-        cwd: outDir,
-        env: {
-          ...process.env,
-          HELIU_OUTPUT_PATH: absMp4,
-          HELIU_FFMPEG_PATH: ffmpegBin(),
-          HELIU_FONTS_DIR: FONTS_DIR,
-          HELIU_WIDTH: String(width),
-          HELIU_HEIGHT: String(height),
-          HELIU_FPS: String(fps),
-          HELIU_FRAMES: String(frames),
-          HELIU_DURATION: String(duration),
-        },
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-      let stderr = '';
-      child.stderr.on('data', d => { stderr += d.toString(); });
-      const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error('代码动效脚本超时（>120s）')); }, 120_000);
-      child.on('error', err => { clearTimeout(timer); reject(err); });
-      child.on('close', code => {
-        clearTimeout(timer);
-        if (code === 0) resolve();
-        else reject(failure('code_motion_failed', `代码动效渲染失败：${stderr.slice(-400)}`, 500));
-      });
+    await fs.rename(produced, absOut);
+  } else if (typeof options.code === 'string' && options.code.trim()) {
+    // True Remotion React TSX custom scene rendering (replaces old FFmpeg filter / node-frames hacks!)
+    await renderRemotionCustomScene({
+      code: options.code,
+      width,
+      height,
+      fps,
+      duration,
+      outPath: absOut,
+      transparent,
     });
   } else {
-    // mode === 'ffmpeg-filter': safe, ultra-fast VideoToolbox procedural video generator
-    const filter = typeof options.ffmpegFilter === 'string' && options.ffmpegFilter.trim()
-      ? options.ffmpegFilter.trim()
-      : `color=c=0x0b0d12:s=${width}x${height}:r=${fps}:d=${duration},format=yuv420p`;
-    const args = [
-      '-y', '-v', 'error',
-      '-f', 'lavfi', '-i', `anullsrc=r=48000:cl=stereo:d=${duration}`,
-      '-filter_complex', `${filter}[vout]`,
-      '-map', '[vout]', '-map', '0:a',
-      '-t', duration.toFixed(4),
-      '-r', String(fps), '-pix_fmt', 'yuv420p',
-      ...vCodec, '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart',
-      absMp4,
-    ];
-    try {
-      await execFileAsync(ffmpegBin(), args, { timeout: 120_000, maxBuffer: 12 * 1024 * 1024 });
-    } catch (err) {
-      throw failure('ffmpeg_motion_failed', `代码动效滤镜执行失败：${String(err?.stderr || err?.message || '').slice(-400)}`, 500);
-    }
+    // Built-in Remotion React designer motion card
+    await renderRemotionCard({
+      spec: {
+        ...options,
+        width,
+        height,
+        duration,
+        transparentBackground: transparent,
+      },
+      outPath: absOut,
+      animated: true,
+    });
   }
 
-  const st = await fs.stat(absMp4).catch(() => null);
+  const st = await fs.stat(absOut).catch(() => null);
   if (!st?.isFile() || st.size === 0) {
-    throw failure('code_motion_output_missing', '代码动效脚本已执行，但未在 HELIU_OUTPUT_PATH 生成有效 MP4 文件。', 500);
+    throw failure('code_motion_output_missing', 'Remotion 渲染完成但未生成有效视频文件。', 500);
   }
-  const meta = await probeMediaMeta(absMp4);
+  const meta = await probeMediaMeta(absOut);
   return {
-    engine: mode,
-    src: relMp4,
-    label: `代码动效 · ${options.label || base}`,
+    engine: mode === 'manim' ? 'manim' : 'remotion',
+    src: relOut,
+    label: `Remotion 动效 · ${options.label || base}`,
     kind: 'video',
+    hasAlpha: transparent,
     size: st.size,
     ...meta,
   };

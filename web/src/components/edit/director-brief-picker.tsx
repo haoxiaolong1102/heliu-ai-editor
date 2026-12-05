@@ -179,7 +179,7 @@ export function DirectorQuickSetupCard({
                         fontWeight: 600,
                     }}
                 >
-                    WebKit 代码动效就绪 · 免装 AE
+                    Remotion 4 动效引擎就绪 · 免装 AE
                 </span>
             </div>
 

@@ -40,10 +40,13 @@ import {
 import {
   captureBrowserScreenshot,
   detectSpeakerFaceZone,
-  renderMotionCardAsset,
-  renderOverlayMotionAsset,
   searchWebVisualImage,
 } from './web-visual-studio.mjs';
+import {
+  exportRemotionProject as buildRemotionProjectExport,
+  renderRemotionCard,
+  renderRemotionOverlay,
+} from './remotion-engine.mjs';
 import {
   downloadWechatChannelVideo,
   getWechatChannelsStatus,
@@ -1618,31 +1621,31 @@ export function createHeliuNativeEngine(store) {
         leakFiles.push({ ...lk, path: lkPath });
       }
 
-      // Render EVA / Renoise / Quote clips via TRUE frame-by-frame WebKit Alpha Motion Renderer!
+      // Render EVA / Renoise / Quote kinetic overlays via unified Remotion 4 ProRes 4444 Alpha Engine!
       const renderedMotionLayers = [];
       const renderedMotionIds = new Set();
-      if (kineticMotionClips.length && process.platform === 'darwin') {
+      if (kineticMotionClips.length) {
         let kmIdx = 0;
         const kmWorker = async () => {
           while (true) {
             const idx = kmIdx++;
             if (idx >= kineticMotionClips.length) break;
             const mc = kineticMotionClips[idx];
-            const movPath = path.join(tmpDir, `kmotion_${idx}.mov`);
+            const webmPath = path.join(tmpDir, `kmotion_${idx}.webm`);
             try {
-              await renderOverlayMotionAsset({
+              await renderRemotionOverlay({
                 preset: mc.preset || (mc.kind === 'quote' ? 'eva-t21-quote' : 'eva-t01-keyword'),
                 text: mc.text || mc.label || '',
                 accent: mc.accent || '#d4ff2e',
                 width: outW,
                 height: outH,
                 duration: Math.max(0.6, Math.min(10, Number(mc.duration) || 2.6)),
-                outPath: movPath,
+                outPath: webmPath,
                 fps: Math.min(30, fps),
               });
-              renderedMotionLayers[idx] = { start: mc.start, duration: mc.duration, path: movPath, isImage: false };
+              renderedMotionLayers[idx] = { start: mc.start, duration: mc.duration, path: webmPath, isImage: false };
               renderedMotionIds.add(mc.id);
-            } catch { /* fallback to ASS if WebKit fails */ }
+            } catch { /* fallback to ASS if Remotion fails */ }
           }
         };
         await Promise.all(Array.from({ length: Math.min(2, kineticMotionClips.length) }, () => kmWorker()));
@@ -1728,7 +1731,7 @@ export function createHeliuNativeEngine(store) {
         leakInputIndices.push({ lk, idx: nextVInput++ });
       }
 
-      // Build unified alpha-overlay stack: track=1 (video-pip) assets + WebKit EVA/Renoise alpha .movs!
+      // Build unified alpha-overlay stack: track=1 (video-pip) assets + Remotion VP9 alpha .webms!
       const allAlphaLayers = [];
       for (const ov of overlayClips) {
         const ovPath = sourcePath(workDir, ov.src);
@@ -1738,25 +1741,24 @@ export function createHeliuNativeEngine(store) {
           compInputs.push('-loop', '1', '-t', (ov.duration + 0.15).toFixed(3), '-i', ovPath);
           allAlphaLayers.push({ start: ov.start, duration: ov.duration, idx: nextVInput++, isImage: true });
         } else {
+          // Use libvpx-vp9 explicitly for .webm so FFmpeg decodes the VP9 alpha plane cleanly!
+          if (/\.webm$/i.test(ovPath)) {
+            compInputs.push('-c:v', 'libvpx-vp9');
+          }
           compInputs.push('-itsoffset', ov.start.toFixed(3), '-i', ovPath);
           allAlphaLayers.push({ start: ov.start, duration: ov.duration, idx: nextVInput++, isImage: false });
         }
       }
       for (const km of renderedMotionLayers.filter(Boolean)) {
+        if (/\.webm$/i.test(km.path)) {
+          compInputs.push('-c:v', 'libvpx-vp9');
+        }
         compInputs.push('-itsoffset', km.start.toFixed(3), '-i', km.path);
         allAlphaLayers.push({ start: km.start, duration: km.duration, idx: nextVInput++, isImage: false });
       }
 
-      const ct = doc.canvasTemplate && doc.canvasTemplate.id && doc.canvasTemplate.id !== 'none' ? doc.canvasTemplate : null;
-      const plateRel = ct && ct.layout === 'window' ? (isVertical ? ct.plate9x16 : ct.plate16x9) : null;
-      const plateFile = plateRel ? path.join(XYCUT_THEMES_DIR, plateRel) : null;
-      const hasCanvasPlate = plateFile ? Boolean(await fs.stat(plateFile).catch(() => null)) : false;
-      const plateInputIdx = nextVInput;
-      if (hasCanvasPlate) {
-        compInputs.push('-loop', '1', '-i', plateFile);
-        nextVInput++;
-      }
-
+      // Legacy static xycut background plates are retired to prevent background pollution —
+      // all visual packaging & overlays are now cleanly composited by the Remotion 4 alpha pipeline!
       const baseChain = [];
       if (hasLut) baseChain.push(`lut3d='${escFilterPath(lutFile)}'`);
       if (hasFilmGrain) baseChain.push('noise=alls=3:allf=t+u');
@@ -1770,18 +1772,7 @@ export function createHeliuNativeEngine(store) {
         prev = next;
       }
 
-      if (hasCanvasPlate && ct) {
-        const win = computePresenterWindowRect(outW, outH, ct.windowPosition || 'right');
-        const bw = Math.max(4, Math.round(Math.min(outW, outH) * 0.0045));
-        const borderHex = String(ct.palette?.accent || '#ead079').replace(/^#/, '');
-        const borderColor = /^[0-9a-fA-F]{6}$/.test(borderHex) ? `0x${borderHex}` : '0xead079';
-        vFilters.push(`[${plateInputIdx}:v]scale=${outW}:${outH},format=yuv420p[plate]`);
-        vFilters.push(`[${prev}]scale=${win.w}:${win.h}:force_original_aspect_ratio=increase,crop=${win.w}:${win.h},pad=${win.w + bw * 2}:${win.h + bw * 2}:${bw}:${bw}:color=${borderColor}[pip]`);
-        vFilters.push(`[plate][pip]overlay=${Math.max(0, win.x - bw)}:${Math.max(0, win.y - bw)}:shortest=1[vcanvas]`);
-        prev = 'vcanvas';
-      }
-
-      // Alpha-composite every overlay clip & WebKit motion layer cleanly over main video (ZERO black screens, ZERO cropping!)
+      // Alpha-composite every Remotion overlay clip & motion layer cleanly over main video (ZERO black screens, ZERO cropping!)
       for (let i = 0; i < allAlphaLayers.length; i++) {
         const layer = allAlphaLayers[i];
         const ovLbl = `ovprep${i}`;
@@ -2038,16 +2029,16 @@ export function createHeliuNativeEngine(store) {
     await fs.mkdir(destDir, { recursive: true });
     const template = String(options.template || 'hero-stat');
     const isOverlayOnly = Boolean(options.transparentBackground) || template === 'hook-pill' || template === 'key-point';
-    const animated = options.animated === true;
+    const animated = options.animated !== false;
     const rawName = String(options.outputName || '')
       .replace(/\.(png|jpe?g|webp|mp4|mov|webm)$/i, '')
       .replace(/[^a-zA-Z0-9_-]/g, '')
       .slice(0, 32)
       || `card-${crypto.randomBytes(4).toString('hex')}`;
-    const ext = animated ? (isOverlayOnly ? '.mov' : '.mp4') : '.png';
+    const ext = animated ? (isOverlayOnly ? '.webm' : '.mp4') : '.png';
     const initialRel = `assets/library/${rawName}${ext}`;
     const initialOutPath = path.join(workDir, initialRel);
-    const res = await renderMotionCardAsset({
+    const res = await renderRemotionCard({
       spec: {
         ...options,
         width: Number(options.width) || doc.width || 1080,
@@ -2059,7 +2050,7 @@ export function createHeliuNativeEngine(store) {
     const finalOutPath = res.actualOutPath || initialOutPath;
     const rel = path.relative(workDir, finalOutPath).split(path.sep).join('/');
     const st = await fs.stat(finalOutPath);
-    const label = String(options.label || `高颜值卡片 · ${options.title || options.template || '信息卡'}`).slice(0, 64);
+    const label = String(options.label || `Remotion 动效卡 · ${options.title || options.template || '信息卡'}`).slice(0, 64);
     const reg = await registerProRenderInDoc(editId, {
       src: rel,
       kind: res.kind,
@@ -2070,7 +2061,20 @@ export function createHeliuNativeEngine(store) {
       duration: res.duration || Number(options.duration) || 3.5,
       hasAlpha: Boolean(res.hasAlpha),
     });
-    return { ...reg, file: rel, hasAlpha: Boolean(res.hasAlpha) };
+    return { ...reg, file: rel, engine: 'remotion', hasAlpha: Boolean(res.hasAlpha) };
+  }
+
+  async function exportRemotionProject(editId, options = {}) {
+    const doc = await loadDocument(editId);
+    const workDir = store.workDir(editId);
+    const defaultRoot = path.join(path.dirname(store.root), 'deliverables');
+    const baseDir = (typeof options.outputDir === 'string' && options.outputDir.trim())
+      ? path.resolve(options.outputDir.trim())
+      : defaultRoot;
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    const folderName = String(options.projectName || `heliu-remotion-${stamp}`).replace(/[^a-zA-Z0-9_\u4e00-\u9fff-]/g, '_').slice(0, 64);
+    const outDir = path.join(baseDir, folderName);
+    return buildRemotionProjectExport({ doc, workDir, outDir });
   }
 
   async function searchWechatChannels(options = {}) {
@@ -2394,6 +2398,7 @@ export function createHeliuNativeEngine(store) {
     auditAesthetics,
     startExport,
     exportSync,
+    exportRemotionProject,
     getExportJob,
     revealOutput,
     close,

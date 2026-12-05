@@ -1002,7 +1002,15 @@ export async function assembleProductTimeline(store, owned, editId, rawInput = {
       document.documentElement?.insertBefore(head, document.body || null);
     }
 
+    const RETIRED_LEGACY_BG_PRESETS = /^(?:bg-|intro-title-card$|chapter-divider$|quote-highlight-card$|outro-end-card$|sticker-|mg-)/;
     for (const item of presets) {
+      if (RETIRED_LEGACY_BG_PRESETS.test(String(item.preset || ''))) {
+        throw failure(
+          'retired_legacy_preset',
+          `旧版静态背景/贴纸预设「${item.preset}」已退役以避免污染画面，请改用 Remotion 4 动效工具 edit_render_motion_card（hook-pill / key-point / quote-editorial / feature-list / chapter-outro）或 EVA 透明动效（eva-t01-keyword / eva-t13-chapter / eva-t21-quote）。`,
+          400,
+        );
+      }
       const isEva = Object.hasOwn(EVA_PRESETS, item.preset);
       const isShotcraft = Object.hasOwn(SHOTCRAFT_PRESETS, item.preset);
       const isRenoise = isRenoiseMotionPreset(item.preset);

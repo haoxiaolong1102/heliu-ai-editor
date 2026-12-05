@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { renderRemotionCard, renderRemotionOverlay } from './remotion-engine.mjs';
 
 const exec = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1269,65 +1270,11 @@ export async function renderOverlayMotionAsset({
   outPath,
   fps = 30,
 }) {
-  const html = await buildEvaOrRenoiseOverlayHtml({ preset, text, accent, width, height, duration });
-  return renderHtmlToMotionVideo({
-    htmlContent: html,
-    outPath,
-    width,
-    height,
-    fps,
-    duration,
-    transparent: true,
-  });
+  // Unified single-source-of-truth: Remotion 4 VP9 Alpha Overlay Engine (no legacy WKWebView duplication!)
+  return renderRemotionOverlay({ preset, text, accent, width, height, duration, outPath, fps });
 }
 
-export async function renderMotionCardAsset({ spec, outPath, animated = false }) {
-  const { W, H } = normalizeCardDimensions(spec.width, spec.height);
-  const template = String(spec.template || 'hero-stat');
-  const overlayOnly = Boolean(spec.transparentBackground) || template === 'hook-pill' || template === 'key-point';
-  const dur = Math.max(1.2, Math.min(12, Number(spec.duration) || 3.5));
-  const html = await buildEditorialCardHtml({ ...spec, width: W, height: H, duration: dur });
-
-  if (!animated) {
-    await renderHtmlToPng(html, outPath, W, H, 450);
-    return { kind: 'image', width: W, height: H, hasAlpha: overlayOnly };
-  }
-
-  // True frame-by-frame WebKit Spring Motion Renderer!
-  // Transparent overlays (hook-pill / key-point) render as TRUE RGBA Alpha .mov;
-  // Full-screen cards (quote-editorial / feature-list / stat / compare / outro) render as crisp 30fps .mp4!
-  const targetOut = overlayOnly && !outPath.endsWith('.mov')
-    ? outPath.replace(/\.[^.]+$/, '.mov')
-    : outPath;
-  try {
-    const res = await renderHtmlToMotionVideo({
-      htmlContent: html,
-      outPath: targetOut,
-      width: W,
-      height: H,
-      fps: 30,
-      duration: dur,
-      transparent: overlayOnly,
-    });
-    return { ...res, actualOutPath: targetOut };
-  } catch (err) {
-    // Graceful fallback if swiftc unavailable on non-macOS: crisp PNG + simple fade without zoompan cropping!
-    const tmpPng = path.join(os.tmpdir(), `heliu-mcard-${crypto.randomBytes(6).toString('hex')}.png`);
-    const ffmpeg = resolveFfmpegBin();
-    try {
-      await renderHtmlToPng(html, tmpPng, W, H, 450);
-      const vf = overlayOnly
-        ? `format=rgba,fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st=${Math.max(0.4, dur - 0.28).toFixed(2)}:d=0.26:alpha=1`
-        : `fade=t=in:st=0:d=0.28,fade=t=out:st=${Math.max(0.4, dur - 0.30).toFixed(2)}:d=0.28,format=yuv420p`;
-      await exec(ffmpeg, [
-        '-y', '-loop', '1', '-i', tmpPng,
-        '-vf', vf, '-t', dur.toFixed(2), '-r', '30',
-        ...(overlayOnly ? ['-c:v', 'qtrle', '-pix_fmt', 'argb'] : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-movflags', '+faststart']),
-        targetOut,
-      ], { timeout: 30_000 });
-      return { kind: 'video', width: W, height: H, duration: dur, hasAlpha: overlayOnly, actualOutPath: targetOut };
-    } finally {
-      await fs.rm(tmpPng, { force: true }).catch(() => {});
-    }
-  }
+export async function renderMotionCardAsset({ spec, outPath, animated = true }) {
+  // Unified single-source-of-truth: Remotion 4 React Motion Card Engine!
+  return renderRemotionCard({ spec, outPath, animated });
 }
