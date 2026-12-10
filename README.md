@@ -2,17 +2,17 @@
 
 <img src="docs/screenshots/heliu-logo.png" width="112" alt="合流 AI 剪辑" />
 
-# 合流 AI 剪辑（Heliu AI Editor 2.0）
+# OpenBot · 合流 AI 剪辑（Heliu AI Editor 2.1）
 
-**会看片、不卡顿、内置 Remotion 4 × FredTalk 2.5 的本地优先 AI 视频剪辑工作台**
+**面向内核 Bot 协同的本地优先 AI 视频剪辑工作台 · 内置 Remotion 4 × FredTalk 2.5**
 
-拖进几十上百段乱序素材，说一句大白话——剪辑导演先看片排顺序、弹出互动选择题让你拍板，再带着 **14 套 GitHub 开源 Bot 技能** 与 **原生 Remotion 4 + FredTalk 2.5 引擎** 完成净口修音、透明动效、网页实拍，支持 **4K 硬件直出 MP4**、**一键导出剪映草稿工程** 与 **可编辑 Remotion 源码工程**。
+拖进几十上百段乱序素材，说一句大白话——总控剪辑导演先看片排顺序、弹出互动选择题让你拍板，再调度 **14 套开源内核 Bot** 与 **原生 Remotion 4 + FredTalk 2.5 引擎** 完成净口修音、透明动效、网页实拍，支持 **4K 硬件直出 MP4**、**一键导出剪映草稿工程** 与 **可编辑 Remotion 源码工程**。
 
-[![macOS](https://img.shields.io/badge/macOS-Apple_Silicon_(arm64)-111111?style=flat-square)](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/latest)
-[![Release](https://img.shields.io/badge/Release-v2.1.0_(Remotion_4_×_FredTalk_2.5)-6f42ff?style=flat-square)](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/latest)
+[![macOS](https://img.shields.io/badge/macOS-Apple_Silicon_(arm64)-111111?style=flat-square)](https://github.com/haoxiaolong1102/openbot/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v2.1.0_(Remotion_4_×_FredTalk_2.5)-6f42ff?style=flat-square)](https://github.com/haoxiaolong1102/openbot/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](LICENSE)
 
-**[下载 macOS 最新安装盘 (v2.1.0)](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/latest)** · **[开源许可与致谢](#开源许可与上游致谢)**
+**[下载 macOS 最新安装盘 (OpenBot v2.1.0)](https://github.com/haoxiaolong1102/openbot/releases/latest)** · **[开源许可与致谢](#开源许可与上游致谢)**
 
 </div>
 
@@ -75,7 +75,7 @@
 
 ## 极简上手与多格式导出
 
-1. **下载安装**：前往 [GitHub Releases](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/latest) 下载 `合流剪辑工作台_macOS_安装包.dmg`（Apple Silicon `arm64`），双击把 `合流剪辑工作台.app` 拖进「应用程序」。
+1. **下载安装**：前往 [GitHub Releases](https://github.com/haoxiaolong1102/openbot/releases/latest) 下载 `合流剪辑工作台_macOS_安装包.dmg`（Apple Silicon `arm64`），双击把 `合流剪辑工作台.app` 拖进「应用程序」。
    > 若首次打开提示 macOS 无法验证开发者，在终端运行一次 `xattr -cr /Applications/合流剪辑工作台.app` 即可正常启动。
 2. **拖素材、说大白话**：把几十上百段乱序素材拖进首页，像跟真人剪辑师聊天一样说出你的要求。
 3. **先看片点选、再一步成片**：导演先抽帧看片排顺序并弹出互动选择题，确认画幅/FredTalk 风格/配乐/废片剔除后一次性完成精剪包装，随时可在时间线上手动微调。
