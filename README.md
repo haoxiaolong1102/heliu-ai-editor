@@ -1,116 +1,115 @@
 <div align="center">
 
-<img src="docs/screenshots/heliu-logo.png" width="112" alt="合流 AI 剪辑" />
+<img src="docs/screenshots/heliu-logo.png" width="92" alt="合流 AI 剪辑" />
 
-# 合流 AI 剪辑（Heliu AI Editor 2.0）
+# 合流 AI 剪辑 · Heliu AI Editor
 
-**会看片、不卡顿、内置 Remotion 4 × FredTalk 2.5 的本地优先 AI 视频剪辑工作台**
+**简体中文** · [English](README.en.md) · [合流官网 heliuai.com](https://heliuai.com/?utm_source=github&utm_medium=readme&utm_campaign=heliu_ai_editor)
 
-拖进几十上百段乱序素材，说一句大白话——剪辑导演先看片排顺序、弹出互动选择题让你拍板，再带着 **14 套 GitHub 开源 Bot 技能** 与 **原生 Remotion 4 + FredTalk 2.5 引擎** 完成净口修音、透明动效、网页实拍，支持 **4K 硬件直出 MP4**、**一键导出剪映草稿工程** 与 **可编辑 Remotion 源码工程**。
+把散落的口播、录屏和补拍镜头剪成一条片子。AI 导演可以先建议顺序，你在时间线上决定保留哪一刀。
 
-[![macOS](https://img.shields.io/badge/macOS-Apple_Silicon_(arm64)-111111?style=flat-square)](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/latest)
-[![Release](https://img.shields.io/badge/Release-v2.1.0_(Remotion_4_×_FredTalk_2.5)-6f42ff?style=flat-square)](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/latest)
-[![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](LICENSE)
+**[下载 macOS 版](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/latest)** · [观看 2.0 演示（MP4）](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/download/v2.0.0/Heliu-AI-Editor-v2.0.0-Intro-1080p60.mp4) · [报告问题](https://github.com/haoxiaolong1102/heliu-ai-editor/issues)
 
-**[下载 macOS 最新安装盘 (v2.1.0)](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/latest)** · **[开源许可与致谢](#开源许可与上游致谢)**
+Apple 芯片 Mac（arm64） · 本地优先 · Remotion 4 × FredTalk 2.5 · [MIT](LICENSE)
 
 </div>
 
----
-
-## 实机预览
-
 <p align="center">
-  <img src="docs/screenshots/heliu-v2-home.png" alt="合流 AI 剪辑 2.0 首页" width="100%" />
+  <img src="docs/screenshots/heliu-v2-nle.png" width="100%" alt="合流剪辑工作台，预览、素材、字幕与多轨时间线" />
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/heliu-v2-nle.png" alt="4K 52 刀零卡顿剪辑台与头顶避脸" width="100%" />
-</p>
+## 先剪一条 30 秒的产品演示
 
----
+假设你录了两分钟操作，另有一段口播和三个补拍镜头。可以先给观众看结果，再解释怎么做到。这个流程也适合做课程、功能更新和短视频。
 
-## 解决了哪些真实痛点？
+1. **导入素材。** 新建项目，拖入录屏、口播和补拍。先保留原文件，适合用副本练手。
+2. **定下第一版。** 手动把结果镜头拖到开头，或在「连接 AI」配置可用模型，给剪辑导演下面这段要求。
+3. **检查粗剪。** 逐项确认画幅、动效风格、配乐和失误片段的处理方式。回到时间线听切口、校对产品名和数字，再看字幕有没有挡住操作按钮。
+4. **选择交付方式。** 自己发布就导出 MP4，给搭档继续剪可以交剪映草稿或 Remotion 工程。先试导一小段，确认对方能打开、字体和素材都齐全。
 
-| 传统 AI 剪辑痛点 | 合流 AI 剪辑 2.1 解决方案 |
-| :--- | :--- |
-| **100 段乱序素材盲剪** | AI 场记先批量抽帧看懂每条画面并自动重排 `01→N`、踢出晃动废片；开剪前弹出**互动选择题**（画幅 / FredTalk 风格 / 配乐 / NG 剔除），你点确认再动手。 |
-| **廉价贴纸 & 伪动效、叠层黑屏** | 彻底替换旧背景/卡片逻辑，统一接入 **Remotion 4 + React 19** 与完整 **FredTalk 2.5（432 条组件库 + 8 套原生场景）**，VP9 真透明通道 + macOS HEVC Alpha 旁路，预览与导出全程**零黑屏**。 |
-| **剪得一碎，预览切点就卡顿** | 后台 VideoToolbox 硬件预合成单流无缝预览（含 V2 透明叠层合成与实时修音），4K 切 52 刀按空格丝滑顺着看。 |
-| **录音离麦远有回声、底噪重** | 内置「远麦去混响（`studio-close`）」DSP 声学修饰链，去底噪、压房间回声、`-16 LUFS` 归一化，**预览时就能实时听见近场播客声**。 |
-| **旧工程删不干净、越用越占盘** | 新增原子级级联物理清理：删除剪辑项目时同步清净关联 blob、代理、预览缓存、工作区与会话记录，**彻底零磁盘残留**。 |
-| **光剩一张脸干讲太单调** | 内置 macOS 原生 `WKWebView` 浏览器控制，提到官网直接实拍套框截图；Remotion 4 现场渲染 FredTalk / 杂志级卡片与自定义 TSX 动效直入 V2 画中画轨。 |
-
----
-
-## 哪些「开箱本地自动」vs 哪些「按需连外部 Key」？
-
-很多工具让人搞不清什么要花钱、什么离网能用。合流把边界划得清清楚楚：
-
-### ✅ 开箱本地自动（Mac 独立安装盘自带，不配外部扩展也能完整剪片）
-- **AI 场记与导演互动协作**：看片抽帧排序 `01→N`、弹出互动确认选择题、顺片粗剪净口、精剪包装与审美监制复审
-- **统一 Remotion 4 × FredTalk 2.5 动效引擎**：免装 AE，内置 8 套 FredTalk 2.5 原生场景（OP05 / 109-02 / 102-03 / HD02 / EX08 / 109-05 / 透明黑胶囊 / 白浮卡）、EVA/Renoise 透明叠层与自定义 React TSX 渲染
-- **核心本地剪辑引擎**：单流硬件零卡顿零黑屏预览、远麦去混响实时听、Apple Vision 自动避脸、开源中文字体、物理胶片 3D LUT、删项目零残留清理
-- **本地视觉与网页证据**：内置 macOS 原生浏览器自动打开官网实拍截屏（`edit_browser_capture`）、本地 Whisper 离线转写与字幕、本机视频号解密服务
-
-### 🔌 按需连接外部（在左下角「连接 AI」配置，完全可选、不绑架流程）
-1. **对话大脑模型**：自动识别并连接本机已装好的 **Codex CLI**，也支持填入你自己的 OpenAI / Claude / Gemini / DeepSeek / 自定义兼容 API Key。
-2. **Seedance 2.0 生视频 & AI 生图（可选）**：填写火山方舟 / 即梦 Key 后可直接生视频、生首尾帧参考图入素材池；**就算不填 Key，Seedance 摄影指导也会免费为你拆好四维运镜与 `@图片1/@视频1` 提示词直接复制到即梦使用**。
-3. **微信视频号搜索抓取（可选）**：基于开源 `jiamu-wechat-channels-downloader-skill`（MIT），填写 TikHub Key 即可按关键词搜索视频号，选定后走**本机免费解密服务**转为可播放 MP4 直入素材池，并提取完整逐字稿。
+> 剪一版 30 秒横屏演示。前 3 秒先放完成后的效果，接着只保留两个关键操作。删掉等待和口误，保留我的原声。给关键按钮加简短字幕。先让我看粗剪，等我确认再导出。
 
 <p align="center">
-  <img src="docs/screenshots/heliu-v2-extensions.png" alt="可选画面风格与外部扩展三卡" width="100%" />
+  <img src="docs/screenshots/heliu-v2-home.png" width="100%" alt="合流 AI 剪辑首页和项目入口" />
 </p>
 
----
+## 下载安装
 
-## 内置 14 套 GitHub 开源 Bot 团队（导演统一审校、可随时调教）
+[GitHub Releases](https://github.com/haoxiaolong1102/heliu-ai-editor/releases) 提供 Apple 芯片 Mac 安装盘。v2.1.0 的中文附件标签为「合流剪辑工作台_macOS_安装包.dmg」，下载文件名可能显示为 [_macOS_.dmg](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/download/v2.1.0/_macOS_.dmg)。此版本没有 Windows 或 Intel Mac 安装包。
 
-- **总控大脑**：`剪辑导演 Bot`（执行前审校所有下游 Bot 技能，觉得哪个 Bot 不顺手，直接说一句「以后都按这个来」即可永久调教，且随时可一键还原原版）
-- **核心剪辑 8 位 Bot**：`引擎 Bot（AE/Blender/代码动效）`、`净口 Bot`、`字幕 Bot`、`高光切片 Bot`、`爆款复刻 Bot`、`双语译制 Bot`、`配乐 Bot`、`短片导演 Bot`
-- **可选画面风格 2 位**：`FredTalk 2.5 · Remotion 全片制作`、`Renoise 动效 Bot`
-- **可选多模态与抓取 3 位**：`Seedance 2.0 · AI 生视频`、`AI 生图 · 分镜参考图`、`微信视频号抓取 Bot`
+打开 DMG，把「合流剪辑工作台」拖进「应用程序」。如 macOS 提示无法验证开发者，请先核对发布来源并阅读 [Apple 的安全提示](https://support.apple.com/zh-cn/102445)。文件异常或来源不明时停止安装。
 
----
+<details>
+<summary>核对 v2.1.0 安装盘的 SHA-256</summary>
 
-## 极简上手与多格式导出
+在下载文件所在目录运行下面的命令。若文件名不同，替换成实际名称。
 
-1. **下载安装**：前往 [GitHub Releases](https://github.com/haoxiaolong1102/heliu-ai-editor/releases/latest) 下载 `合流剪辑工作台_macOS_安装包.dmg`（Apple Silicon `arm64`），双击把 `合流剪辑工作台.app` 拖进「应用程序」。
-   > 若首次打开提示 macOS 无法验证开发者，在终端运行一次 `xattr -cr /Applications/合流剪辑工作台.app` 即可正常启动。
-2. **拖素材、说大白话**：把几十上百段乱序素材拖进首页，像跟真人剪辑师聊天一样说出你的要求。
-3. **先看片点选、再一步成片**：导演先抽帧看片排顺序并弹出互动选择题，确认画幅/FredTalk 风格/配乐/废片剔除后一次性完成精剪包装，随时可在时间线上手动微调。
-4. **绝不乱自动导出，多出口自由交付**：你预览验收满意后，点击右上角导出，支持：
-   - **4K / 1080p 硬件加速 MP4 成片直出**（含 Remotion 4 真透明叠层、远麦去混响、物理 3D LUT、避脸标题与精校字幕）
-   - **一键导出「剪映草稿工程文件」**（完整保留多轨视频、独立人声轨、字幕轨、画中画卡片与切点，打开剪映无缝继续精修）
-   - **导出独立可二次编辑的 Remotion React 源码工程**、SRT 字幕与工作台工程存档
-
----
-
-## 从源码构建（macOS Apple Silicon）
-
-架构采用 **React / Vite / TypeScript（`web/`）+ Go / Wails（`backend/`）+ Node.js 媒体与技能运行端（`edit-host/` & `agent-host/`）**。
-
-```bash
-# 1. 前端构建并同步进 Wails 桌面端
-cd web && npm install && npm run build
-
-# 2. edit-host 依赖安装与单测验证
-cd ../edit-host && npm install && node --test test/*.test.mjs
-
-# 3. 编译 macOS 桌面应用（需提前安装 Go 1.23+ 与 Wails v2 CLI）
-cd ../backend/cmd/desktop && wails build -platform darwin/arm64
+```sh
+shasum -a 256 "_macOS_.dmg"
 ```
 
-详细目录说明见 [仓库结构](docs/repository-layout.md) 与 [桌面开发文档](docs/desktop-local-development.md)。
+仅 v2.1.0 的上述 DMG 对应以下 GitHub 发布摘要。其他版本请查看对应的发布记录。
 
----
+```text
+f81407f1bfcdd42cd8cf0cdeb92f810c2cac0c80398154f8d5871ce33abd401a
+```
 
-## 开源许可与上游致谢
+</details>
 
-本项目代码遵循 [MIT 许可证](LICENSE)。
+## 怎么选功能
 
-**合流 AI 剪辑（Heliu AI Editor）** 在优秀开源社区成果之上二次开发与深度整合，谨向以下上游项目及作者致谢（完整版权与许可声明保留于 [LICENSE](LICENSE)、[NOTICE](NOTICE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）：
+| 想做什么 | 可以用什么 |
+| --- | --- |
+| 理清乱序素材 | 导演可抽帧分析、建议排序和标记失误镜头，确认后再继续。 |
+| 改善远距离录音 | 试听 `studio-close` 降噪和去混响，对比原声，再决定是否使用音量归一化。 |
+| 让画面讲清楚重点 | 用 Apple Vision 辅助避开人脸，用内置浏览器截取有权使用的网页画面，在 V2 轨叠加解释卡。 |
+| 做可修改的动效 | 选用 FredTalk 2.5、EVA 或 Renoise 样式，也能用 React 19 和 Remotion 4 编写 TSX 动效。 |
+| 交付不同版本 | 导出 1080p 或 4K MP4、剪映草稿、Remotion React 源码、SRT 字幕或工作台工程存档。分辨率和预览流畅度受素材、设备及效果复杂度影响。 |
 
-- [Seal](https://github.com/wenlei-xu/Seal) / [BeefTV](https://github.com/glanderness/BeefTV) / [Infinite Canvas](https://github.com/basketikun/infinite-canvas)（桌面工作台底座与画布架构）
-- [jiamu-wechat-channels-downloader-skill](https://github.com/Jiamu-AI/jiamu-wechat-channels-downloader-skill)（MIT，微信视频号搜索与解密技能）
-- `xycut-huabu`、`renoise-kit`、`seedance2.0-prompt-skill` 等开源创作技能与思源黑体 / 思源宋体 / 霞鹜文楷 / 得意黑开源字体社区。
+<details>
+<summary>查看 14 项 Bot 分工与动效细节</summary>
+
+- **剪辑导演**负责审阅方案、协调技能，支持调整技能偏好并恢复原版。
+- **8 项剪辑技能**包括引擎、净口、字幕、高光切片、参考片分析、双语译制、配乐和短片导演。
+- **2 项风格技能**包括 FredTalk 2.5 全片制作和 Renoise 动效。
+- **3 项可选扩展**包括 Seedance 视频、分镜参考图和微信视频号素材检索。
+
+v2.1.0 发布说明列出 8 套 FredTalk 场景（OP05、109-02、102-03、HD02、EX08、109-05、透明黑胶囊、白浮卡）。透明叠层使用 VP9，macOS 预览可使用 HEVC Alpha 和 VideoToolbox 预合成。
+
+</details>
+
+## 哪些工作留在本机？
+
+剪辑时间线、媒体处理和工程存储以本机为主。Whisper 运行环境和模型就绪后可以在本地转写。删除项目前请备份需要的素材、工程和导出文件，清理过程可能一并移除工程关联的代理、缓存及会话记录。
+
+- **对话与智能剪辑**　在「连接 AI」选择已配置的 Codex CLI，或配置 OpenAI、Claude、Gemini、DeepSeek 等服务。即使从本机启动 CLI，模型请求仍可能发送到外部服务。
+- **生图和视频**　可使用分镜与运镜提示词规划画面。直接调用 Seedance 等生成服务需要相应的供应商配置和额度。
+- **网页与素材**　网页截图和联网检索需要访问外部站点。微信视频号检索可选配 TikHub，只处理你有权使用的内容。
+
+连接前先确认服务商的数据处理范围、费用和素材授权。请勿把密钥、私人素材、数据库或未经脱敏的日志发到公开 Issue。开发 API 只应在本机使用。
+
+<p align="center">
+  <img src="docs/screenshots/heliu-v2-extensions.png" width="100%" alt="画面风格与可选外部服务配置" />
+</p>
+
+## 找工具，或请人看一眼粗剪
+
+缺一个转码或字幕工具？在[合流工具台](https://heliuai.com/toolkit?utm_source=github&utm_medium=readme&utm_campaign=heliu_ai_editor)按设备找。想知道片头有没有讲清楚？可以到[合流社群](https://heliuai.com/community?utm_source=github&utm_medium=readme&utm_campaign=heliu_ai_editor)分享一段可公开的样片，问一句「只看前五秒，你觉得这个产品能帮你做什么？」
+
+## 从源码开发
+
+桌面端使用 React、Vite、TypeScript 和 Go/Wails，`edit-host/` 与 `agent-host/` 提供媒体和智能助手运行环境。以下命令从仓库根目录开始，面向已准备好 Go 1.25、Bun、Node.js 和 macOS 开发工具的 Apple 芯片 Mac。
+
+```sh
+(cd web && bun install --frozen-lockfile && bun run build:desktop)
+(cd edit-host && bun install --frozen-lockfile && node --test test/*.test.mjs)
+(cd backend/cmd/desktop && go run github.com/wailsapp/wails/v2/cmd/wails@v2.16.0 build -platform darwin/arm64 -m -nosyncgomod)
+```
+
+这些命令用于前端构建、媒体测试和桌面编译。完整安装盘还需要准备媒体运行环境、模型及外部依赖。参考[仓库结构](docs/repository-layout.md)、[桌面开发文档](docs/desktop-local-development.md)和 [Wails 配置](backend/cmd/desktop/wails.json)。部分上游文档仍沿用 Seal 名称，可用安装包以本仓库 Releases 为准。
+
+## 许可与致谢
+
+项目代码使用 [MIT 许可证](LICENSE)。第三方软件、素材和服务各自适用原有许可及条款，详见 [NOTICE](NOTICE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+感谢 [Seal](https://github.com/wenlei-xu/Seal)、[BeefTV](https://github.com/glanderness/BeefTV)、[Infinite Canvas](https://github.com/basketikun/infinite-canvas) 的桌面工作台和画布基础，以及 [jiamu-wechat-channels-downloader-skill](https://github.com/Jiamu-AI/jiamu-wechat-channels-downloader-skill)、`xycut-huabu`、`renoise-kit`、`seedance2.0-prompt-skill` 和思源黑体、思源宋体、霞鹜文楷、得意黑字体社区。
